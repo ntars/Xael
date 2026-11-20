@@ -646,8 +646,11 @@ Copyright (c) 2024–2026 星玖工作室 Ntarstudio
 | 路径 | 许可 |
 |---|---|
 | `src/core/` `src/shared/` `mcp/` `experts/` `skills/` | MIT（全仓统一） |
-| `src/shells/` `bin/` `tools/` `tests/` | MIT |
-| `refs-texts/` `material/` 品牌与界面 | 保留所有权利 |
+| `src/shells/` `bin/` `tools/` `tests/` `docs/` `package.json` | MIT |
+| `refs-texts/` 品牌与界面 | 保留所有权利 |
+| `material/` | 不入库，已列入 `.gitignore` |
+
+**默认归属**：上表未列出的本项目自研文件，一律适用根 `LICENSE`（MIT）。
 
 MIT 允许商用、修改、闭源与再许可，**没有传染性**：你的衍生作品无需开源。再分发时保留版权声明、许可全文与 [THIRD-PARTY.md](THIRD-PARTY.md) 即可。
 

@@ -5,6 +5,7 @@
   "type": "module",
   "private": true,
   "license": "MIT",
+  "licenseNote": "全仓单一 MIT，不按目录分层。",
   "homepage": "https://x.ntars.cn/",
   "repository": {
     "type": "git",
