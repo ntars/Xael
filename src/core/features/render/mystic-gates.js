@@ -14,7 +14,7 @@ import { mysticGatesMirrorChart } from '../../mystic-gates/mirror-chart.js';
 import { mysticGatesYearChart, mysticGatesMonthChart } from '../../mystic-gates/year-month-chart.js';
 import { mysticGatesFlyingChart } from '../../mystic-gates/flying-chart.js';
 import { mysticGatesPatternsOf } from '../../mystic-gates/patterns.js';
-import { ZHI12, GONG8, tidy, dot } from './shared.js';
+import { ZHI12, GONG8, tidy, dot, zhGender } from './shared.js';
 import { sixRenChart } from '../../six-ren/chart.js';
 import { sixRenBifaOf, JUDGED } from '../../six-ren/bifa.js';
 
@@ -338,7 +338,7 @@ export function sixRenText(ent, text) {
   const xusui = +((t.match(/虚岁\s*(\d{1,3})/) || [])[1]
     || (t.match(/(\d{1,3})\s*岁/) || [])[1] || ent.虚岁 || 0) || null;
   const c = sixRenChart({
-    y, m, d, h, 本命: benming, 性别: ent.性别 || ent.gender, 虚岁: xusui,
+    y, m, d, h, 本命: benming, 性别: zhGender({ 性别: ent.性别, gender: ent.gender }), 虚岁: xusui,
   });
 
   const L = [];

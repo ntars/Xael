@@ -18,7 +18,7 @@
 
 [![JavaScript](https://img.shields.io/badge/javascript-ES2015%2B-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg?style=flat-square&color=6da86a)](#)
-[![Tests](https://img.shields.io/badge/tests-1472%20assertions-blue.svg?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-1491%20assertions-blue.svg?style=flat-square)](#)
 
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8.svg?style=flat-square)](#)
 [![WeChat](https://img.shields.io/badge/WeChat%20Mini%20Program-ready-07C160.svg?style=flat-square&logo=wechat&logoColor=white)](#)
@@ -189,13 +189,13 @@
 - **价值**：解决「不知道结果从哪来」的问题。内嵌第三方发行包意味着内核里有一块无法审计、无法按文献校改的区域。
 - **实现方式**：5.0.0 重构前，内核曾内嵌第三方历法/紫微发行包；重构后**全部移除**。农历、干支、节气、紫微安星、奇门、六壬、六爻、梅花、飞星均为本项目独立实现，内核 61 文件 12,518 行。
 - **差异化**：多数开源项目以「集成多个库」为能力证明，本项目相反——**依赖数量是负债，不是资产**。参考过的项目在 NOTICE 中逐条声明，只参考思路与规则，不复制代码与数据。
-- **证据**：`package.json` 的 `dependencies` 为空；`npm test` 的 1,472 项断言全部在本仓库内实现，无测试框架依赖。
+- **证据**：`package.json` 的 `dependencies` 为空；`npm test` 的 1,491 项断言全部在本仓库内实现，无测试框架依赖。
 
 ### 亮点三：算法以古籍原文为准，536 万例回归对拍
 
 - **亮点名称**：以文献为准的校正机制。
 - **价值**：解决「以既有实现为准」的循环论证。若把某个流行软件的输出当作标准答案，错误会被继承并放大。
-- **实现方式**：**正确性以文献为准，不以任何既有实现为准**。凡库内 20 部公版古籍有明文者，一律按原文改判：
+- **实现方式**：**正确性以文献为准，不以任何既有实现为准**。凡库内 22 部公版古籍有明文者，一律按原文改判：
 
 | 项目 | 改动依据 |
 |---|---|
@@ -331,7 +331,7 @@ Service Worker 的请求处理顺序：网络 → 缓存 → 离线页。`404.ht
 | `tests/mp-shell.test.js` | 33 |
 | `tests/tolerance.test.js` | 33 |
 | `tests/ai-entry.test.js` | 14 |
-| **合计** | **1,472** |
+| **合计** | **1,491** |
 
 ### 6.3 参考过的项目（仅思路，未复制代码）
 
@@ -356,7 +356,7 @@ Service Worker 的请求处理顺序：网络 → 缓存 → 离线页。`404.ht
 ```bash
 git clone https://github.com/ntars/Xael.git
 cd Xael
-npm test          # 1,472 项断言
+npm test          # 1,491 项断言
 npm run build     # 生成网页版（根目录）与小程序产物（dist/mp-weixin）
 npm run build:uni # 校验 uni-app 壳（导入/样式约束，产物由 HBuilderX 生成）
 npm run check     # 十二项发布自检
@@ -365,7 +365,9 @@ npm run check:cites # 文献引用审计（《书名·篇名》逐条回到 refs
 
 ### 7.2 部署网页版
 
-`npm run build:web` 后，仓库根目录即完整的静态站点。静态托管平台连接本仓库、不填构建命令即可自动发布。详见 `docs/DEPLOY.md`。
+`npm run build:web` 后，仓库根目录即完整的静态站点；若环境无 npm，可改跑 `node tools/build-web.js`，产物相同。静态托管平台连接本仓库、不填构建命令即可自动发布。详见 `docs/DEPLOY.md`。
+
+新版「历算文献工作台」官网由 `node tools/build-site.js` 生成到 `dist/site/`，设计规格见 `docs/SITE-DESIGN.md`；该产物与根目录 PWA 并存，不覆盖原有部署。
 
 ### 7.3 部署微信小程序
 
@@ -498,10 +500,10 @@ Xael/
 ├── mcp/                         # MCP 服务：server.js
 ├── skills/xael/                 # AI 技能卡
 ├── experts/xael/5.0.0/          # 专家包
-├── tests/                       # 1,472 项断言
+├── tests/                       # 1,491 项断言
 ├── tools/                       # 构建与检查脚本
 ├── docs/                        # CALIBER-NOTES / EVIDENCE-MAP / COMPARISON-REPORT / DEPLOY
-├── refs-texts/                  # 20 部公版古籍底本
+├── refs-texts/                  # 22 部公版古籍底本
 ├── static/                      # 静态资源
 ├── dist/mp-weixin/              # 小程序产物
 ├── index.html                   # 网页版入口（构建产物，位于根目录）
@@ -580,7 +582,7 @@ Xael/
 **当前版本 5.0.0**（重构完成）：
 
 - 移除内核内嵌的全部第三方历法/紫微发行包，改为完全自研（61 文件 12,518 行）；
-- 算法按库内 20 部公版古籍逐条校正，逐条出处记入 `docs/CALIBER-NOTES.md`；
+- 算法按库内 22 部公版古籍逐条校正，逐条出处记入 `docs/CALIBER-NOTES.md`；
 - 命名体系全部改为英文；
 - 建立约 536 万例回归对拍基线（`docs/COMPARISON-REPORT.md`）；
 - 补齐网页版 / 小程序 / uni-app 三端外壳；
@@ -612,7 +614,7 @@ Xael/
 ### 18.2 提交前检查
 
 ```bash
-npm test            # 1,472 项断言
+npm test            # 1,491 项断言
 npm run check       # 十二项发布自检
 npm run check:cites # 文献引用审计
 npm run audit:invariants
@@ -667,7 +669,7 @@ Copyright (c) 2024–2026 星玖工作室 Ntarstudio
 - 参考过的项目（lunar-javascript、iztro、《万年历算法》逆向材料）；
 - 天文算法理论出处（Jean Meeus《Astronomical Algorithms》第二版）；
 - 节假日数据来源（国务院历年公告）；
-- 库内 20 部公版古籍的书目与版本。
+- 库内 22 部公版古籍的书目与版本。
 
 **新增任何第三方组件时，必须先在该表登记（名称、版本、版权方、许可证、地址、用途、是否修改），再合入代码。** 登记不是形式：无法确认许可证归属的，标注「待确认」并暂不合入，不得默认或编造。
 ---
@@ -687,9 +689,9 @@ Ntarstudio（星玖工作室）· <https://www.ntars.cn/>
 |---|---|---|
 | **A 原书直证** | 规则与断语都能在库内 `refs-texts/` 底本正文找到对应句子 | `npm run check:cites`（篇名可回溯）与 `npm run check:readings`（断语逐子句可回溯）强制校验 |
 | **B 结构自洽** | 底本给了结构关系，但绝对起点原书自云「不可得而考」 | 输出写明「结构自洽、锚点不可考」 |
-| **C 库外/通行** | 库内 20 部无载，取近世整理或通行口诀 | 输出与文档明标「库外」「近世整理」「待考」 |
+| **C 库外/通行** | 库内 22 部无载，取近世整理或通行口诀 | 输出与文档明标「库外」「近世整理」「待考」 |
 
-**库内 20 部底本**（`refs-texts/`，均为公版古籍）：《周易》《渊海子平》《滴天髓》《子平真诠》《三命通会》《穷通宝鉴》《紫微斗数全书》（两版）《奇门遁甲统宗》《奇门宝鉴》《遁甲演义》《六壬大全》《大六壬指南》《壬归》《毕法赋》《卜筮正宗》《增删卜易》《黄金策》《梅花易数》《钦定协纪辨方书》《御定星历考原》《玉匣記》。
+**库内 22 部底本**（`refs-texts/`，均为公版古籍）：《周易》《渊海子平》《滴天髓》《子平真诠》《三命通会》《穷通宝鉴》《紫微斗数全书》（两版）《奇门遁甲统宗》《奇门宝鉴》《遁甲演义》《六壬大全》《大六壬指南》《壬归》《毕法赋》《卜筮正宗》《增删卜易》《黄金策》《梅花易数》《钦定协纪辨方书》《御定星历考原》《玉匣記》。
 
 ---
 
@@ -1378,10 +1380,10 @@ sexagenary.js   干支（儒略日 mod 60）
 
 | 自检 | 管什么 | 现状 |
 |---|---|---|
-| `check:cites` | 篇名必须能在底本正文查到（防编出处） | 255 条引用，0 问题 |
+| `check:cites` | 篇名必须能在底本正文查到（防编出处） | 277 条引用，0 问题 |
 | `audit-invariants` | 结构不变量（星门神不重复、值符落值符宫、五行百分比合计 100…） | 1,680 组样本，0 失败 |
-| `check:readings` | 断语逐子句必须原样来自底本（防润色冒充原文） | 312 格 / 643 子句，0 条回不到底本 |
-| `check:refs` | 20 部底本本身没截断、头部元数据没走样 | 20 部全过 |
+| `check:readings` | 断语逐子句必须原样来自底本（防润色冒充原文） | 493 格 / 791 子句，0 条回不到底本 |
+| `check:refs` | 22 部底本本身没截断、头部元数据没走样 | 22 部全过 |
 
 这四项不是装饰：`check:cites` 曾一次查出 178 条引用里 87 条有问题（篇名错挂、卷次错、书名张冠李戴），逐条核实后归零。
 

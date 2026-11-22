@@ -12,7 +12,7 @@ import { luckJudgementOf } from '../../four-pillars/luck-judgement.js';
 import { yearLordOf } from '../../four-pillars/year-lord.js';
 import { chartPatternsOf } from '../../four-pillars/patterns.js';
 import { symbolicStarsOf } from '../../four-pillars/symbolic-stars.js';
-import { GANZHI60, tidy, dot } from './shared.js';
+import { GANZHI60, tidy, dot, zhGender } from './shared.js';
 
 /* ------------------------------------------------------------------ *
  * 一、八字完整排盘（排八字）
@@ -212,7 +212,7 @@ export function symbolicStarsText(ent) {
 
   const r = symbolicStarsOf({
     y: ent.date.year, m: ent.date.month, d: ent.date.day, h,
-    i: (ent.time && ent.time.minute) || 0, gender: ent.gender,
+    i: (ent.time && ent.time.minute) || 0, gender: zhGender(ent),
   });
 
   const L = [];
@@ -233,14 +233,6 @@ export function symbolicStarsText(ent) {
 /* ------------------------------------------------------------------ *
  * 公共小件
  * ------------------------------------------------------------------ */
-
-/** 实体性别 → 中文（无则 null） */
-export function zhGender(ent) {
-  const g = ent && ent.gender;
-  if (g === 'female' || g === '女') return '女';
-  if (g === 'male' || g === '男') return '男';
-  return null;
-}
 
 /** 从文本里抓四位年份（流年起点的显式声明用） */
 export function pullYear(text) {

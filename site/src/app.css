@@ -1,0 +1,1091 @@
+/* Hallmark · checked: 2026-11-17 · genre: editorial · scope: app
+ * floor: 0 FAIL · built: 玄玖灵犀 Xael 宣传站（全新界面，深墨默认）· redesign: replace · v2.0.0
+ * waive 49b: 《三命通会·论人元司事/论年月日时》《滴天髓·形象（独象）/顺逆/衰旺》《卜筮正宗·纳甲装卦歌/安世应诀（见六亲歌）/碎金赋/禄马羊刃歌》《黄金策·总断千金赋/求财/词讼/疾病/出行/求名/婚姻/家宅/坟墓/国事/家道/身命/六亲/官禄/行人/田猎/求嗣/妇女/盗讼/医药/风水》一类长款篇名在 320px 折作两三行、375 与 414 折作两行——篇名是底本原貌，既不可缩写也不可截断，宁可折行。
+ * answered text-occlusion: 首幕大字的套印层由 ::before 取 data-t 生成，位置与 .ink 重合，落定后停在 .022em/-.016em 的偏心处以 .5 透明度常驻；它是印刷痕迹不是内容，DOM 里不存第二份字，复制与读屏都只得一遍。 */
+
+/* ============ 世界：夜刻 · 黑白 ============
+ * 深墨是唯一的相；黑白两版套印（白＝引擎算出的量与文献指认的原文，墨＝结构）。
+ * 字面只用系统内已有的宋体与黑体族，不引任何外部字体。 */
+:root{
+  color-scheme:dark;
+  --bg:#0a0d12; --bg-2:#0d1219; --bg-3:#131a25; --wash:#101722;
+  --fg:#e9edf4; --fg-2:#a9b4c4; --fg-3:#8b96aa;
+  --hair:rgba(233,237,244,.10); --hair-2:rgba(233,237,244,.20);
+  /* 黑白即阴阳，全色域只有明度、没有色相：
+     白＝引擎算出的量与文献指认的原文，落在夜底上是黑中有白；以白为底、墨字在其上是白中有黑。
+     灰＝二者之间的候气与可点之处（次气、焦点、次级证据），比白退一档、比结构线亮两档。 */
+  --yang:#f5f7fa; --yang-2:#ffffff; --yang-wash:rgba(255,255,255,.16); --yang-ink:#ffffff;
+  --pan-wash:rgba(255,255,255,.06);
+  --hui:#b8c3d2; --hui-wash:rgba(184,195,210,.14);
+  --edge:rgba(233,237,244,.46); --on-yang:#0a0d12;
+  --sx-solid:#000; /* 横移遮罩只走 alpha */
+  /* 羽化不是一次线性到位，而是七档采样贴 y=x^1.5：近旁先淡、贴边才断，
+     线性两段在深墨底上会把渐隐切出一道可见的台阶。 */
+  --sx-start:linear-gradient(to right,var(--sx-solid) calc(100% - var(--sx-feather)),rgba(0,0,0,0.794) calc(100% - var(--sx-feather) * 6 / 7),rgba(0,0,0,0.604) calc(100% - var(--sx-feather) * 5 / 7),rgba(0,0,0,0.432) calc(100% - var(--sx-feather) * 4 / 7),rgba(0,0,0,0.281) calc(100% - var(--sx-feather) * 3 / 7),rgba(0,0,0,0.153) calc(100% - var(--sx-feather) * 2 / 7),rgba(0,0,0,0.054) calc(100% - var(--sx-feather) * 1 / 7),rgba(0,0,0,0.0) 100%);
+  --sx-end:linear-gradient(to right,rgba(0,0,0,0.0) 0%,rgba(0,0,0,0.054) calc(var(--sx-feather) * 1 / 7),rgba(0,0,0,0.153) calc(var(--sx-feather) * 2 / 7),rgba(0,0,0,0.281) calc(var(--sx-feather) * 3 / 7),rgba(0,0,0,0.432) calc(var(--sx-feather) * 4 / 7),rgba(0,0,0,0.604) calc(var(--sx-feather) * 5 / 7),rgba(0,0,0,0.794) calc(var(--sx-feather) * 6 / 7),var(--sx-solid) var(--sx-feather));
+  --sx-mid:linear-gradient(to right,rgba(0,0,0,0.0) 0%,rgba(0,0,0,0.054) calc(var(--sx-feather) * 1 / 7),rgba(0,0,0,0.153) calc(var(--sx-feather) * 2 / 7),rgba(0,0,0,0.281) calc(var(--sx-feather) * 3 / 7),rgba(0,0,0,0.432) calc(var(--sx-feather) * 4 / 7),rgba(0,0,0,0.604) calc(var(--sx-feather) * 5 / 7),rgba(0,0,0,0.794) calc(var(--sx-feather) * 6 / 7),var(--sx-solid) var(--sx-feather),var(--sx-solid) calc(100% - var(--sx-feather)),rgba(0,0,0,0.794) calc(100% - var(--sx-feather) * 6 / 7),rgba(0,0,0,0.604) calc(100% - var(--sx-feather) * 5 / 7),rgba(0,0,0,0.432) calc(100% - var(--sx-feather) * 4 / 7),rgba(0,0,0,0.281) calc(100% - var(--sx-feather) * 3 / 7),rgba(0,0,0,0.153) calc(100% - var(--sx-feather) * 2 / 7),rgba(0,0,0,0.054) calc(100% - var(--sx-feather) * 1 / 7),rgba(0,0,0,0.0) 100%);
+  --warn:#c3ccd8;
+
+  --f-song:"Songti SC","宋体",SimSun,"Source Han Serif SC","Noto Serif CJK SC","Songti TC",serif;
+  --f-ui:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+
+  --wrap:1180px; --pad:clamp(20px,5vw,60px);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:132px;
+
+  --fs-hero:clamp(42px,7.6vw,104px);
+  --fs-disp:clamp(26px,3.6vw,46px);
+  --fs-h2:clamp(21px,2.3vw,30px);
+  --fs-h3:17px;
+  --fs-lead:clamp(16.5px,1.45vw,20px);
+  --fs-body:16.5px;
+  --fs-sub:14px;
+  --fs-label:12.5px;
+
+  --r:2px;
+  --t-1:120ms; --t-2:200ms; --t-3:340ms; --t-4:560ms; --t-stagger:40ms;
+  --e-print:cubic-bezier(.2,.72,.16,1);
+  --e-thread:cubic-bezier(.55,.06,.28,.96);
+  --e-soft:cubic-bezier(.32,.72,.28,1);
+  /* 按下去另有一条：前段快、末尾咬住，手指抬起来时形变已经收了。
+     曲线按用途命名，不按喜好堆叠——凡 transition 必须点明用哪一条，不留默认 ease。 */
+  --e-press:cubic-bezier(.32,.72,0,1);
+  --sx-feather:28px; /* 横移羽化宽度：七档非线性采样见文末 data-sx */
+}
+
+/* ============ 地基 ============ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:var(--f-song);font-size:var(--fs-body);line-height:1.75;
+  line-break:strict;font-feature-settings:"kern" 1;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,table{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+/* 正文区先占满一整屏：JS 挂载前页脚本就落在折线之下，挂载后它往下走也不会推动任何看得见的元素。
+ * 首屏 CLS 的来源从来不是页脚本身，而是「空着的正文」把页脚提到了视口里。 */
+#view{min-height:calc(100svh - var(--s10))}
+b,strong{font-weight:700}
+img,svg{display:block;max-width:100%}
+::selection{background:var(--yang-wash);color:var(--fg)}
+:focus-visible{outline:2px solid var(--hui);outline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+input::placeholder,textarea::placeholder{color:var(--fg-3);opacity:1}
+.skip{position:absolute;left:var(--s4);top:-60px;z-index:60;background:var(--bg-3);border:1px solid var(--hair-2);
+  padding:var(--s2) var(--s4)}
+.skip:focus{top:var(--s3)}
+
+/* ============ 动效语言 ============ */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+/* 套准：白版先落，墨版后半拍压上同一位置 */
+@keyframes register{from{opacity:0;transform:translate(-.1em,.07em)}to{opacity:1;transform:translate(.022em,-.016em)}}
+@keyframes press{from{opacity:0;transform:translateY(.16em)}to{opacity:1;transform:none}}
+@keyframes sweep{from{stroke-dashoffset:var(--circ);opacity:1}to{stroke-dashoffset:0;opacity:0}}
+@keyframes turnto{from{transform:rotate(0deg)}to{transform:rotate(var(--to))}}
+@keyframes growline{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 首幕的分层入场按序落定；下方各幕保持常驻可见，不让滚动决定内容在不在 */
+.cover-in>div>*{animation:rise var(--t-3) var(--e-print) both}
+.cover-in>div>*:nth-child(2){animation-delay:calc(var(--t-stagger) * 2)}
+.cover-in>div>*:nth-child(3){animation-delay:calc(var(--t-stagger) * 4)}
+.cover-in>div>*:nth-child(4){animation-delay:calc(var(--t-stagger) * 6)}
+.dialbox{animation:fadein var(--t-4) var(--e-soft) both}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:1ms !important;animation-delay:0ms !important;transition-duration:1ms !important}
+}
+
+/* ============ 报头 ============ */
+.mast{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.mast-in{max-width:var(--wrap);margin:0 auto;padding:var(--s3) var(--pad);
+  display:flex;align-items:center;gap:var(--s5)}
+.brand{display:flex;align-items:center;gap:var(--s3);flex:none}
+.brand .mk{width:30px;height:30px;flex:none}
+.brand .mk .mk-glyph{fill:var(--fg)}
+.brand-tx{display:flex;align-items:baseline;gap:var(--s2)}
+.brand .bt{font-size:18px;font-weight:700;letter-spacing:.04em;line-height:1}
+.brand .bs{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);line-height:1}
+.nav{display:flex;gap:var(--s5);margin-left:auto;font-size:15px}
+.nav a{position:relative;padding:var(--s2) 0;color:var(--fg-2);transition:color var(--t-2) var(--e-soft)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--yang);
+  transform:scaleX(0);transform-origin:left;transition:transform var(--t-3) var(--e-print)}
+.nav a:hover{color:var(--fg)}
+.nav a[aria-current=page]{color:var(--fg)}
+.nav a[aria-current=page]::after{transform:scaleX(1)}
+
+/* 合规条：一句话，常在 */
+.guard{border-bottom:1px solid var(--hair);background:var(--bg-2)}
+/* 护栏带五行居中排：它是全站对外的第一句口径，居中读作「合盘的铭刻」，靠左读作「表头的一项」。
+   窄屏折行后仍居中，竖分隔线在 900 以下换给词组自己带，行首行尾都不留孤线。 */
+.guard-in{max-width:var(--wrap);margin:0 auto;padding:var(--s2) var(--pad);display:flex;flex-wrap:wrap;
+  justify-content:center;gap:var(--s2) var(--s4);text-align:center;
+  font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);line-height:1.5}
+.guard-in .gk{color:var(--yang)}
+.guard-in i.sep{width:1px;height:10px;background:var(--hair-2);align-self:center;flex:none}
+/* 换行时独立元素会孤零零落在行尾，成为一根没有词组的竖线。窄屏改用「后一件带左边框」：
+   边框跟着词组走，行首必然无框，行尾必然无残留。 */
+@media (max-width:900px){
+  .guard-in{gap:var(--s2) var(--s3)}
+  .guard-in i.sep{display:none}
+  .guard-in i.sep + span{border-left:1px solid var(--hair-2);padding-left:var(--s3)}
+}
+
+/* ============ 幕 ============ */
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+.act{padding-block:clamp(var(--s7),7vw,var(--s10))}
+.act+.act{border-top:1px solid var(--hair)}
+.act-h{text-wrap:balance;font-size:var(--fs-h2);font-weight:700;line-height:1.4;letter-spacing:.01em;overflow-wrap:break-word;min-width:0}
+.act-note{margin-top:var(--s4);max-width:56ch;color:var(--fg-2);font-size:var(--fs-sub);line-height:1.8}
+.kicker{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);margin-bottom:var(--s4)}
+
+/* ============ 封面 ============ */
+.cover{position:relative;min-height:calc(100svh - var(--chrome-h,120px));display:flex;align-items:center;padding-block:var(--s7)}
+.cover-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(var(--s6),6vw,var(--s9));align-items:center}
+.hero{text-wrap:balance;wrap-after:avoid}
+.hero{font-size:var(--fs-hero);line-height:1.14;font-weight:700;letter-spacing:.01em;
+  overflow-wrap:break-word;min-width:0}
+.hero .ln{display:block;position:relative}
+.hero .ln::before{content:attr(data-t);position:absolute;inset:0;color:var(--yang);opacity:.5;pointer-events:none;animation:register var(--t-4) var(--e-print) both}
+.hero .ln .ink{position:relative;display:block;animation:press var(--t-3) var(--e-print) both}
+.hero .ln:nth-child(2) .ink{animation-delay:calc(var(--t-stagger) * 2)}
+.hero .ln:nth-child(2)::before{animation-delay:calc(var(--t-stagger) * 2)}
+.lead{margin-top:var(--s5);max-width:40ch;font-size:var(--fs-lead);line-height:1.85;color:var(--fg-2)}
+.cta{margin-top:var(--s6);display:flex;flex-wrap:wrap;gap:var(--s3)}
+.fine{margin-top:var(--s5);font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-3);line-height:1.7;max-width:46ch}
+.fine a{color:var(--fg-2);border-bottom:1px solid var(--hair-2)}
+.fine a:hover{color:var(--yang)}
+
+/* 封面仪表 */
+.dialbox{display:flex;flex-direction:column;align-items:center;gap:var(--s5)}
+.dial{width:min(100%,470px);aspect-ratio:1;color:var(--fg-3)}
+/* 1280x800 一类的矮屏：仪表整块（盘、跳转、读数）会压过首屏底线，读数被裁半截。
+   盘随高度收一档、间距跟着收；盘小一分不碍事，读数断一行才碍事。 */
+@media (max-height:860px){
+  .dialbox{gap:var(--s3)}
+  .dial{width:min(100%,360px)}
+  .cover{padding-block:var(--s5)}
+}
+.dial .ring{fill:none;stroke:var(--hair-2);stroke-width:1}
+.dial .ring-in{fill:none;stroke:var(--hair);stroke-width:1}
+.dial .tk{stroke:var(--hair-2);stroke-width:1}
+.dial .tk-maj{stroke:var(--fg-3);stroke-width:1.4}
+.dial .tk-now{stroke:var(--yang);stroke-width:2}
+.dial .tk-nx{stroke:var(--hui);stroke-width:1.6}
+.dial .lb{font-family:var(--f-ui);font-size:11.5px;fill:var(--fg-3)}
+.dial .lb-now{fill:var(--yang);font-weight:600}
+.dial .lb-nx{fill:var(--hui)}
+.dial .jz{stroke:var(--hair);stroke-width:1}
+.dial .jz-now{stroke:var(--yang);stroke-width:2.4}
+.dial .arm{fill:none;stroke:var(--yang);stroke-width:1.5}
+.dial .arm-dot{fill:var(--yang)}
+.dial .sweeparc{fill:none;stroke:var(--yang);stroke-width:1.5;stroke-linecap:round;
+  stroke-dasharray:var(--circ);animation:sweep calc(var(--t-4) * 1.6) var(--e-thread) forwards}
+.dial .g-turn{transform-origin:200px 200px;transform:rotate(var(--to));animation:turnto calc(var(--t-4) * 1.5) var(--e-print) both}
+.dial .fade{animation:fadein var(--t-4) var(--e-soft) both}
+.dial .lb-min{font-size:10px;fill:var(--fg-3)}
+/* 中宫太极八卦（src/ui/taiji.js）：白盘为底、右半着墨、上墨下白各一小盘，S 界自成，
+   两点鱼眼一白一墨。只转两仪，卦位依底本先天之学随盘面定轴，不随时刻。
+   整组不吃指针，点中心仍算点天池一环。 */
+.tj{pointer-events:none}
+.tj-w{fill:var(--yang)}
+.tj-d{fill:var(--bg)}
+.tj-e-w{fill:var(--yang)}
+.tj-e-d{fill:var(--bg)}
+.tj-o{fill:none;stroke:var(--yang);stroke-width:1}
+.tj-ya{stroke:var(--fg-2);stroke-width:1.4;stroke-linecap:butt}
+.tj-turn{transform-origin:var(--tj-ox) var(--tj-oy);transform:rotate(var(--to));
+  animation:tjturn var(--t-4) var(--e-print) both}
+.tj-gua{transform-origin:var(--tj-ox) var(--tj-oy);animation:tjgua var(--t-3) var(--e-print) calc(var(--t-stagger)) both}
+@keyframes tjturn{from{opacity:0;transform:rotate(calc(var(--to) - 46deg)) scale(.82)}
+  to{opacity:1;transform:rotate(var(--to)) scale(1)}}
+@keyframes tjgua{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+/* 每分钟的重绘只换画与读数：入场一律按住，否则现在时每分钟开一次场，
+   而 g-turn 与 sweeparc 的终值写在动画里，动画一停针就归零、扫弧变成整环。 */
+.dial.is-still .fade,.dial.is-still .g-turn,.dial.is-still .tj-turn,.dial.is-still .tj-gua{animation:none}
+.dial.is-still .sweeparc{animation:none;opacity:0}
+/* 仪表是小的那一个：点它就走到下方的大阵盘。指针落点也给它一档提亮，
+   但真正带名字的是下面那颗钮——键盘与读屏从那里走，不靠猜图形。 */
+.dial{cursor:pointer}
+.dial-go{display:inline-flex;align-items:center;min-height:32px;padding:var(--s2) var(--s5);
+  border:1px solid var(--hair-2);border-radius:var(--r);background:none;cursor:pointer;
+  font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-2);
+  transition:border-color var(--t-2) var(--e-soft),color var(--t-2) var(--e-soft),transform var(--t-1) var(--e-press)}
+.dial-go:hover{border-color:var(--yang);color:var(--yang)}
+.readout{width:min(100%,420px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+  background:var(--hair);border:1px solid var(--hair)}
+.readout .ro{background:var(--bg);padding:var(--s3) var(--s4)}
+.readout .rk{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);line-height:1.5}
+.readout .rv{margin-top:2px;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.readout .rv.em{color:var(--yang)}
+
+/* ============ 阵盘 ============
+ * 一环一 band，入场由外而内套印；白针自正上方转至内核所算黄经之位。
+ * 文字尺寸皆按 viewBox 1080 的用户单位定，动不得：单位字号一大，字在环带里的相对位置就挤作一团。
+ * 要它读得清只有一条路——把画幅撑到九百px 以上（最细一档 12.5 单位届时实读十px 出头）：
+ * 这一节因此比正文宽，窄屏则整盘横向滑动，见文末断点。 */
+.pan-act>.wrap{max-width:min(100%,1560px)}
+.panbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(var(--s5),3.4vw,var(--s7));align-items:start}
+.pan-stage{min-width:0}
+/* 机枢：一条现在时读数，居中贴在盘上方。它不排在下头有两个原因——
+ * 一是画幅比屏高，读数落在下头就等于落在另一屏；二是盘心这一轮给了太极八卦，
+ * 字压上去两样都读不清。带外还有一好处：左右滚到尽头，这行字一步也不挪。 */
+.pan-hub{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
+  gap:var(--s3) var(--s6);padding:var(--s3) var(--s4);
+  border:1px solid var(--hair);background:var(--bg-2);border-radius:var(--r)}
+.pan-stage{grid-column:1;grid-row:2}
+.pan-side{grid-row:1 / span 2}
+.hub-read{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2) var(--s6);min-width:0}
+.hub-i{display:inline-flex;align-items:baseline;gap:var(--s2)}
+.hub-k{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-2)}
+.hub-v{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--fg)}
+.hub-v.em{color:var(--yang)}
+.hub-n{flex:1 1 100%;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-2)}
+.hub-act{display:flex;align-items:center;gap:var(--s3);justify-content:flex-end}
+/* 窄屏不给两栏：读数额在外一栏会被挤成单字一行，钮落到读数下方靠左。
+   三九零上一行只容得下两项，故读数收一号、间隔收到第四档，六行折成三行，盘才不致被挤出首屏。 */
+@media (max-width:900px){
+  .pan-hub{grid-template-columns:minmax(0,1fr)}
+  .hub-act{justify-content:flex-start}
+  .hub-read{gap:var(--s2) var(--s5)}
+  .hub-v{font-size:14px}
+  .hub-act .btn{min-height:28px;padding:var(--s2) var(--s4);font-size:var(--fs-label)}
+}
+/* 看全一把只换最小画幅：字随盘一起小下去，格局先看清楚，再按复原回到可读的画幅。 */
+.panbox.is-fit .pan{min-width:0}
+@keyframes tick{from{opacity:.4}to{opacity:1}}
+[data-tick]{animation:tick var(--t-3) var(--e-soft) both}
+/* 从仪表落到阵盘：顶栏是粘的，锚点得让开它的高度；到了之后画幅与机枢各淡一次，
+   这一下是给眼睛的「已经到了」，不是给盘的开场——填法不写 both，动完就交回常值。 */
+.pan-act{scroll-margin-top:calc(var(--mast-h,120px) + var(--s5))}
+@keyframes landfall{from{opacity:.5}to{opacity:1}}
+.pan-act.is-land .pan-stage,.pan-act.is-land .pan-hub{animation:landfall var(--t-3) var(--e-print)}
+.pan-act:focus{outline:none}
+.pan{width:100%;aspect-ratio:1;overflow:visible;color:var(--fg-3);--pan-zoom:1.03}
+.pan .frame{fill:none;stroke:var(--hair-2);stroke-width:1}
+.pan .frame-in{fill:none;stroke:var(--hair);stroke-width:1}
+.pan .tk{stroke:var(--hair-2);stroke-width:1}
+.pan .tk-fine{stroke:var(--hair);stroke-width:.6}
+.pan .tk-maj{stroke:var(--fg-3);stroke-width:1.3}
+.pan .tk-nx{stroke:var(--hui);stroke-width:1.4}
+.pan .sep{stroke:var(--hair-2);stroke-width:1}
+.pan .sep-fine{stroke:var(--hair);stroke-width:.6}
+.pan .ya{stroke:var(--fg-2);stroke-width:2.6;stroke-linecap:butt}
+.pan .ya-sm{stroke-width:1.6}   /* 六爻密排之环：笔画随爻距收细，否则六画并作一条墨块 */
+.pan .sec{fill:none;pointer-events:all;transition:fill var(--t-2) var(--e-soft)}
+.pan .sec-tu{fill:var(--hair);pointer-events:all;transition:fill var(--t-2) var(--e-soft)}
+.pan .sec-now,.pan .sec-tu.now{fill:var(--pan-wash)}
+.pan .now-edge{stroke:var(--yang);stroke-width:1.2}
+.pan .sec:hover,.pan .sec-tu:hover{fill:var(--yang-wash)}
+.pan .hit{fill:none;pointer-events:all}
+.pan .lb{font-family:var(--f-ui);font-size:16px;fill:var(--fg-3);letter-spacing:0}
+.pan .lb-sm{font-size:13.5px}
+.pan .lb-fine{font-size:12.5px}
+.pan .lb-gua{font-size:15px;fill:var(--fg-2)}
+.pan .lb-jiu{font-family:var(--f-song);font-size:22px;fill:var(--fg-2)}
+.pan .lb-pool{font-size:13.5px;fill:var(--fg-2)}
+.pan .lb-now{fill:var(--yang)}
+.pan .lb-nx{fill:var(--hui)}
+.pan .arm{stroke:var(--yang);stroke-width:1.4}
+.pan .arm-dot{fill:var(--yang)}
+.pan .g-sun{transform-origin:500px 500px;transform:rotate(var(--to));animation:turnto calc(var(--t-4) * 1.8) var(--e-print) both}
+.pan .anchor{animation:fadein var(--t-4) var(--e-soft) calc(var(--t-4)) both}
+.pan .tj-ya{stroke-width:2}
+.pan .band{transform-origin:500px 500px;animation:panfall var(--t-4) var(--e-print) backwards;
+  animation-delay:calc(var(--i) * var(--t-stagger))}
+@keyframes panfall{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.pan.is-still .band{animation:none}
+/* 现在时一分钟一次：重绘不许每分钟开一次场。白针、定轴与中宫太极的入场只走首绘那一遍，
+   此后每次重绘都停在终值上——走动的是读数，不是动画。 */
+.pan.is-still .g-sun,.pan.is-still .anchor,.pan.is-still .tj-turn,.pan.is-still .tj-gua{animation:none}
+.pan.is-dim .band{opacity:.2}
+.pan.is-dim .band.is-hot,.pan.is-dim .g-sun{opacity:1}
+/* 选环：十六环退到淡处，选中一环径向外扩半分，两道白界自针位起绕环描出一周。
+   入场动效填 mode 用 backwards 而非 both：both 会把 opacity:1 永久钉在环上，
+   此后任何一淡一显都压不过它，盘就再不能只提一环。 */
+.pan .band-zoom{transform-origin:500px 500px;transition:transform var(--t-3) var(--e-print)}
+/* 两道界画套在和环带同一个 band-zoom 里，共用 --pan-zoom 与同一条过渡：环外扩半分，界也外扩半分，
+   永远压在带缘上，不会一个走一个停。不选环时界画半径归零，留着也不占画，故不用 display 开关
+   ——display:none 会让子层的过渡失去起点，一显示就跳到终值，反而和环带错开。 */
+.pan .g-sel{transform:rotate(calc(var(--sel-phi,0) * 1deg));transform-origin:500px 500px}
+.pan .sel-o,.pan .sel-i{fill:none;stroke:var(--yang);stroke-width:1.4;stroke-dasharray:1000;stroke-dashoffset:1000}
+.pan.is-sel .band{opacity:.15;transition:opacity var(--t-3) var(--e-soft)}
+.pan.is-sel .band.is-sel{opacity:1}
+.pan.is-sel .band.is-sel .band-zoom,.pan.is-sel .g-sel .band-zoom{transform:scale(var(--pan-zoom))}
+/* 悬停是预览、选中是定读：已提一环时再掠过邻环，那一环也要提到满不透明好比较，
+   但只提透明度，不外扩也不描白界——盘上同时只许有一环被当作在读的那一环。 */
+.pan.is-sel.is-dim .band.is-hot{opacity:1}
+.pan.is-sel .g-sel.is-draw .sel-o,.pan.is-sel .g-sel.is-draw .sel-i{animation:seldraw calc(var(--t-4) * 1.4) var(--e-thread) forwards}
+.pan.is-sel .g-sel.is-draw .sel-i{animation-delay:var(--t-2)}
+@keyframes seldraw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.pan-side{display:flex;flex-direction:column;gap:var(--s5);position:sticky;top:calc(var(--mast-h,120px) + var(--s5))}
+.pan-rail{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.pan-rbtn{font-family:var(--f-ui);font-size:var(--fs-label);line-height:1.4;color:var(--fg-3);
+  background:none;border:1px solid var(--hair);border-radius:var(--r);padding:var(--s2) var(--s3);cursor:pointer;
+  transition:border-color var(--t-2) var(--e-soft),color var(--t-2) var(--e-soft),background var(--t-2) var(--e-soft)}
+.pan-rbtn:hover{border-color:var(--hair-2);color:var(--fg)}
+.pan-rbtn.is-on{border-color:var(--yang);color:var(--yang);background:var(--yang-wash)}
+.pan-say{border-top:1px solid var(--hair-2);padding-top:var(--s4)}
+/* 画幅要靠横滑才看得全时，才在盘下留一句提示；宽屏这句是废话，收着 */
+.pan-tip{display:none}
+.pan-say h3{font-size:var(--fs-h3);font-weight:700;line-height:1.5;overflow-wrap:break-word;min-width:0}
+.pan-say p{margin-top:var(--s3);font-size:var(--fs-sub);line-height:1.85;color:var(--fg-2)}
+.pan-say.is-intro p{color:var(--fg-2)}
+.pan-read{margin-top:var(--s4);display:flex;flex-direction:column;gap:var(--s1)}
+.pan-read li{font-size:var(--fs-sub);line-height:1.8;color:var(--fg);padding-bottom:var(--s2);
+  border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+.pan-read li:last-child{border-bottom:0}
+.pan-cite{margin-top:var(--s5);border-top:1px solid var(--hair);padding-top:var(--s3)}
+.pan-cite blockquote{font-size:var(--fs-sub);line-height:1.9;color:var(--fg-2);margin:0}
+.pan-cite figcaption{margin-top:var(--s2);font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.pan-cite a{color:var(--yang)}
+.pan-cite a:hover{color:var(--yang-2)}
+.pan-algo{margin-top:var(--s4);font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.pan-algo .chip{margin-inline-end:var(--s2)}
+
+/* ============ 数与界 ============ */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--hair);border-block:1px solid var(--hair)}
+.figs .fg{background:var(--bg);padding:var(--s6) var(--s4) var(--s5)}
+.figs .fn{font-size:clamp(38px,5vw,62px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.figs .fn em{font-style:normal;font-size:.42em;color:var(--fg-2);margin-left:.16em}
+.figs .fl{margin-top:var(--s3);font-weight:700}
+.figs .fs{margin-top:var(--s2);font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-3);line-height:1.65}
+.bounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(var(--s5),4vw,var(--s7))}
+.bounds .bd h3{font-size:var(--fs-h3);font-weight:700}
+.bounds .bd p{margin-top:var(--s3);color:var(--fg-2);font-size:var(--fs-sub);line-height:1.85}
+.bounds .bd{border-top:1px solid var(--hair);padding-top:var(--s4)}
+
+/* 场景与上手：三类查核各给一个入口，五步给一条路径。
+   卡面沿用边界三卡的骨架（一线压顶、题重文轻），步骤沿用门类长廊的三栏数序——
+   数序用汉字，与同页「一二三四五六七」的门类读法同手，不另起一套编号。 */
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(var(--s5),4vw,var(--s7))}
+.uses .use{border-top:1px solid var(--hair);padding-top:var(--s4)}
+.uses .use h3{font-size:var(--fs-h3);font-weight:700}
+.uses .use p{margin-top:var(--s3);color:var(--fg-2);font-size:var(--fs-sub);line-height:1.85}
+.steps{display:grid}
+.st-row{display:grid;grid-template-columns:var(--s6) minmax(0,140px) minmax(0,1fr);gap:var(--s4);
+  align-items:start;padding-block:var(--s4);border-top:1px solid var(--hair)}
+.st-row:last-child{border-bottom:1px solid var(--hair)}
+.st-row .sn{font-family:var(--f-song);font-size:var(--fs-sub);color:var(--fg-3)}
+.st-row .st-t{font-weight:700;font-size:var(--fs-sub);line-height:1.85}
+.st-row .st-b{color:var(--fg-2);font-size:var(--fs-sub);line-height:1.85}
+
+/* ============ 算法长廊 ============ */
+.reg-row{display:grid;grid-template-columns:var(--s6) minmax(0,180px) minmax(0,1fr);gap:var(--s4);
+  align-items:start;padding-block:var(--s5);border-top:1px solid var(--hair)}
+.reg-row:last-child{border-bottom:1px solid var(--hair)}
+.reg-row .rn{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);padding-top:var(--s2)}
+.reg-row .rf{font-weight:700}
+.reg-row .rf span{display:block;font-family:var(--f-ui);font-size:var(--fs-label);font-weight:400;color:var(--fg-3);margin-top:2px}
+.reg-row .ri{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+.reg-row .ri a{font-size:15.5px;color:var(--fg-2);border-bottom:1px solid transparent;
+  transition:color var(--t-2) var(--e-soft),border-color var(--t-2) var(--e-soft)}
+.reg-row .ri a:hover{color:var(--yang);border-bottom-color:var(--yang)}
+.reg-row .ri a i{font-style:normal;font-family:var(--f-ui);font-size:11px;color:var(--fg-3);margin-left:.25em;vertical-align:.12em}
+
+/* ============ 底本长廊 ============ */
+/* 22 部一次排尽：书脊排成一面墙，不靠横滚找剩下的那几册。
+   栏宽只定下限，多余的分给各脊；题名长过一脊之高者自行分栏，不裁字。 */
+.spines{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));
+  gap:var(--s3) var(--s2)}
+.spine{min-height:236px;background:var(--bg-2);
+  border:1px solid var(--hair);padding:var(--s4) var(--s1) var(--s3);display:flex;flex-direction:column;
+  align-items:center;gap:var(--s3);overflow:hidden;
+  transition:border-color var(--t-2) var(--e-soft),transform var(--t-3) var(--e-print),background var(--t-2) var(--e-soft)}
+.spine:hover{border-color:var(--yang);transform:translateY(-4px);background:var(--bg-3)}
+.spine .st{writing-mode:vertical-rl;text-orientation:upright;font-size:17px;font-weight:700;line-height:1.35;
+  overflow-wrap:anywhere}
+.spine .sf{margin-top:auto;text-align:center;font-family:var(--f-ui);font-size:11px;line-height:1.5;color:var(--fg-3)}
+.spine .sf b{display:block;font-weight:400;color:var(--yang)}
+
+/* ============ 证据 ============ */
+.evkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.evkey .ek{background:var(--bg);padding:var(--s5)}
+.evkey .ek h3{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-h3)}
+.evkey .ek p{margin-top:var(--s3);font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-2);line-height:1.75}
+.evbar{display:flex;align-items:center;gap:var(--s4);margin-top:var(--s6);flex-wrap:wrap}
+.grade{display:inline-grid;place-items:center;min-width:20px;height:24px;padding:0 var(--s2);
+  font-family:var(--f-ui);font-size:11.5px;font-weight:600;border:1px solid currentColor;border-radius:var(--r)}
+.grade-A{color:var(--yang)} .grade-B{color:var(--hui)} .grade-C{color:var(--fg-3)}
+
+/* ============ 归属 ============ */
+.src-list li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:var(--s4);
+  padding-block:var(--s4);border-top:1px solid var(--hair);font-size:var(--fs-sub);line-height:1.8;color:var(--fg-2)}
+.src-list li:last-child{border-bottom:1px solid var(--hair)}
+.src-list .sk{font-family:var(--f-ui);color:var(--fg-3)}
+.src-list a{color:var(--fg);border-bottom:1px solid var(--hair-2)}
+.src-list a:hover{color:var(--yang)}
+
+/* 块接块才需要这一档间距工具类，其余一律由组件自身承担 */
+.mt-4{margin-top:var(--s4)}.mt-5{margin-top:var(--s5)}.mt-6{margin-top:var(--s6)}.mt-8{margin-top:var(--s8)}
+
+/* ============ 通用控件 ============ */
+.btn{display:inline-flex;align-items:center;min-height:32px;gap:var(--s2);padding:12px var(--s5);border:1px solid var(--hair-2);
+  border-radius:var(--r);background:none;font-family:var(--f-ui);font-size:15px;cursor:pointer;
+  transition:border-color var(--t-2) var(--e-soft),color var(--t-2) var(--e-soft),background var(--t-2) var(--e-soft),
+            transform var(--t-1) var(--e-press)}
+.btn:active,button:active{transform:translateY(1px) scale(.985)}
+[disabled],:disabled{opacity:.45;cursor:not-allowed}
+.btn:hover{border-color:var(--yang);color:var(--yang)}
+.btn.primary{background:var(--yang);border-color:var(--yang);color:var(--on-yang)}
+.btn.primary:hover{background:var(--yang-2);border-color:var(--yang-2);color:var(--on-yang)}
+.btn.ghost{padding:var(--s2) var(--s4);font-size:var(--fs-sub);border-color:var(--hair)}
+a.arrow{border-bottom:1px solid var(--hair-2);transition:color var(--t-2) var(--e-soft),border-color var(--t-2) var(--e-soft)}
+a.arrow:hover{color:var(--yang);border-bottom-color:var(--yang)}
+.chip{display:inline-flex;align-items:center;gap:var(--s1);padding:var(--s2) var(--s3);border:1px solid var(--hair);border-radius:var(--r);
+  font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-2);background:none;cursor:pointer;
+  transition:border-color var(--t-2) var(--e-soft),color var(--t-2) var(--e-soft)}
+button.chip:hover{border-color:var(--yang);color:var(--yang)}
+.chip.plain{border-color:transparent;background:var(--wash);cursor:default}
+.chip.st-miss{color:var(--fg-3);border-style:dashed}
+.chip.st-ku{color:var(--warn)}
+.field{display:block;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.field>span{display:block;margin-bottom:var(--s2)}
+input[type=search],input[type=text],input[type=number],select{
+  width:100%;padding:var(--s2) var(--s3);background:var(--bg-3);border:1px solid var(--edge);border-radius:var(--r);
+  font-family:var(--f-ui);font-size:15px;transition:border-color var(--t-2) var(--e-soft)}
+input:focus,select:focus{border-color:var(--hui);outline:none}
+.rd-bar-in input{max-width:360px;justify-self:end}
+input[type=number]{font-variant-numeric:tabular-nums}
+.hint{font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-3);line-height:1.8;overflow-wrap:break-word;min-width:0}
+.note{font-size:var(--fs-sub);color:var(--fg-2);line-height:1.85}
+.loading{font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-3)}
+.param-warn{font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--warn);border-left:2px solid var(--warn);
+  padding-left:var(--s3);line-height:1.7}
+.ic{width:1em;height:1em;flex:none}
+
+/* ============ 算法台 ============ */
+.page-h{text-wrap:balance;font-size:var(--fs-disp);font-weight:700;line-height:1.35;overflow-wrap:break-word;min-width:0}
+.page-lead{margin-top:var(--s4);max-width:64ch;color:var(--fg-2);font-size:var(--fs-lead);line-height:1.8;overflow-wrap:break-word;min-width:0}
+.bench{display:grid;grid-template-columns:minmax(0,232px) minmax(0,1fr);gap:clamp(var(--s5),4vw,var(--s8));
+  padding-block:var(--s7) var(--s9)}
+.rail{position:sticky;top:calc(var(--mast-h,120px) + var(--s5));align-self:start;max-height:calc(100vh - var(--mast-h,120px) - var(--s7));
+  overflow:auto;padding-right:var(--s3);border-right:1px solid var(--hair);padding-block:var(--s2)}
+.rail-h{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);margin-bottom:var(--s3)}
+.rail-grp{margin-bottom:var(--s5)}
+.rail-grp>.gh{font-weight:700;font-size:var(--fs-sub);margin-bottom:var(--s2)}
+.rail-i{display:flex;align-items:baseline;gap:var(--s2);width:100%;text-align:left;background:none;border:0;
+  padding:var(--s2) 0;font-family:var(--f-ui);font-size:14.5px;color:var(--fg-2);cursor:pointer;
+  transition:color var(--t-2) var(--e-soft),transform var(--t-2) var(--e-soft)}
+.rail-i:hover{color:var(--fg);transform:translateX(2px)}
+.rail-i[aria-current=true]{color:var(--yang);font-weight:600}
+.rail-i i{font-style:normal;font-size:11px;color:var(--fg-3);margin-left:auto}
+.rail-x{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--hair)}
+
+.stage{min-width:0}
+.stage-hd{padding-bottom:var(--s5);border-bottom:1px solid var(--hair)}
+.stage-hd h1{text-wrap:balance;font-size:var(--fs-disp);line-height:1.35;font-weight:700;overflow-wrap:break-word;min-width:0}
+.stage-meta{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);margin-top:var(--s4);align-items:center}
+.sec{margin-top:var(--s7)}
+.sec-h{font-size:var(--fs-h3);font-weight:700;padding-bottom:var(--s3);border-bottom:1px solid var(--hair);margin-bottom:var(--s4)}
+.run{margin-top:var(--s6);border:1px solid var(--hair);background:var(--bg-2);padding:var(--s5)}
+.params{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);margin-top:var(--s4)}
+.params .field{flex:1 1 78px;min-width:70px}
+.params .field.wide{flex:2 1 180px}
+.run-btns{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5);align-items:center}
+.ladder{display:flex;flex-wrap:wrap;gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:var(--s5)}
+.ladder li{flex:1 1 150px;background:var(--bg-2);padding:var(--s3) var(--s4);min-width:0}
+.ladder .rk{display:block;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.ladder .rv{display:block;margin-top:2px;font-size:17px;font-variant-numeric:tabular-nums;word-break:break-word}
+.ladder.snap .rv{animation:press var(--t-3) var(--e-print) both}
+.out{margin-top:var(--s5)}
+.out-hd{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.out-hd h2{font-size:var(--fs-h2);font-weight:700}
+.verbatim{margin-top:var(--s4);border-left:2px solid var(--yang);padding-left:var(--s5)}
+.verbatim>summary{font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-3);cursor:pointer;padding-block:var(--s1)}
+.verbatim-body{font-size:var(--fs-body);line-height:2;white-space:pre-wrap;overflow-wrap:break-word}
+.verbatim-warn{margin-top:var(--s4);font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-3);line-height:1.8;max-width:60ch}
+.mech{max-width:64ch;line-height:1.95}
+.muted{color:var(--fg-3)}
+.kv{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3)}
+
+/* 出处逐条 */
+.cites{display:grid;gap:var(--s5)}
+.cite{padding-top:var(--s4);border-top:1px solid var(--hair)}
+.cite:first-child{border-top:0;padding-top:0}
+.cite .src{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
+.cite-name{font-weight:700;border-bottom:1px solid var(--hair-2);transition:color var(--t-2) var(--e-soft),border-color var(--t-2) var(--e-soft)}
+.cite-name:hover{color:var(--yang);border-bottom-color:var(--yang)}
+.cite-name.plain{color:var(--fg-2);border-bottom:0;font-weight:400}
+.cite .excerpt{margin-top:var(--s3);max-width:70ch;font-size:var(--fs-body);line-height:2;color:var(--fg-2)}
+.cite .excerpt .tp{margin:0}
+.cite .exp{margin-top:var(--s3)}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--hair)}
+.tbl{width:100%;border-collapse:collapse;font-family:var(--f-ui);font-size:var(--fs-sub)}
+.tbl th,.tbl td{padding:var(--s3) var(--s4);text-align:left;vertical-align:top;border-bottom:1px solid var(--hair);line-height:1.7}
+.tbl thead th{background:var(--bg-2);color:var(--fg-2);font-weight:600;white-space:nowrap}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:var(--wash)}
+.tbl .k{color:var(--fg-3);white-space:nowrap;width:1%}
+.tbl .num{font-variant-numeric:tabular-nums;color:var(--fg-3)}
+.tbl .basis{max-width:40ch}
+/* 算法名列不换行：320px 下五列挤在一起，标签折到三行就读不成一个词条了，宁可让表身横滚 */
+.tbl td a{white-space:nowrap}
+.tbl a{border-bottom:1px solid var(--hair-2)}
+.tbl a:hover{color:var(--yang)}
+
+/* ============ 盘局馆 ============ */
+.board{margin-top:var(--s6)}
+.board>*{max-width:820px}
+/* 洛书九宫 */
+.pt9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair-2);
+  border:1px solid var(--hair-2);max-width:560px}
+.pc{position:relative;background:var(--bg-2);padding:var(--s3);min-height:132px;
+  animation:rise var(--t-3) var(--e-print) both;animation-delay:calc(var(--i) * var(--t-stagger) / 2)}
+/* 白底一格：洗色是半透明的，须压在不透明的面上，否则连底一起发灰，字就糊了 */
+.pc.is-on{background-color:var(--bg-2);background-image:linear-gradient(var(--pan-wash),var(--pan-wash));
+  outline:1px solid var(--yang);outline-offset:-1px}
+.pc.is-shi .pc-gate{color:var(--yang)}
+.pc-h{display:flex;align-items:baseline;gap:var(--s2);font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.pc-h i{font-style:normal;font-weight:600;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.pc-god{margin-top:var(--s3);font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.pc-star,.pc-gate{margin-top:var(--s1);font-size:16.5px;color:var(--fg);line-height:1.5}
+.pc-gate{color:var(--fg-2)}
+.pc-gan{margin-top:var(--s3);display:flex;align-items:baseline;gap:var(--s3)}
+.pc-gan b{font-size:21px;font-weight:700;color:var(--yang)}
+.pc-gan i{font-style:normal;font-size:15px;color:var(--fg-2)}
+.pc-x{margin-top:var(--s5);font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);line-height:1.7}
+.pt-key{margin-top:var(--s4);font-family:var(--f-ui);font-size:var(--fs-sub);line-height:1.9;color:var(--fg-3);max-width:64ch}
+.pt-key .kb{color:var(--yang)}
+.pt-key .kb.is-move{color:var(--yang)}
+.pt-key i{font-style:normal;display:inline-block;width:var(--s3)}
+/* 紫白四盘 */
+.pt-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s5)}
+.pt-unit figcaption{display:flex;align-items:baseline;gap:var(--s3);margin-bottom:var(--s3);
+  font-family:var(--f-ui);font-size:var(--fs-sub);font-weight:600;color:var(--fg-2)}
+.pt-unit figcaption span{font-weight:400;color:var(--fg-3)}
+.pt-unit .pt9{max-width:none}
+.pt-unit .pc{min-height:74px;animation:none}
+.pt-unit .pc-star{margin-top:var(--s4);font-size:19px}
+/* 两盘相叠（年月家）：各盘仍是四行满格，故不套紫白四盘那种矮格 */
+.pt-pair{display:grid;gap:var(--s6)}
+.pt-pair .pt9{max-width:560px}
+.pt-pair .pt-unit .pc{min-height:132px;animation:rise var(--t-3) var(--e-print) both;
+  animation-delay:calc(var(--i) * var(--t-stagger) / 2)}
+/* 先后天两图并置：同一副九宫只换名，分列才看得见是名在换、位不动 */
+.pt-pair-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pt-pair-2 .pt9{max-width:none}
+/* 先天一格多行四象，后天无此行；格高取先天之量，两图底边才齐。
+ * 卦名 26px，格内边须过其半字宽，故左右退到 --s4 */
+.pt-pair-2 .pt-unit .pc{min-height:152px;padding:var(--s4)}
+/* 一格的第一行总是抬头，不论内核给了几行：缺神盘之式，星行便是首行 */
+.pc-h+*{margin-top:var(--s3)}
+/* 环盘 */
+.pt-wheel{display:flex;justify-content:center}
+.wheel{width:100%;max-width:600px;aspect-ratio:1;color:var(--fg-3)}
+.wheel .frame,.wheel .frame-in{fill:none;stroke:var(--hair-2);stroke-width:1}
+.wheel .frame-in{stroke:var(--hair)}
+.wheel .wsec{fill:none;stroke:var(--hair);stroke-width:1}
+.wheel .wsec-now{fill:var(--pan-wash);stroke:none}
+.wheel .lb{font-family:var(--f-ui);font-size:16px;fill:var(--fg-3)}
+.wheel .lb-key{fill:var(--fg-2)}
+.wheel .lb-lg{font-family:var(--f-song);font-size:23px}
+.wheel .lb-md{font-family:var(--f-song);font-size:17px;fill:var(--fg-2)}
+.wheel .lb-sm{font-size:13.5px}
+.wheel .lb-now{fill:var(--yang)}
+.wheel .wt{font-family:var(--f-ui)}
+.wheel .wt-1{font-family:var(--f-song);font-size:26px;font-weight:700;fill:var(--fg)}
+.wheel .wt-2{font-size:15px;fill:var(--fg-2)}
+.wheel .wt-3{font-size:13.5px;fill:var(--fg-3)}
+.wheel .band{transform-origin:320px 320px;animation:panfall var(--t-4) var(--e-print) both;
+  animation-delay:calc(var(--i) * var(--t-stagger) / 2)}
+/* 盘侧之块 */
+.pt-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s6);margin-top:var(--s7)}
+.pt-blk{border-top:1px solid var(--hair);padding-top:var(--s4);min-width:0}
+.blk-h{font-family:var(--f-ui);font-size:var(--fs-label);font-weight:600;color:var(--fg-3);margin-bottom:var(--s3)}
+.blk-note{margin-top:var(--s3);font-family:var(--f-ui);font-size:var(--fs-sub);line-height:1.8;color:var(--fg-3)}
+.ke4,.sc3{display:grid;gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.ke4 li,.sc3 li{display:flex;align-items:baseline;gap:var(--s3);background:var(--bg-2);padding:var(--s2) var(--s3)}
+.ke4 li>span,.sc3 li>span{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);flex:none;width:3em}
+.ke4 li>b,.sc3 li>b{font-size:19px;font-weight:700;color:var(--yang)}
+.ke4 li>em,.sc3 li>em{font-style:normal;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.ke4 li>i,.sc3 li>i{font-style:normal;font-size:16px}
+.ke4 li>u{text-decoration:none;margin-left:auto;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+/* 十二宫盘 */
+.pt12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(96px,1fr));
+  gap:1px;background:var(--hair-2);border:1px solid var(--hair-2);max-width:760px}
+.zc{background:var(--bg-2);padding:var(--s3);min-width:0;
+  animation:rise var(--t-3) var(--e-print) both;animation-delay:calc(var(--i, 0) * var(--t-stagger) / 3)}
+.zc.is-ming{background-color:var(--bg-2);background-image:linear-gradient(var(--pan-wash),var(--pan-wash));
+  outline:1px solid var(--yang);outline-offset:-1px}
+.zc-n{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.zc-n em{font-style:normal;margin-left:var(--s1);color:var(--hui)}
+.zc-s{margin-top:var(--s2);line-height:1.7}
+.zc-s b{font-size:17px;font-weight:700}
+.zc-s i{font-style:normal;font-size:14.5px;color:var(--fg-2);margin-inline-start:.3em}
+.zc-s u{text-decoration:none;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.zc-s .is-hua,.zc-f{color:var(--yang)}
+.zc-f{margin-top:var(--s1);font-family:var(--f-ui);font-size:var(--fs-label);line-height:1.6}
+.zc-m{margin-top:var(--s2);font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);
+  display:flex;justify-content:space-between;gap:var(--s2)}
+.zt{background:var(--bg);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s1);min-width:0}
+.zt-t{font-size:19px;font-weight:700}
+.zt-r{font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg);line-height:1.7}
+.zt-r span{color:var(--fg-3);margin-right:var(--s2)}
+.zt-b{margin-top:auto;padding-top:var(--s3);font-family:var(--f-ui);font-size:var(--fs-label);
+  line-height:1.75;color:var(--fg-3)}
+/* 六爻 */
+.pt6 .is-move{background-color:var(--bg-2);background-image:linear-gradient(var(--pan-wash),var(--pan-wash))}
+/* tr:hover 的 background 简写会把洗色清掉，故动爻一行悬停时把两层洗色自己叠回来 */
+.pt6 tbody tr.is-move:hover{background-image:linear-gradient(var(--pan-wash),var(--pan-wash)),linear-gradient(var(--wash),var(--wash))}
+/* 十一列在窄屏必横移，钉住名行的一列；此格自持底色，须随所在行同色 */
+.pt6 td:first-child,.pt6 thead th:first-child{position:sticky;left:0;z-index:1;background-color:var(--bg-2);border-right:1px solid var(--hair)}
+.pt6 tbody tr:hover td:first-child{background-color:var(--wash)}
+.pt6 tbody tr.is-move td:first-child{background-image:linear-gradient(var(--pan-wash),var(--pan-wash))}
+.pt6 .y-bar{width:96px}
+.pt6 .y-bar i{display:inline-block;vertical-align:middle;width:38%;height:7px;background:var(--fg-2)}
+.pt6 .y-bar b{display:inline-block;vertical-align:middle;width:14%}
+.pt6 .y-i,.pt6 .y-e{white-space:nowrap}
+.pt6 .y-e{color:var(--yang);font-weight:600}
+.pt6 .y-h{font-size:13px;color:var(--fg-3)}
+.pt6 .y-none{color:var(--fg-3)}
+.pt6 .y-t{white-space:nowrap;color:var(--fg-2)}
+/* 动静一栏只让变爻提白：静爻尽染则此栏无从指认，动爻已有白底一行标出 */
+.pt6 .is-move .y-t{color:var(--yang)}
+/* 四柱 */
+.pt4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--hair-2);
+  border:1px solid var(--hair-2);max-width:760px}
+.pz-c{background:var(--bg-2);padding:var(--s4) var(--s3);min-width:0;
+  animation:rise var(--t-3) var(--e-print) both;animation-delay:calc(var(--i) * var(--t-stagger))}
+.pz-c.is-on{background-color:var(--bg-2);background-image:linear-gradient(var(--pan-wash),var(--pan-wash));
+  outline:1px solid var(--yang);outline-offset:-1px}
+.pz-k{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.pz-gz{margin-top:var(--s2);display:flex;gap:var(--s1)}
+.pz-gz b{font-size:clamp(26px,3.4vw,34px);font-weight:700;line-height:1.2}
+.pz-l{margin-top:var(--s2);font-size:15px;line-height:1.6}
+.pz-l span{display:block;font-family:var(--f-ui);font-size:11.5px;color:var(--fg-3)}
+.pz-cg{margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--hair)}
+.pz-cg>span{display:block;font-family:var(--f-ui);font-size:11.5px;color:var(--fg-3);margin-bottom:var(--s1)}
+.pz-cg i{display:block;font-style:normal;font-size:16px;line-height:1.7}
+.pz-cg i em{font-style:normal;font-family:var(--f-ui);font-size:11.5px;color:var(--fg-3);margin-left:.3em}
+.is-now{color:var(--yang)}
+.mc1{font-size:15.5px;line-height:1.9;color:var(--fg-2)}
+/* ---- 数图三盘：河图洛书、先后天八卦方位、十二宫分野 ---- */
+.fig-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s7) var(--s6);align-items:start}
+.fig>figcaption{display:flex;align-items:baseline;gap:var(--s3);margin-bottom:var(--s3);
+  font-family:var(--f-ui);font-size:var(--fs-sub);font-weight:600;color:var(--fg-2)}
+.fig>figcaption span{font-weight:400;color:var(--fg-3)}
+.fig-note{margin-top:var(--s5);font-family:var(--f-ui);font-size:var(--fs-sub);line-height:1.9;color:var(--fg-3);max-width:66ch}
+/* 数图不施白：点、线、字只取墨版三档 */
+.wheel .dt-yang{fill:var(--fg-2)}
+.wheel .dt-yin{fill:none;stroke:var(--fg-3);stroke-width:1.2}
+.wheel .lb-name{font-family:var(--f-song);font-size:21px;fill:var(--fg)}
+.wheel .lb-name2{font-size:14px}
+.wheel .wx-se{stroke:var(--hair-2);stroke-width:1.4}
+.wheel .wx-ke{stroke:var(--hair-2);stroke-width:1;stroke-dasharray:5 4}
+.wheel .wxn{fill:var(--bg-3);stroke:var(--hair-2);stroke-width:1}
+.wheel .wxn-t{font-family:var(--f-song);font-size:19px;fill:var(--fg)}
+.pt-wheel-sm .wheel{max-width:340px}
+/* 洛书点阵：HTML 格，奇偶之别与河图同一 */
+.lu9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hair-2);
+  border:1px solid var(--hair-2);max-width:340px}
+/* 洛书与河图并置，两图同随栏宽缩放；点与字放大一档，才不致一强一弱 */
+.fig .lu9{max-width:600px}
+.fig .lc{min-height:min(30vw,170px);padding:var(--s4) var(--s3)}
+.fig .lc-n{font-size:clamp(21px,4.2vw,26px)}
+.fig .dots{grid-template-columns:repeat(2,clamp(9px,1.9vw,13px));gap:clamp(4px,1vw,8px)}
+.fig .dots i{width:clamp(9px,1.9vw,13px);height:clamp(9px,1.9vw,13px)}
+.fig .lc-f{font-size:clamp(11.5px,2vw,13px)}
+.lc{background:var(--bg-2);padding:var(--s3) var(--s2);min-height:112px;display:flex;flex-direction:column;
+  align-items:center;animation:rise var(--t-3) var(--e-print) both;animation-delay:calc(var(--i) * var(--t-stagger) / 2)}
+.lc-n{font-family:var(--f-song);font-size:21px;font-weight:700;color:var(--fg)}
+.lc-f{margin-top:auto;padding-top:var(--s2);font-family:var(--f-ui);font-size:11.5px;color:var(--fg-3)}
+.dots{display:grid;grid-template-columns:repeat(2,9px);justify-content:center;gap:4px;margin-top:var(--s2)}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--fg-2)}
+.dots:not(.is-ji) i{background:none;box-shadow:inset 0 0 0 1.2px var(--fg-3)}
+.dots.is-ji i:last-child{grid-column:1/-1;justify-self:center}
+.lu15,.wx-tot,.fy-var{list-style:none;display:grid;gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:var(--s4)}
+.fy-var{gap:0;margin-top:var(--s3)}
+.lu15 li,.wx-tot li{display:flex;align-items:baseline;gap:var(--s3);background:var(--bg-2);padding:var(--s2) var(--s3)}
+.lu15 li>span,.wx-tot li>span{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);flex:none;width:6em}
+.lu15 li>b{font-weight:400;font-size:16px}
+.lu15 li>em,.wx-tot li>em{font-style:normal;margin-left:auto;font-family:var(--f-ui);font-size:var(--fs-label);
+  color:var(--fg-3);font-variant-numeric:tabular-nums}
+.wx-tot li>b{font-family:var(--f-song);font-size:18px}
+.wx-tot .is-tot{background-image:linear-gradient(var(--wash),var(--wash))}
+/* 八卦九宫：卦名与爻画，阴爻以一段空拆成两截 */
+.gg-n{margin-top:var(--s3);font-family:var(--f-song);font-size:26px;font-weight:700;line-height:1.2}
+.gg-y{margin-top:var(--s2);display:grid;gap:4px;max-width:96px}
+.gg-y i{display:block;height:6px}
+.gg-y .yy{background:var(--fg-2)}
+.gg-y .yn{background:linear-gradient(90deg,var(--fg-2) 0 42%,transparent 42% 58%,var(--fg-2) 58% 100%)}
+.gg-x,.gg-none{margin-top:var(--s2);font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.gg-none{margin-top:var(--s4)}
+/* 梅花三柱：本·互·变并置，爻画自上位读至初爻。动爻白底一行，变卦所易之爻白画，体用二字是内核所指故提白 */
+.pt-mh{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s5)}
+.mh-col{border:1px solid var(--hair);padding:var(--s4) var(--s3);min-width:0}
+.mh-col figcaption{display:flex;align-items:baseline;gap:var(--s2);font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.mh-col figcaption i{font-style:normal;font-family:var(--f-song);font-size:18px;font-weight:700;color:var(--fg)}
+.mh-g{margin-top:var(--s3)}
+.mh-t{margin-top:var(--s3);font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.mh-t:first-child{margin-top:0}
+.mh-r{display:flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s2);margin:0 calc(var(--s2) * -1)}
+.mh-p{flex:none;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.mh-bar{flex:1;max-width:120px;height:7px;background:var(--fg-2)}
+.mh-bar.yn{background:linear-gradient(90deg,var(--fg-2) 0 42%,transparent 42% 58%,var(--fg-2) 58% 100%)}
+.mh-s{flex:none;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.mh-ty{margin-left:var(--s2);font-family:var(--f-ui);font-weight:600;color:var(--yang-ink)}
+.mh-wx{margin-left:var(--s1);font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.mh-r.is-dong{background-color:var(--bg-2);background-image:linear-gradient(var(--pan-wash),var(--pan-wash))}
+.mh-r.is-bian .mh-bar{background:var(--yang)}
+.mh-r.is-bian .mh-bar.yn{background:linear-gradient(90deg,var(--yang) 0 42%,transparent 42% 58%,var(--yang) 58% 100%)}
+/* 加爻次序树：横长之图，不占环形的方框 */
+.wheel-tree{aspect-ratio:64/39}
+.wheel .trunk{stroke:var(--hair-2);stroke-width:1}
+.wheel .lb-tj{font-family:var(--f-song);font-size:20px;font-weight:700;fill:var(--fg)}
+.wheel .lb-ly{font-family:var(--f-song);font-size:18px;fill:var(--fg)}
+.wheel .lb-sx{font-family:var(--f-song);font-size:16px;fill:var(--fg-2)}
+.wheel .lb-gua{font-family:var(--f-song);font-size:18px;fill:var(--fg)}
+.wheel .yao{stroke:var(--fg-2);stroke-width:5}
+/* 分野：不等分之弧，唯今宿今宫与白针提白 */
+.wheel .fy-arc{fill:none;stroke:var(--hair);stroke-width:1}
+.wheel .fy-needle{stroke:var(--yang);stroke-width:1.5}
+.wheel .fy-dot{fill:var(--yang)}
+.fy-tbl{font-size:15px}
+.fy-tbl td.fy-n{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg-2)}
+.fy-tbl tbody tr.is-on{background-color:var(--bg-2);background-image:linear-gradient(var(--pan-wash),var(--pan-wash))}
+.fy-tbl tbody tr.is-on:hover{background-image:linear-gradient(var(--pan-wash),var(--pan-wash)),linear-gradient(var(--wash),var(--wash))}
+.fy-var li{background:var(--bg-2);padding:var(--s2) var(--s3);font-family:var(--f-ui);font-size:var(--fs-sub);
+  line-height:1.8;color:var(--fg-2)}
+/* 建除值日环：交节叠值之日序，八日一行；交节之日并列两值，其字是内核所并，故提白 */
+.jc-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:var(--hair);
+  border:1px solid var(--hair);margin-top:var(--s3)}
+.jc-d{background:var(--bg-2);padding:var(--s2) var(--s1);display:grid;gap:1px;justify-items:center;min-width:0;
+  animation:rise var(--t-3) var(--e-print) both;animation-delay:calc(var(--i) * var(--t-stagger) / 2)}
+.jc-m{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.jc-m.is-void{visibility:hidden}
+.jc-dd{font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-2);font-variant-numeric:tabular-nums}
+.jc-z{margin-top:var(--s1);font-family:var(--f-song);font-size:19px;font-weight:700;color:var(--fg)}
+.jc-v{font-family:var(--f-song);font-size:16px;color:var(--fg-2)}
+.jc-d.is-jie{box-shadow:inset 0 0 0 1px var(--yang)}
+.jc-d.is-jie .jc-v{color:var(--yang-ink)}
+.jc-d.is-now{background-color:var(--bg-3);background-image:linear-gradient(var(--pan-wash),var(--pan-wash))}
+/* 生旺墓绝表：十二支一列、五行一重。月建一列白洗、日辰一列白框，两列的支字是历元读数；
+ * 位名是底本之数，故只以明暗分其有据与顺行推得，不借白色。 */
+.sw-wrap{overflow-x:auto;margin-top:var(--s3)}
+.sw{display:grid;grid-template-columns:3.6em repeat(12,minmax(42px,1fr));gap:1px;background:var(--hair);
+  border:1px solid var(--hair)}
+.sw-lb{background:var(--bg-2);padding:var(--s2) var(--s1);display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-2)}
+.sw-ss{grid-column:span 3;background:var(--bg-2);padding:var(--s1) 0;text-align:center;
+  font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-2)}
+.sw-ss.is-dang{color:var(--yang)}
+.sw-h{background:var(--bg-2);padding:var(--s2) var(--s1);text-align:center;font-family:var(--f-song);
+  font-size:17px;font-weight:700;color:var(--fg);animation:rise var(--t-3) var(--e-print) both;
+  animation-delay:calc(var(--i) * var(--t-stagger) / 2)}
+.sw-h.is-mz,.sw-h.is-dz{color:var(--yang)}
+.sw-j{background:var(--bg-2);padding:var(--s2) var(--s1);display:grid;gap:2px;justify-items:center;white-space:nowrap;
+  font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-2);animation:rise var(--t-3) var(--e-print) both;
+  animation-delay:calc(var(--i) * var(--t-stagger) / 2)}
+.sw-j b{font-family:var(--f-song);font-size:15px;font-weight:700;color:var(--fg-2)}
+.sw-j i{font-style:normal}
+.sw-c{background:var(--bg-2);padding:var(--s2) var(--s1);text-align:center;white-space:nowrap;
+  font-family:var(--f-song);font-size:14.5px;line-height:1.6;color:var(--fg-2);
+  animation:rise var(--t-3) var(--e-print) both;
+  animation-delay:calc(var(--i) * var(--t-stagger) / 2)}
+.sw-c.is-4{color:var(--fg);font-weight:700}
+.sw .is-mz{background-color:var(--bg-2);background-image:linear-gradient(var(--pan-wash),var(--pan-wash))}
+.sw .is-dz.is-cap{box-shadow:inset 1px 0 0 var(--yang),inset -1px 0 0 var(--yang),inset 0 1px 0 var(--yang)}
+.sw .is-dz.is-mid{box-shadow:inset 1px 0 0 var(--yang),inset -1px 0 0 var(--yang)}
+.sw .is-dz.is-foot{box-shadow:inset 1px 0 0 var(--yang),inset -1px 0 0 var(--yang),inset 0 -1px 0 var(--yang)}
+.sw-r{font-family:var(--f-song);font-size:16px;font-weight:700;color:var(--fg-2)}
+.sw-r.is-dang{color:var(--yang)}
+.sw-s4{display:grid;gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.sw-t4{background:var(--bg-2);padding:var(--s2) var(--s3);display:flex;align-items:baseline;gap:var(--s3);
+  flex-wrap:wrap;font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-2)}
+.sw-t4 b{font-family:var(--f-song);font-size:16px;color:var(--fg-2);flex:none}
+.sw-t4 i{font-style:normal}
+.sw-t4.is-on{background-color:var(--bg-2);background-image:linear-gradient(var(--pan-wash),var(--pan-wash))}
+.sw-t4.is-on b{color:var(--yang)}
+.sw-t4 .is-wang{color:var(--yang);font-weight:600}
+.sw-st{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.sw-st li{font-family:var(--f-song);font-size:15px;color:var(--fg-3);border:1px solid var(--hair);
+  padding:var(--s1) var(--s2)}
+.sw-st li.is-4{color:var(--fg);border-color:var(--hair-2)}
+/* 神煞查法表册：五表同一式。首行是历元四柱之干支局时，左列是所查之事，格内但著所值之支。
+ * 白洗＝历元四柱有此一列，提白＝查得之值与四柱同字，两色皆当场比对而得；
+ * 宗镜一派天喜与天医同环，故其行让位（暗其色），不另设色。数表依套印纪律不提白者唯让位之格。 */
+.ss-sec{margin-top:var(--s7)}
+.ss-tt{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);margin-bottom:var(--s2)}
+.ss-sub{margin-top:var(--s2);font-family:var(--f-ui);font-size:var(--fs-sub);line-height:1.9;color:var(--fg-3);max-width:64ch}
+.ss-wrap{overflow-x:auto}
+/* 窄屏时列宽下限之和会超出容器盒，故令盒随轨而长、裁切交还外裹，横移真正落到 .ss-wrap 上，末列不致被裁去。
+ * 首列粘住左缘，表横移时行首之事名不随列而失；底色本实，不必另加描边。 */
+.ss{display:grid;grid-template-columns:4.6em repeat(var(--n),minmax(34px,1fr));gap:1px;min-width:max-content;
+  background:var(--hair);border:1px solid var(--hair)}
+.ss>.ss-lb{position:sticky;left:0;z-index:1}
+.ss-lb{background:var(--bg-2);padding:var(--s2) var(--s1);display:grid;gap:1px;align-content:center;
+  justify-items:center;text-align:center;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-2)}
+.ss-lb b{font-family:var(--f-song);font-size:15px;font-weight:700;color:var(--fg-2);line-height:1.5}
+.ss-lb i{font-style:normal;line-height:1.4}
+.ss-h{background:var(--bg-2);padding:var(--s2) var(--s1);text-align:center;
+  animation:rise var(--t-3) var(--e-print) both;animation-delay:calc(var(--i) * var(--t-stagger) / 2)}
+.ss-h b{display:block;font-family:var(--f-song);font-size:17px;font-weight:700;color:var(--fg);line-height:1.4}
+.ss-h i{font-style:normal;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);line-height:1.4}
+.ss-h.is-on{background-color:var(--bg-2);background-image:linear-gradient(var(--pan-wash),var(--pan-wash))}
+.ss-h.is-on b{color:var(--yang)}
+.ss-c{background:var(--bg-2);padding:var(--s2) var(--s1);text-align:center;white-space:nowrap;
+  font-family:var(--f-song);font-size:15px;line-height:1.5;color:var(--fg-2);
+  animation:rise var(--t-3) var(--e-print) both;animation-delay:calc(var(--i) * var(--t-stagger) / 2)}
+.ss-c i{display:block;font-style:normal;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3)}
+.ss-c.is-many{white-space:normal;word-break:break-all;font-size:12.5px;line-height:1.45;letter-spacing:.02em}
+.ss-c.is-hit,.ss-c.is-hit i{color:var(--yang-ink)}
+.ss-c.is-same{color:var(--fg-3)}
+/* 第二十三盘：行首与列首同档，历元所值一格描框，外格于格角留白痕，窄屏由 .ss-wrap 横移 */
+.ss-lb.is-on{background-color:var(--bg-2);background-image:linear-gradient(var(--pan-wash),var(--pan-wash))}
+.ss-lb.is-on b{color:var(--yang)}
+.ss-c.is-yang{outline:1px solid var(--yang);outline-offset:-1px}
+.ss-c.is-wg{background-image:linear-gradient(135deg,var(--yang-wash) 0 7px,transparent 7.5px)}
+.ge-mx .ss{grid-template-columns:4.2em repeat(var(--n),minmax(46px,1fr))}
+/* 第二十四盘：闰余之数表的原式一列是底本元文，长句须折行，故令盒不随轨而长，四列同档落在容器之内 */
+.ll-t3 .ss{min-width:0;grid-template-columns:4.6em minmax(9em,2.2fr) repeat(3,minmax(5.5em,1fr))}
+.ll-t3 .ss-c.is-many{text-align:left;white-space:normal;word-break:normal;font-size:13px;line-height:1.75;padding-left:max(8px,.5em);padding-right:max(8px,.5em)}
+/* 第二十五盘：百法方阵。淡墨者其条须待本命而不判，虚线者内核只列目录不作判定，格下小字是内核所出之类名。
+ * 「淡墨」之名自第二十四盘即著于说明而未落于样式，其时 dim 之格与常格同色、说明落空，此处一并补上。 */
+.ss-c.is-dim{color:var(--fg-3)}
+/* 淡墨只做一层：墨色降到 --fg-3 便已是「不判」，再叠一道 opacity 就把字压到 2.7:1，
+ * 读的人不是看见次要，是看不见。降等差改用字重担，对比度留在 6.3:1。 */
+.ss-c.is-dim b{font-weight:400}
+.ss-c.is-que{outline:1px dashed var(--hair-2);outline-offset:-4px;color:var(--fg-3)}
+.bf-mx .ss{grid-template-columns:3.4em repeat(var(--n),minmax(52px,1fr))}
+.ss-que li.is-hit{color:var(--yang-ink);border-color:var(--yang)}
+.ss-jj{list-style:none;display:grid;gap:var(--s3);font-family:var(--f-ui);font-size:var(--fs-sub);
+  line-height:1.85;color:var(--fg-2)}
+.ss-jj b{font-family:var(--f-song);font-size:15px;font-weight:700;color:var(--fg);margin-right:var(--s2)}
+.ss-que{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s2)}
+.ss-que li{font-family:var(--f-song);font-size:15px;color:var(--fg-3);border:1px solid var(--hair);
+  padding:var(--s1) var(--s2)}
+/* 第二十盘：八目之名与其所值之日 */
+.jz-list{list-style:none;display:grid;gap:var(--s4)}
+.jz-list li{border-top:1px solid var(--hair);padding-top:var(--s2)}
+.jz-list b{font-family:var(--f-song);font-size:15px;font-weight:700;color:var(--fg)}
+.jz-list li>i{font-style:normal;font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);margin-left:var(--s2)}
+/* 第二十二盘：诀文与禄存诸句里历元所值之句，句身与所解之星同提白 */
+.jz-list li.is-now b,.jz-list li.is-now .jz-ds{color:var(--yang)}
+.jz-ds{margin-top:var(--s1);font-family:var(--f-song);font-size:15px;line-height:1.9;color:var(--fg-2)}
+/* 第二十一盘：一格四字之名，列宽自成一档；窄屏仍由 .ss-wrap 横移，格内两行不落空 */
+.gy-sec .ss{grid-template-columns:4em repeat(var(--n),minmax(70px,1fr))}
+.ss-figs{margin-top:var(--s7)}
+.ss-figs .pan-cite{break-inside:avoid}
+@media (min-width:1000px){.ss-figs{column-count:2;column-gap:var(--s7)}}
+@media (min-width:1500px){.ss-figs{column-count:3;column-gap:var(--s7)}}
+/* 窄屏：viewBox 整体缩小，故各档字面同步上抬，使盘上每一行都还在。
+ * 分野盘是例外：外环二十七弧窄处不足三度，度字一层在窄屏必相压，故舍去——度数具于下表，不曾丢失 */
+@media (max-width:560px){
+  .wheel .lb-lg{font-size:30px}.wheel .lb-md{font-size:25px}.wheel .lb-sm{font-size:22px}
+  .wheel .lb-xiu{font-size:22px}.wheel .lb-du{display:none}
+  .wheel .wt-1{font-size:32px}.wheel .wt-2{font-size:26px}.wheel .wt-3{font-size:24px}
+  .pt-quad{grid-template-columns:minmax(0,1fr)}
+  .pt6{font-size:13.5px}.pt6 td:first-child,.pt6 th:first-child{padding-left:var(--s2)}
+  .zc-s b{font-size:15.5px}.pt12{grid-template-rows:repeat(4,minmax(84px,1fr))}
+  .pz-gz b{font-size:26px}
+  .fig-pair{grid-template-columns:minmax(0,1fr)}
+  .lu9{max-width:none}.pt-wheel-sm .wheel{max-width:300px}
+  .wheel .lb-name{font-size:30px}.wheel .lb-name2{font-size:22px}
+  .wheel .wxn-t{font-size:27px}.wheel .wxn{stroke-width:1.6}
+  .wheel .lb-gua{font-size:30px}.wheel .lb-sx{font-size:26px}.wheel .lb-ly{font-size:28px}.wheel .lb-tj{font-size:32px}
+  .wheel .yao{stroke-width:9}.wheel .dt-yin{stroke-width:1.6}
+  .gg-n{font-size:30px}.gg-y{max-width:150px}
+  .fy-tbl{font-size:13.5px}
+  .jc-z{font-size:17px}.jc-v{font-size:14px}
+  .sw-h{font-size:15.5px}.sw-c{font-size:13px}.sw-lb{padding:var(--s2) 0}
+}
+
+/* ============ 文献馆 ============ */
+.lib-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);margin-top:var(--s6);align-items:end}
+.lib-bar .go{height:41px}
+.bookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:1px;background:var(--hair);
+  border:1px solid var(--hair);margin-top:var(--s6)}
+.bookcard{background:var(--bg);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2);min-width:0;
+  transition:background var(--t-2) var(--e-soft),transform var(--t-3) var(--e-print)}
+.bookcard:hover{background:var(--bg-3)}
+.bookcard .bt{font-size:19px;font-weight:700;overflow-wrap:break-word}
+.bookcard .bm{font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-3)}
+.bookcard .bx{font-family:var(--f-ui);font-size:var(--fs-label);color:var(--fg-3);margin-top:auto;padding-top:var(--s3)}
+.bookcard .bx b{color:var(--yang);font-weight:600}
+.sres{margin-top:var(--s5);display:grid;gap:var(--s3)}
+.sres .hit{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:var(--s4);
+  padding:var(--s4) 0;border-top:1px solid var(--hair);align-items:start}
+.sres .hit .hb{font-weight:700}
+.sres .hit .hs{font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-3);margin-top:2px}
+.sres .hit .ht{font-size:15.5px;line-height:1.85;overflow-wrap:break-word}
+
+/* ============ 底本阅读 ============ */
+.rd{padding-bottom:var(--s9)}
+.rd-bar{position:sticky;top:var(--mast-h,120px);z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);padding-block:var(--s3)}
+.rd-bar-in{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad);display:grid;
+  grid-template-columns:auto minmax(0,auto) minmax(180px,1fr);gap:var(--s4);align-items:center}
+.rd-title{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.backlink{display:inline-flex;align-items:center;gap:var(--s1);min-height:32px;white-space:nowrap;font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-2);
+  background:none;border:0;cursor:pointer;padding:0}
+.backlink:hover{color:var(--yang)}
+.s-nav{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+.s-nav .chip{cursor:pointer;white-space:nowrap}
+.rd-grid{max-width:var(--wrap);margin:0 auto;padding:var(--s7) var(--pad) 0;
+  display:grid;grid-template-columns:minmax(0,44em) minmax(0,248px);gap:clamp(var(--s6),5vw,var(--s8));align-items:start}
+.pane{min-width:0;font-size:17.5px;line-height:2.05}
+.pane .tp{margin:0 0 1.05em;text-indent:2em;overflow-wrap:break-word;
+  animation:growline var(--t-3) var(--e-print) both}
+.pane .tp-c{text-indent:2em}   /* 分行而来的后续段照旧缩进：一句一段是本版的排法，缩进就不该只落在一行的头一段上 */
+.pane .tp-h{text-indent:0;font-weight:700;margin-top:1.9em;font-size:1.12em}
+.pane .tp-q{text-indent:0;border-left:2px solid var(--hair-2);padding-left:var(--s4);color:var(--fg-2)}
+.pane .tp-l{text-indent:0;padding-left:var(--s4)}
+.pane .tp-sep{height:1.4em;text-indent:0}
+/* 分批挂载的哨兵：它站在已挂内容的末尾，进视野即续下一批，读完即从 DOM 消失 */
+.pane .tp-more{height:1px;margin:0}
+.pane .tp-tab{font-family:var(--f-ui);font-size:.86em;line-height:1.75;white-space:pre;overflow-x:auto;
+  letter-spacing:-.1em;text-indent:0;font-variant-numeric:tabular-nums}
+.pane .tp-tab .fw{letter-spacing:0}
+.pane .tp-cite{box-shadow:inset 3px 0 0 var(--yang);padding-left:var(--s4)}
+.pane .tp-q.tp-cite{border-left-color:var(--yang);box-shadow:none}
+mark{background:var(--yang-wash);color:var(--yang-ink);padding:0 2px;border-radius:var(--r);box-shadow:inset 0 -1px 0 var(--yang)}
+.rd-side{position:sticky;top:calc(var(--mast-h,120px) + var(--rd-bar-h,76px));min-width:0;font-family:var(--f-ui);font-size:var(--fs-sub)}
+.rd-side .sh{font-size:var(--fs-label);color:var(--fg-3);margin-bottom:var(--s2)}
+.rd-side .sh+.sh,.rd-side dl+.sh,.rd-side p+.sh{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--hair)}
+.rd-side dl{display:grid;grid-template-columns:minmax(0,64px) minmax(0,1fr);gap:var(--s1) var(--s3);line-height:1.7}
+.rd-side dt{color:var(--fg-3)}
+.rd-side dd{margin:0;color:var(--fg-2)}
+.rd-side p{color:var(--fg-2);line-height:1.8}
+.backidx{display:grid;gap:var(--s2)}
+.backidx .chip.idx{display:flex;align-items:baseline;gap:var(--s2);max-width:100%;white-space:nowrap;padding:var(--s2)}
+.idx-rule{flex:none}
+.idx-chap{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right;color:var(--fg-3)}
+.rd-side summary{cursor:pointer;color:var(--fg-2);font-size:var(--fs-sub);padding-block:var(--s2)}
+
+/* ============ 溯源之路 ============ */
+.x-thread{position:fixed;inset:0;z-index:45;width:100%;height:100%;pointer-events:none;overflow:visible}
+.x-thread path{fill:none;stroke:var(--yang);stroke-width:1.5;stroke-linecap:round}
+.x-thread .x-mark{stroke:var(--yang);stroke-width:1;transform-box:fill-box;transform-origin:center}
+
+/* ============ 页脚 ============ */
+.foot{border-top:1px solid var(--hair);background:var(--bg-2);margin-top:var(--s9)}
+.foot-in{max-width:var(--wrap);margin:0 auto;padding:var(--s7) var(--pad);display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--s5)}
+.foot p{font-family:var(--f-ui);font-size:var(--fs-sub);color:var(--fg-3);line-height:1.8}
+.foot a{color:var(--fg-2);border-bottom:1px solid var(--hair-2)}
+.foot a:hover{color:var(--yang)}
+
+/* 页脚系统状态条：槽位在 HTML 里先占住，高度不随 pwa.js 的结果变（首访不再把页脚顶下去）。
+ * 一行小字靠右，安装钮取 .btn.ghost 再小一档，与页脚同一字体同一色阶。 */
+.foot-sys{border-top:1px solid var(--hair)}
+.foot-sys-in{max-width:var(--wrap);margin:0 auto;padding:var(--s3) var(--pad);
+  min-height:calc(var(--s3) * 2 + var(--fs-label) * 1.5);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--s2) var(--s4);
+  font-family:var(--f-ui);font-size:var(--fs-label);line-height:1.5;color:var(--fg-3)}
+.sysbar .chip{padding:var(--s1) var(--s3);font-size:var(--fs-label)}
+.sysbar .btn.install{padding:var(--s1) var(--s3);font-size:var(--fs-label);border-color:var(--hair-2)}
+.sysbar button.chip{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--hair-2)}
+.sysbar button.chip:hover{color:var(--yang);text-decoration-color:var(--yang)}
+
+/* ============ 断点 ============ */
+/* 环说不与盘并列时，画幅独占一行；此时环表与解说并排铺在盘下，取数不变。 */
+@media (max-width:1320px){
+  .panbox{grid-template-columns:minmax(0,1fr)}
+  /* 一列之后行号不再手工派：机枢、盘、环表与解说顺次各自成一行。 */
+  .pan-hub,.pan-stage,.pan-side{grid-column:1;grid-row:auto}
+  /* 一列之后，两行的格位就不必再派：盘、机枢、环表与解说顺次各自成一行。 */
+  .pan-side{grid-row:auto}
+  .pan-side{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);
+    gap:var(--s5) var(--s7);align-items:start}
+}
+/* 屏宽给不了九百px 的画幅，就不要把盘压小：整盘按最小画幅铺开，多出来的部分横向滑动。
+   切在边缘的字由 data-sx 渐隐，右缘一淡就是「还能滑」。 */
+@media (max-width:920px){
+  .pan-side{grid-template-columns:minmax(0,1fr)}
+  .pan-stage{display:flex;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pan-stage::-webkit-scrollbar{display:none}
+  .pan{min-width:880px}
+  .pan-tip{display:block;margin-top:var(--s3);font-size:var(--fs-label);line-height:1.6;color:var(--fg-3)}
+}
+@media (max-width:1100px){
+  /* 首幕在 flex 报头里是个子项：堆叠成单列后若不撑满，它便按内容缩成窄窄一栏，
+     两侧各让出一大片空白，仪表也跟着变小。平板的正解是把整行给它。 */
+  .cover-in{width:100%;grid-template-columns:minmax(0,1fr);gap:var(--s7)}
+  .dial,.readout{width:min(100%,440px)}
+  .rd-grid{grid-template-columns:minmax(0,1fr)}
+  .rd-side{position:static;border-top:1px solid var(--hair);padding-top:var(--s5)}
+}
+@media (max-width:900px){
+  .bench{grid-template-columns:minmax(0,1fr);gap:var(--s6);padding-block:var(--s6) var(--s8)}
+  /* 窄屏：目录不再铺在正文之前，收成粘在报头下的一横条。
+     组名留在条内当分隔牌，右缘渐隐即「还能往右滑」的提示，当前项进面时由脚本拨到中段。 */
+  .rail{position:sticky;top:var(--mast-h,120px);z-index:20;max-height:none;border-right:0;
+    border-bottom:1px solid var(--hair);padding-block:var(--s3);align-self:auto;
+    background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);
+    display:flex;align-items:center;gap:var(--s5);overflow-x:auto;overscroll-behavior-x:contain;
+    scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail-grp{display:flex;align-items:center;gap:var(--s2);margin:0;flex:none}
+  .rail-grp>.gh{margin:0;font-size:var(--fs-label);color:var(--fg-3);white-space:nowrap}
+  .rail-i{width:auto;flex:none;padding:var(--s1) var(--s3);border:1px solid var(--hair);border-radius:var(--r);
+    font-size:var(--fs-sub)}
+  .rail-i:hover{transform:none;border-color:var(--yang)}
+  .rail-i[aria-current=true]{border-color:var(--yang);background:var(--yang-wash)}
+  .rail-i i{margin-left:var(--s2)}
+  .rail-x{display:flex;align-items:center;gap:var(--s2);margin:0;padding:0;border-top:0;flex:none}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bounds,.evkey,.uses{grid-template-columns:minmax(0,1fr)}
+  .reg-row,.st-row{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .src-list li{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+  .sres .hit{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+  .readout{grid-template-columns:minmax(0,1fr)}
+  .rd-bar-in{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--s2)}
+  .rd-title{grid-column:1/-1;order:-1}
+}
+@media (max-width:560px){
+  .mast-in{flex-wrap:wrap;gap:var(--s3) var(--s4)}
+  .nav{order:3;width:100%;margin-left:0;gap:var(--s5)}
+  .hero{font-size:clamp(34px,11vw,54px)}
+  .figs{grid-template-columns:minmax(0,1fr)}
+  .spines{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .spine{min-height:198px}
+  .rd-grid,.rd-bar-in{padding-inline:var(--s5)}
+}
+@media (max-width:560px){.dial .lb{font-size:15px}.dial .lb-now,.dial .lb-nx{font-weight:600}
+  .dial,.readout{width:min(100%,288px)}
+  .cover{padding-block:var(--s6)}}
+@media (hover:none){
+  .chip,.cite-name,.backlink,.foot a,.rail-i,.arrow{position:relative}
+  .chip::before,.cite-name::before,.backlink::before,.foot a::before,.rail-i::before,.arrow::before{
+    content:"";position:absolute;inset:-9px -4px}
+}
+
+/* ============ 状态、折叠与补遗 ============ */
+[hidden]{display:none !important}
+.st-miss{color:var(--fg-3)}
+.excerpt.folded>:nth-child(n+3){display:none}
+.pane{animation:fadein var(--t-2) var(--e-soft) both}
+.pane .tp{animation:none}
+.rd-bar-in{grid-template-columns:auto minmax(0,auto) minmax(140px,1fr) auto}
+.rd-here{display:none;max-width:var(--wrap);margin:0 auto;padding:var(--s5) var(--pad) 0;
+  font-size:19px;font-weight:700;line-height:1.6}
+/* ============ 横向溢出的提示 ============ */
+/* 内容被切在边缘却看不出还能滑，等于把一半的书脊和半张表藏了起来。
+   遮罩只在脚本判定真的溢出后才出现（data-sx），渐隐的方向就是还能滑的方向：
+   未滚只隐右缘，滚到底只隐左缘，中途两侧都隐。 */
+[data-sx=start]{-webkit-mask-image:var(--sx-start);mask-image:var(--sx-start)}
+[data-sx=mid]{-webkit-mask-image:var(--sx-mid);mask-image:var(--sx-mid)}
+[data-sx=end]{-webkit-mask-image:var(--sx-end);mask-image:var(--sx-end)}
+/* 错门牌的说明只有一行，落在正文最前，随内容一起滚走，不占任何粘滞层 */
+.route-note{margin-top:var(--s3)}
+
+/* 窄屏：工具栏只留控件——一行「返回 + 命中导航」，一行整幅检索框，书名交给版面首行随正文走。
+   四件里最难让的是命中导航（固定 235 宽），把它和书名争同一列必然两败，故分行不并存。
+   栏高稳在两行之内，返回钮不再被挤成零宽，导航钮也不再折成两截。 */
+@media (max-width:900px){
+  .rd-bar-in{grid-template-columns:auto minmax(0,1fr);row-gap:var(--s2)}
+  .rd-title{display:none}
+  .backlink{grid-column:1;grid-row:1}
+  .s-nav{grid-column:2;grid-row:1;justify-content:flex-end;flex-wrap:nowrap}
+  #q{grid-column:1/-1;grid-row:2;justify-self:stretch;max-width:none}
+  .rd-here{display:block}
+  .rd-grid{padding-top:var(--s3)}
+}

@@ -1,0 +1,44 @@
+{
+  "id": "xael-workbench",
+  "name": "Xael 玄玖灵犀 历算文献工作台",
+  "short_name": "Xael 工作台",
+  "description": "22 部公版古籍底本与 22 套自研历算构造规则对照的数字人文研究工作台：可通读检索、可就地复算、逐条出处可溯源。首次打开后离线可用。学术研究用途，非占卜服务。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "browser"],
+  "orientation": "any",
+  "background_color": "#0a0d12",
+  "theme_color": "#0a0d12",
+  "categories": ["education", "reference", "productivity"],
+  "icons": [
+    { "src": "./xael-appicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./xael-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./favicon-32.png", "sizes": "32x32", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "算法复现台",
+      "short_name": "复现台",
+      "description": "22 套算法就地运行，输出构造过程与原文引述",
+      "url": "./#/algo",
+      "icons": [{ "src": "./xael-maskable-512.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "古籍底本",
+      "short_name": "底本",
+      "description": "22 部公版文献原文照录，可读可检索",
+      "url": "./#/library",
+      "icons": [{ "src": "./xael-maskable-512.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "历法演示",
+      "short_name": "历法",
+      "description": "儒略日、干支、太阳黄经、朔望与节气换算",
+      "url": "./#/calendar",
+      "icons": [{ "src": "./xael-maskable-512.png", "sizes": "512x512", "type": "image/png" }]
+    }
+  ]
+}

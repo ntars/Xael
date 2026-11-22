@@ -1,0 +1,83 @@
+玄玖灵犀 · 历算文献工作台 — 归属与许可声明
+Copyright (c) 2024-2026 星玖工作室 Ntarstudio
+
+本文件随页面一同分发，说明其中各方内容的归属与许可。
+
+
+一、演算内核
+
+本页面内置的历算与式盘构造算法，出自星玖工作室的开源项目「玄玖灵犀 Xael」：
+https://github.com/ntars/Xael
+
+  · 演算内核与跨端共享层 —— Apache License 2.0
+  · 三端外壳、命令行入口与构建、测试工具 —— MIT
+
+再分发或修改本页面所含内核代码时，须依 Apache-2.0 保留版权声明、许可文本与
+各源文件中的声明，并保留上游 NOTICE 文件中的归属声明（第 4 条 d 项）。
+Apache-2.0 另含对贡献者专利的明示授权（第 3 条）。上游许可全文见
+https://github.com/ntars/Xael/blob/main/LICENSE（Apache-2.0）、
+https://github.com/ntars/Xael/blob/main/LICENSE-MIT（MIT），
+分层路由见该仓库的 LICENSING.md。
+
+
+二、古籍底本
+
+随包二十二部古籍的原文属公有领域。整理所加的校勘、标点（句读）、分段、
+目录编排与数字化成果归星玖工作室所有，不随代码许可授予。每部书的著录栏
+逐部注明公版依据与句读来历。
+
+
+三、品牌与界面
+
+「星玖工作室」「Ntarstudio」「玄玖灵犀」「Xael」等名称、标识与界面设计归
+星玖工作室所有，不随代码许可授予。修改版不得使用原品牌暗示官方背书，
+须更换标识或明确标注为非官方版本。
+
+
+四、随包分发的第三方数据表
+
+页面内有两组历算数据表收录自开源库 lunar-javascript 1.6.x（MIT License），
+随包原样分发，版权声明与许可条款如下。
+
+  · 精密朔气表（SHUO_KB、QI_KB、SB、QB 四表）
+    用途：1985 年以前朔日与节气的整日判定（更早年份的级数截断误差可能
+    导致差一日，故改用整日表）。原表出自寿星万年历（许剑伟）的公开朔气
+    数据，经 lunar-javascript 发行包收录。
+
+  · 通书宜忌表与吉凶神煞表（YI_JI、DAY_YI_JI、SHEN_SHA、DAY_SHEN_SHA 四表）
+    用途：黄历宜忌与神煞名目的查表取数。宜忌条目本身为《玉匣记》系公版
+    通书内容，表式与编码经 lunar-javascript 发行包收录。
+
+两组表均为纯数据，内容原样收录，未作改动；所有查表与演算代码由本项目
+依天文算法与传统规则独立实现。
+
+lunar-javascript 项目地址：https://github.com/6tail/lunar-javascript
+
+  MIT License
+
+  Copyright (c) 2018 6tail
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+
+五、第三方运行时依赖
+
+无。本页面不请求任何外部地址，不加载内容分发资源，不运行任何第三方可执行
+代码（第四节的第三方内容只是数据表）；算法、底本与数据全部打包在页面内，
+首次打开后整包进入本机缓存。

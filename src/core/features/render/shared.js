@@ -62,6 +62,14 @@ export function cnNum(n) {
   return STAR_CN[n - 1] || String(n);
 }
 
+/** 实体性别 → 中文（无则 null）：界面传来 male/female 与内核的「男/女」在此归一。 */
+export function zhGender(ent) {
+  const g = ent && (ent.性别 || ent.gender);
+  if (g === 'female' || g === '女') return '女';
+  if (g === 'male' || g === '男') return '男';
+  return null;
+}
+
 /** 句子统一以单个句号收尾（内核文案本身可能已带） */
 export function dot(v) {
   const t = String(v == null ? '' : v).replace(/。+$/, '').trim();

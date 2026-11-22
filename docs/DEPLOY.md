@@ -73,12 +73,34 @@ node tools/build-uni.js
 ## 四、本地开发
 
 ```bash
-npm test          # 1399 项断言，Node 直跑，无测试框架
+npm test          # 1491 项断言，Node 直跑，无测试框架
 npm run build     # 网页 + 小程序
 npm run check     # 十二项发布自检
 npm run check:cites # 文献引用审计
 python3 -m http.server 8080   # 起本地静态服务预览网页版
 ```
+
+若环境只有 Node、没有 npm，可直接用 `node` 调用仓库脚本；项目零依赖，行为与 npm scripts 相同：
+
+```bash
+node tests/run.js
+node tools/build-web.js && node tools/build-mp.js
+node tools/preflight.js
+node tools/check-cites.mjs
+node bin/xael.js ask "排八字 1990年6月15日 10点 男" --text
+```
+
+命令行入口也可使用 `node bin/xael.js list`、`schema`、`version` 查看能力清单、字段契约与版本。
+
+### 新版官网（历算文献工作台）
+
+```bash
+node tools/build-site.js       # 产出 dist/site/，不影响根目录 PWA
+node tools/preflight.js        # 官网关键文件纳入 13 项发布自检
+python3 -m http.server 8081 --directory dist/site
+```
+
+新版官网由 `site/` 与 `src/core` 直接构建，静态数据随包，不引入 npm 依赖。浏览器门禁与公网发布需另行执行，未执行前不得视为线上验收完成。
 
 Service Worker 需要 HTTPS 或 `localhost`；直接用 `file://` 打开会跳过离线缓存。
 

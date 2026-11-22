@@ -18,7 +18,7 @@
 
 [![JavaScript](https://img.shields.io/badge/javascript-ES2015%2B-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg?style=flat-square&color=6da86a)](#)
-[![Tests](https://img.shields.io/badge/tests-1472%20assertions-blue.svg?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-1491%20assertions-blue.svg?style=flat-square)](#)
 
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8.svg?style=flat-square)](#)
 [![WeChat](https://img.shields.io/badge/WeChat%20Mini%20Program-ready-07C160.svg?style=flat-square&logo=wechat&logoColor=white)](#)
@@ -185,7 +185,7 @@ All seven are reproducible and verifiable. Each gives the name, the value, the i
 - **Value**: Solves "I don't know where this result comes from". An embedded third-party distribution means an area of the core that cannot be audited or corrected against source texts.
 - **Implementation**: Before the 5.0.0 rebuild the core embedded third-party calendar and Zi Wei packages; the rebuild **removed all of them**. Lunar calendar, sexagenary, solar terms, Zi Wei star placement, Qi Men, Liu Ren, Liu Yao, Mei Hua and flying stars are all independently implemented across 61 files and 12,518 lines.
 - **Differentiation**: Most open-source projects treat "integrating many libraries" as proof of capability; this project does the opposite — **dependency count is a liability, not an asset**. Projects consulted are declared item by item in NOTICE; only ideas and rules were referenced, never code or data.
-- **Evidence**: `package.json` has an empty `dependencies`; all 1,472 assertions in `npm test` are implemented inside this repository with no test framework.
+- **Evidence**: `package.json` has an empty `dependencies`; all 1,491 assertions in `npm test` are implemented inside this repository with no test framework.
 
 ### Highlight 3: Algorithms follow the source texts, with a 5.36 million case regression
 
@@ -327,7 +327,7 @@ Tests are self-written assertions with no framework, run through `tests/run.js`:
 | `tests/mp-shell.test.js` | 33 |
 | `tests/tolerance.test.js` | 33 |
 | `tests/ai-entry.test.js` | 14 |
-| **Total** | **1,472** |
+| **Total** | **1,491** |
 
 ### 6.3 Projects consulted (ideas only, no code copied)
 
@@ -352,7 +352,7 @@ Additionally: the astronomical series theory comes from Jean Meeus, *Astronomica
 ```bash
 git clone https://github.com/ntars/Xael.git
 cd Xael
-npm test          # 1,472 assertions
+npm test          # 1,491 assertions
 npm run build     # web build (repo root) and mini program build (dist/mp-weixin)
 npm run build:uni # validate the uni-app shell (import/style constraints; HBuilderX produces the artefacts)
 npm run check     # twelve pre-release self-checks
@@ -361,7 +361,9 @@ npm run check:cites # citation audit (every "book · chapter" resolved against r
 
 ### 7.2 Deploying the web build
 
-After `npm run build:web` the repository root is a complete static site. A static host connecting to this repository deploys automatically with no build command. See `docs/DEPLOY.md`.
+After `npm run build:web` the repository root is a complete static site; in environments without npm, run `node tools/build-web.js` instead for the same output. A static host connecting to this repository deploys automatically with no build command. See `docs/DEPLOY.md`.
+
+The new Literature Workbench site is built with `node tools/build-site.js` into `dist/site/`, with the design specification in `docs/SITE-DESIGN.md`. It sits alongside the root PWA and does not overwrite the existing deployment.
 
 ### 7.3 Deploying the WeChat Mini Program
 
@@ -494,7 +496,7 @@ Xael/
 ├── mcp/                         # MCP server: server.js
 ├── skills/xael/                 # AI skill card
 ├── experts/xael/5.0.0/          # Expert pack
-├── tests/                       # 1,472 assertions
+├── tests/                       # 1,491 assertions
 ├── tools/                       # Build and check scripts
 ├── docs/                        # CALIBER-NOTES / EVIDENCE-MAP / COMPARISON-REPORT / DEPLOY
 ├── refs-texts/                  # Base texts of 20 public-domain classics
@@ -608,7 +610,7 @@ Ordered by dependency; each item is a prerequisite for the next.
 ### 18.2 Pre-submit checks
 
 ```bash
-npm test            # 1,472 assertions
+npm test            # 1,491 assertions
 npm run check       # twelve pre-release self-checks
 npm run check:cites # citation audit
 npm run audit:invariants
@@ -1370,9 +1372,9 @@ Correctness follows the **public-domain texts in the repository**, never an exis
 
 | Check | What it governs | Current state |
 |---|---|---|
-| `check:cites` | Every chapter title must be findable in the base text (prevents invented citations) | 255 citations, 0 problems |
+| `check:cites` | Every chapter title must be findable in the base text (prevents invented citations) | 277 citations, 0 problems |
 | `audit-invariants` | Structural invariants (no duplicate star/gate/spirit, value talisman in the value talisman palace, five-element percentages summing to 100…) | 1,680 sample sets, 0 failures |
-| `check:readings` | Every clause of a reading must come verbatim from the base text (prevents polish posing as original) | 312 entries / 643 clauses, 0 untraceable |
+| `check:readings` | Every clause of a reading must come verbatim from the base text (prevents polish posing as original) | 493 entries / 791 clauses, 0 untraceable |
 | `check:refs` | The 20 base texts themselves are not truncated and their header metadata is intact | All 20 pass |
 
 These four are not decoration: `check:cites` once found 87 problems among 178 citations (wrong chapter, wrong volume, wrong book attributed), all resolved item by item.
