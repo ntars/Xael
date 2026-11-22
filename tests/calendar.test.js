@@ -13,6 +13,7 @@ import { xiu28Of } from '../src/core/almanac/lunar-mansions.js';
 import { siLiSiJueOf, yueJiOf, monthBreakOf, criticalDaysOf } from '../src/core/almanac/critical-days.js';
 import {
   solarToLunisolar, lunisolarToSolar, lunarYearDays, leapMonth, lunarDayText,
+  lunarYearStructure,
 } from '../src/core/calendar/lunisolar.js';
 import {
   daySexagenary, daySexagenaryIndex, yearSexagenary, monthSexagenary, hourSexagenary, effectiveDay, hourBranchIndex,
@@ -67,7 +68,8 @@ eq(lunarDayText(2025, 7, 25), '闰六月初一', '2025 闰六月初一');
 eq(leapMonth(2023), 2, '2023 闰二月');
 eq(leapMonth(2025), 6, '2025 闰六月');
 eq(leapMonth(2024), 0, '2024 无闰月');
-eq(lunarYearDays(2024), 384, '2024 农历年天数');
+eq(lunarYearDays(2024), 354, '2024 农历年天数（无闰月为十二月之年）');
+eq(lunarYearDays(2025), 384, '2025 农历年天数（闰六月为十三月之年）');
 // 往返一致（1901-2099 广域抽样）
 let rt = true;
 for (let n = dayNo(1901, 1, 5); n <= dayNo(2099, 12, 25); n += 397) {
@@ -78,6 +80,23 @@ for (let n = dayNo(1901, 1, 5); n <= dayNo(2099, 12, 25); n += 397) {
   if (s2.y !== s.y || s2.m !== s.m || s2.d !== s.d) { rt = false; console.error('往返失败', s, l, s2); break; }
 }
 eq(rt, true, '农历往返一致（1901-2099 抽样）');
+
+// 岁表必须把第二个正月归次年：月数、岁长与相邻正月初一三者逐年自洽（1902-2098 全扫）。
+{
+  let bad = 0, firstBad = '';
+  for (let y = 1902; y <= 2098; y++) {
+    const s = lunarYearStructure(y);
+    const nextFirst = lunarYearStructure(y + 1).firstDayNo;
+    const days = s.months.reduce((a, m) => a + m.days, 0);
+    if (s.months.length !== 12 + (leapMonth(y) ? 1 : 0)
+      || days !== nextFirst - s.firstDayNo || days !== lunarYearDays(y)
+      || s.months.some((m) => m.startDayNo >= nextFirst || m.m > 12)) {
+      bad++;
+      if (!firstBad) firstBad = `${y} 年（${s.months.length} 月 / ${days} 日）`;
+    }
+  }
+  eq(bad, 0, `农历岁表月数与岁长逐年相符（1902-2098）${bad ? `，首处 ${firstBad}` : ''}`);
+}
 
 // ---------- 干支（锚点=公开万年历事实） ----------
 eq(daySexagenary(2000, 1, 1), '戊午', '2000-01-01 戊午日');

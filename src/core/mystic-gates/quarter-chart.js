@@ -179,14 +179,14 @@ export function mysticGatesQuarterChart(input) {
   // 8) 神盘八神：小值符随大值符，阳顺阴逆（随遁）
   const 八神 = arrangeGodsIn(刻干宫, yang);
 
-  // 9) 天盘干：星带本宫之仪；天禽随天芮
-  const S2H = {};
-  for (const hp in STAR_HOME) S2H[STAR_HOME[hp]] = +hp;
+  // 9) 天盘干：星带本宫之仪；天禽随天芮。
+  // STAR_HOME 本就是「星名 → 本位宫」，旧实现又倒置一遍，查星名恒 undefined 而退到默认 2 宫，
+  // 九宫天盘干会全落成同一个字；此处与年月家、时家同用 STAR_HOME[星] 取宫。
   const 天盘干 = {};
   let 禽宫 = 0;
   for (const p in 天盘) {
-    const st = 天盘[p];
-    天盘干[p] = 地盘[homeOf(S2H[st] || 2)];
+    const st = String(天盘[p]).replace('(禽)', '');
+    天盘干[p] = 地盘[homeOf(STAR_HOME[st] || 2)];
     if (st === '天芮') 禽宫 = +p;
   }
 

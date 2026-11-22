@@ -20,8 +20,9 @@ import { BRIGHTNESS, LEVEL_NORM, BRIGHT_SOURCE } from '../src/core/purple-star/d
 import { mysticGatesHourChart } from '../src/core/mystic-gates/hour-chart.js';
 import { mysticGatesDayChart } from '../src/core/mystic-gates/day-chart.js';
 import { mysticGatesPatternsOf } from '../src/core/mystic-gates/patterns.js';
+import { mysticGatesQuarterChart } from '../src/core/mystic-gates/quarter-chart.js';
 import { mysticGatesYearChart } from '../src/core/mystic-gates/year-month-chart.js';
-import { sixRenBifaOf, BIFA, JUDGED } from '../src/core/six-ren/bifa.js';
+import { sixRenBifaOf, BIFA, JUDGED, bifaCondOf, bifaYiOf, BIFA_YI_NAMES } from '../src/core/six-ren/bifa.js';
 import { chartPatternsOf } from '../src/core/four-pillars/patterns.js';
 import { nianMingVerdicts } from '../src/core/six-ren/nian-ming.js';
 import { sixRenChart } from '../src/core/six-ren/chart.js';
@@ -2570,6 +2571,64 @@ eq(!!(zz(1, '鬼假') || {}).依据 || /《遁甲演义·三诈五假》/.test((
 }
 
 export { passed, failed };
+
+// 刻家天盘干：星带本宫之仪，与年月家同一口径；旧实现误倒置 STAR_HOME，九宫会全落同一个干。
+{
+  const ke = mysticGatesQuarterChart({ y: 2024, m: 12, d: 21, h: 12 });
+  const vals = Object.values(ke.天盘干).filter(Boolean);
+  eq(vals.length >= 7, true, '奇门刻家：天盘干覆盖至少七宫（旧实现每宫重复）');
+  eq(new Set(vals).size === vals.length, true, '奇门刻家：天盘干各宫不重复堆叠');
+}
+
+// 四柱与朔望节气换算必须同用 1-based 农历日号；旧实现数组少减一，农历日整体错后一天。
+{
+  for (const [y, m, d, h] of [[2026, 2, 17, 10], [2026, 3, 19, 0], [2026, 6, 1, 12], [2026, 11, 22, 15]]) {
+    const lunar = solarToLunisolar(y, m, d, h);
+    const chart = baziChart({ y, m, d, h, minute: 0, gender: '男' });
+    const expected = `${lunar.y}年${lunar.isLeap ? '闰' : ''}${['正', '二', '三', '四', '五', '六', '七', '八', '九', '十', '冬', '腊'][lunar.m - 1]}月${['初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十', '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'][lunar.d - 1]}`;
+    eq(chart.lunar, expected, `四柱农历日与换算一致：${y}-${m}-${d}`);
+  }
+}
+
+// 毕法赋判据面：一条一枚，箭头左侧只述盘面之据、不泄吉凶，依类须在枚举内。
+{
+  const 判语字 = ['吉', '凶', '宜', '忌', '忧', '畏', '防', '祸', '灾', '病', '死', '丧', '亏', '衰', '损', '危', '喜', '贫', '夭', '败', '贼', '盗', '讼', '非', '伤', '乱', '私', '昏', '晦', '滞', '乖', '违', '失', '难', '劳', '散', '倾', '颓', '困'];
+  const 位名 = ['病符', '丧门', '吊客', '死气', '生气', '华盖', '关神', '天罡', '河魁', '天驿', '旧太岁', '之败', '下贼上', '之贼', '相贼', '鬼贼', '脱气', '财神', '墓神', '旺神', '病神', '白虎', '玄武', '天空', '勾陈', '螣蛇', '朱雀', '太常', '太阴', '天后', '贵人', '青龙', '六合'];
+  let 样 = 0, 条数不符 = 0, 无分隔 = 0, 空件 = 0, 越类 = 0, 脏 = 0;
+  for (let mo = 1; mo <= 12; mo++) for (const d of [2, 9, 16, 23, 30]) for (const h of [0, 4, 8, 12, 16, 20]) {
+    const r = sixRenBifaOf({ y: 2026, m: mo, d, h });
+    if (!r || r.err || !r.命中) continue;
+    样++;
+    if (r.判据.length !== new Set(r.命中.map((x) => x.序)).size) 条数不符++;
+    for (const x of r.判据) {
+      const 说 = (r.命中.find((y) => y.序 === x.序) || {}).说明 || '';
+      if (!String(说).includes('→')) 无分隔++;
+      const 件们 = r.命中.filter((y) => y.序 === x.序).map((y) => bifaCondOf(y.说明));
+      if (!件们.every((c) => x.件.includes(c))) 空件++;
+      if (!BIFA_YI_NAMES.includes(x.依) || !x.件) 越类++;
+      let t = x.件;
+      for (const o of 位名) t = t.split(o).join('□');
+      if (判语字.some((w) => t.includes(w))) 脏++;
+    }
+  }
+  eq(样 > 300, true, `毕法赋：判据抽样足量（${样} 课）`);
+  eq(条数不符, 0, '毕法赋：判据与命中条号一一对应');
+  eq(无分隔, 0, '毕法赋：说明一律作「条件 → 判语」两段');
+  eq(空件, 0, '毕法赋：判据之件确为说明分隔符左半');
+  eq(越类, 0, '毕法赋：判据依类在枚举内且件非空');
+  eq(脏, 0, '毕法赋：判据之半不含判语字样');
+  eq(bifaYiOf('干上戌为日干壬之鬼而乘白虎'), '干上', '毕法赋：依类取判据起语之主位');
+}
+
+// 出料层性别归一：界面 male/female 与内核「男/女」都须落到同一个中文口径。
+{
+  const { zhGender } = await import('../src/core/features/render/shared.js');
+  eq(zhGender({ gender: 'female' }), '女', '出料层：gender=female → 女');
+  eq(zhGender({ 性别: '男' }), '男', '出料层：性别=男 → 男');
+  eq(zhGender({ 性别: '女', gender: 'male' }), '女', '出料层：显式中文字段优先');
+  eq(zhGender({}), null, '出料层：性别缺失不猜');
+}
+
 if (process.argv[1] && process.argv[1].endsWith('core.test.js')) {
   console.log(`通过 ${passed} 项断言，失败 ${failed} 项`);
   process.exit(failed ? 1 : 0);

@@ -1,5 +1,5 @@
 /**
- * tools/preflight.js —— 发布前八项自检（一条命令知全部状态）
+ * tools/preflight.js —— 发布前自检（一条命令知全部状态）
  *
  * 九项：① 版本号单一真源一致 ② 网页版/小程序产物与源一致 ③ 小程序包体 ≤2MB
  *      ④ 全量测试断言通过 ⑤ 关键文件齐全 ⑥ 文档里的数字与实测一致 ⑦ 多端 appid/版本配置齐全
@@ -7,6 +7,7 @@
  *      ⑩ 跨模块结构不变量（星门神不重复、值符落值符宫、五行百分比合计 100 等）
  *      ⑪ 断语数据表逐子句可回溯 ⑫ 参考文献库头部块与结尾完整
  *      ⑪ 断语逐子句可回溯（紫微 168 格断语每一句都要在底本里原样查到）
+ *      ⑬ 核心数字单一真源（README / EVIDENCE / DEPLOY 的引用、断语、底本与测试断言数必须等于实测）
  *
  * 大白话：文档最容易写「66 项断言」而实际变 98 项，所以这里把文档里的数字
  * 和真实跑出来的数字对一遍，对不上就报错。
@@ -24,6 +25,16 @@ const results = [];
 function item(name, ok, detail) {
   results.push({ name, ok, detail });
   console.log(`${ok ? '✓' : '✗'} ${name} —— ${detail}`);
+}
+
+/** 从专项审计脚本的实际输出解析数字，避免文档再写死一份过期快照。 */
+function auditNumbers(script) {
+  try {
+    const out = execFileSync(process.execPath, [join(ROOT, script)], { encoding: 'utf8' });
+    return { ok: true, out };
+  } catch (e) {
+    return { ok: false, out: String((e.stdout || '') + (e.stderr || e.message || '')) };
+  }
 }
 
 // ---- ① 版本 ----
@@ -70,6 +81,22 @@ const assertCount = m ? Number(m[1]) : 0;
 const assertFail = m ? Number(m[2]) : 1;
 item('④ 全量测试', testOk && assertFail === 0, `${assertCount} 项断言通过，${assertFail} 项失败`);
 
+// 复用各专项脚本的真实输出，作为第 ⑬ 项文档数字的单一真源。
+const citesAudit = auditNumbers('tools/check-cites.mjs');
+const readingsAudit = auditNumbers('tools/check-readings.mjs');
+const refsAudit = auditNumbers('tools/check-refs.mjs');
+const citesN = citesAudit.out.match(/总引用\s*(\d+)\s*条｜有问题\s*(\d+)\s*条/);
+const readingsN = readingsAudit.out.match(/——\s*(\d+)\s*格｜(\d+)\s*子句｜(\d+)\s*条回不到底本/);
+const refsN = refsAudit.out.match(/——\s*(\d+)\s*部头部块一致/);
+const facts = {
+  cites: citesN ? Number(citesN[1]) : 0,
+  citesBad: citesN ? Number(citesN[2]) : 1,
+  readings: readingsN ? Number(readingsN[1]) : 0,
+  clauses: readingsN ? Number(readingsN[2]) : 0,
+  refs: refsN ? Number(refsN[1]) : 0,
+  assertions: assertCount,
+};
+
 // ---- ⑤ 关键文件 ----
 const KEY = [
   'LICENSE', 'NOTICE', 'README.md', 'README_EN.md', 'package.json',
@@ -77,6 +104,7 @@ const KEY = [
   'core/calendar/astronomy.js', 'core/calendar/lunisolar.js', 'core/features/analyzer.js',
   'src/shells/mp-weixin/pages/index/index.wxml', 'src/shells/uniapp/pages/index/index.vue',
   'docs/CALIBER-NOTES.md', 'dist/mp-weixin/app.json',
+  'docs/SITE-DESIGN.md', 'site/index.html', 'site/src/app.js', 'site/src/ui/boards.js',
 ];
 const miss = KEY.filter((f) => !existsSync(join(ROOT, f)));
 item('⑤ 关键文件齐全', miss.length === 0, miss.length ? `缺：${miss.join(', ')}` : `${KEY.length} 个关键文件均在`);
@@ -125,6 +153,50 @@ item('⑦ 多端配置', appidOk && uniCfg.versionName === ver, `appid ${mpCfg.a
 // 三端共用同一套 core/shared，壳层只是手工写的薄壳：最容易出的事是壳引用了已删除的接口。
 const uniCheck = await import('./build-uni.js').then((m) => m.check());
 item('⑧ 三壳引用一致', uniCheck.ok, uniCheck.ok ? 'uni-app 壳导入与样式约束全部成立' : (uniCheck.problems || []).join('；'));
+
+// ---- ⑬ 核心数字单一真源 ----
+// 第 ⑥ 项只管断言数；这里把文献库规模、引用数、断语数也一并核对。
+// 文档写成「255 条引用」「20 部底本」这类过期快照会误导复核者，必须拦住。
+const numericDocs = ['README.md', 'README_EN.md', 'CHANGELOG.md', 'docs/DEPLOY.md', 'docs/EVIDENCE-MAP.md'];
+const drift = [];
+// CHANGELOG 会保留「312→493」这类历史阶段记录；只有没被明确标成旧值的数字才是当前态声明。
+const isHistoricalClaim = (line) => /(?:→|->|曾一次查出|历史|旧值|was|previously)/i.test(line);
+const expectClaim = (file, re, expected, label, beforeOk = () => true) => {
+  const txt = readFileSync(join(ROOT, file), 'utf8')
+    .split('\n')
+    .filter((line) => !line.includes('img.shields.io')
+      && !/^\s*>\s*`?(?:https?:\/\/|仓库描述)/.test(line)
+      && !isHistoricalClaim(line))
+    .join('\n');
+  for (const match of txt.matchAll(re)) {
+    const raw = String(match[1] ?? match[0]);
+    const number = raw.match(/\d[\d,]*/)?.[0] ?? '0';
+    // 用 match.index 取前文，避免被捕获组在整条匹配里的位置干扰。
+    const before = txt.slice(Math.max(0, match.index - 80), match.index);
+    if (!beforeOk(before)) continue;
+    if (Number(number.replace(/,/g, '')) !== expected) drift.push(`${file} ${label} 写 ${number}，实测 ${expected}`);
+  }
+};
+for (const file of numericDocs) {
+  if (!existsSync(join(ROOT, file))) continue;
+  expectClaim(file, /总引用\s*(\d+)\s*条/g, facts.cites, '引用数');
+  expectClaim(file, /(\d+)\s*条引用/g, facts.cites, '引用数', (b) => !/曾一次查出/.test(b));
+  expectClaim(file, /(\d+)\s*格\s*\/\s*\d+\s*子句/g, facts.readings, '断语格数');
+  expectClaim(file, /(\d+)\s*格\s*\|\s*\d+\s*子句/g, facts.readings, '断语格数');
+  expectClaim(file, /\d+\s*格\s*\/\s*(\d+)\s*子句/g, facts.clauses, '断语子句数');
+  expectClaim(file, /\d+\s*格\s*\|\s*(\d+)\s*子句/g, facts.clauses, '断语子句数');
+  expectClaim(file, /(\d+)\s*部底本/g, facts.refs, '底本数', (b) => !/库内\s*$/.test(b));
+  expectClaim(file, /refs-texts\/\s*#\s*(\d+)\s*部/g, facts.refs, '底本数');
+  expectClaim(file, /(\d+)\s*部公版古籍底本/g, facts.refs, '底本数');
+  // 第 ⑥ 项专门核对断言数，这里不重复匹配千分位写法（1,472 会被上一版正则截成 472）。
+  expectClaim(file, /(?<![\d,])\d{3,}\s*项断言/g, facts.assertions, '断言数', (b) => /(?:test|npm|合计|通过|全量|总计|\|\s*tests\/|#\s*)/i.test(b));
+  expectClaim(file, /(?<![\d,])\d{3,}\s*assertions/g, facts.assertions, '断言数', (b) => /(?:test|npm|sum|total|full|合计|通过|tests\/)/i.test(b));
+}
+const auditsOk = citesAudit.ok && readingsAudit.ok && refsAudit.ok
+  && facts.citesBad === 0 && facts.readings === 493 && facts.clauses === 791;
+item('⑬ 核心数字单一真源', auditsOk && drift.length === 0,
+  drift.length ? drift.slice(0, 8).join('；')
+    : `引用 ${facts.cites}、断语 ${facts.readings} 格/${facts.clauses} 子句、底本 ${facts.refs} 部、断言 ${facts.assertions}，文档一致`);
 
 // ---- ⑨ 文献引用可回溯 ----
 // 算法口径必须能回溯到公版底本：这里调 tools/check-cites.mjs，

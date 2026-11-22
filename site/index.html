@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0d12" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>玄玖灵犀 Xael 历算文献</title>
+  <meta name="description" content="玄玖灵犀 Xael：依古籍文献自研的 22 套历算与式盘构造算法，随包 22 部公版古籍底本，逐条出处可点开原文、可复算。数字人文研究界面，非占卜服务。" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="玄玖灵犀 Xael" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="./favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" type="image/png" href="./favicon-32.png" sizes="32x32" />
+  <link rel="icon" type="image/png" href="./favicon-16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./src/app.css" />
+</head>
+<body>
+  <a class="skip" href="#view">跳到主内容</a>
+
+  <header class="mast">
+    <div class="mast-in">
+      <a class="brand" href="#/home">
+        <svg class="mk" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+          <g class="mk-glyph" transform="translate(512 512) scale(0.74) translate(-1000 -981.25)">
+            <path d="M1454.685,662.49l64.93,37.51l0,600l-454.665,262.501l0,-152.693l324.574,-184.699l0,-160.158l-351.993,0.055l75.061,-130.01l276.932,0l0.192,-234.995l64.969,-37.51Z" />
+            <path d="M480.385,700l64.97,-37.51l389.696,225.008l0,-449.999l64.95,-37.499l64.95,37.499l-0,525.002l-129.9,74.998l-324.761,-187.515l0,375.016l-129.904,75l0,-600Z" />
+          </g>
+        </svg>
+        <span class="brand-tx"><b class="bt">玄玖灵犀</b><span class="bs">Xael</span></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#/home" data-tab="home">总览</a>
+        <a href="#/algo" data-tab="algo">算法台</a>
+        <a href="#/books" data-tab="books">古籍底本</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="guard" role="note">
+    <div class="guard-in">
+      <span class="gk">数字人文研究界面</span><i class="sep" aria-hidden="true"></i>
+      <span>面向科技史与古籍文献研究</span><i class="sep" aria-hidden="true"></i>
+      <span>结果均为<span class="gk">古典文本原样引述</span></span><i class="sep" aria-hidden="true"></i>
+      <span>非占卜服务</span><i class="sep" aria-hidden="true"></i>
+      <span>数据全在本地</span>
+    </div>
+  </div>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <p>算法内核：<a href="https://github.com/ntars/Xael" target="_blank" rel="noreferrer">ntars/Xael</a>（玄玖灵犀，全仓 MIT），本人的开源项目，先于本界面发布于 GitHub。</p>
+      <p>界面与数据管线：星玖工作室按历算文献官网规范重建。</p>
+      <p>底本：殆知阁公版电子文本，未精校，引用请核对影印本。原文属公有领域，整理所加校勘、句读与编排归星玖工作室，不随代码许可授予。</p>
+      <p>标识与英文名：Xael，星玖工作室。许可与归属全文：<a href="THIRD-PARTY.txt" target="_blank" rel="noreferrer">THIRD-PARTY</a>。</p>
+    </div>
+    <!-- 系统状态条：位置先占下，pwa.js 只填内容，免得注入时把页脚顶下去 -->
+    <div class="foot-sys"><div class="foot-sys-in sysbar" aria-live="polite"></div></div>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

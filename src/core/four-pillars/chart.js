@@ -136,7 +136,7 @@ export function fourPillarsChart(input) {
   return {
     input: { y, m, d, h, minute, gender, sect },
     solar: `${eff.y}-${String(eff.m).padStart(2, '0')}-${String(eff.d).padStart(2, '0')} ${String(h).padStart(2, '0')}:00`,
-    lunar: lunar ? `${lunar.y}年${lunar.isLeap ? '闰' : ''}${LUNAR_MONTH_NAMES[lunar.m - 1]}月${LUNAR_DAY_NAMES[lunar.d]}` : '',
+    lunar: lunar ? `${lunar.y}年${lunar.isLeap ? '闰' : ''}${LUNAR_MONTH_NAMES[lunar.m - 1]}月${LUNAR_DAY_NAMES[lunar.d - 1]}` : '',
     shengxiao,
     pillars,
     日主: { 干: dayGan, 五行: STEMS.find((g) => g.z === dayGan).wx, 阴阳: YY[STEMS.find((g) => g.z === dayGan).yy] },
