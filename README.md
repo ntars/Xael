@@ -40,7 +40,7 @@
 
 ## 一、项目名称与定位
 
-> **仓库描述 / Description**：`玄玖灵犀 Xael —— 本地离线的中华文化术数文献库：四柱八字、紫微斗数、奇门遁甲等 22 项功能从零演算 | An offline Chinese metaphysics library: BaZi, Zi Wei, Qi Men and 19 more functions computed from scratch, no network.`
+> **仓库描述 / Description**：`玄玖灵犀 Xael：本地离线的中华术数文献库，八字、紫微、奇门等 22 项功能从零演算 | An offline Chinese metaphysics library computing BaZi, Zi Wei, Qi Men and 19 more from scratch.`
 >
 > **话题标签 / Topics**（20 个，仅英文）：`bazi`, `chinese-almanac`, `chinese-culture`, `chinese-metaphysics`, `da-liuren`, `digital-humanities`, `divination`, `feng-shui`, `liuyao`, `local-first`, `lunar-calendar`, `meihua-yishu`, `offline-first`, `pwa`, `qimen-dunjia`, `uni-app`, `vanilla-javascript`, `wechat-miniprogram`, `ziwei-doushu`, `almanac`
 
