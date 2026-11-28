@@ -36,13 +36,13 @@
 | 形态 | 浏览器 PWA（已实现）/ 微信小程序（已实现）/ uni-app（已实现，产物由 HBuilderX 生成） |
 | 许可 | MIT（全仓） |
 | 运行时依赖 | 零（纯 JavaScript，不引入任何 npm 包） |
-| 规模 | 内核 61 个模块 12,518 行（含自研天文数据表）；共享层 9 个模块 1,148 行；三端外壳 59 个文件 |
+| 规模 | 内核 94 个模块 22,378 行（含自研天文数据表）；共享层 9 个模块 1,154 行；三端外壳 59 个文件 |
 
 ---
 
 ## 一、项目名称与定位
 
-> **仓库描述 / Description**：`玄玖灵犀 Xael：将中国传统历法与术数文献做成可视化工具——农历节气、八字、紫微、奇门等 22 项，全部在本机从零推算，不查询现成表格、不联网、不调用第三方接口。 | Traditional Chinese calendrics and mantic literature presented as a visual tool: 22 items including solar terms, Four Pillars, Zi Wei and Qi Men, all computed from scratch on the local machine, with no lookup tables, no network and no third-party APIs.`
+> **仓库描述 / Description**：`玄玖灵犀 Xael：将中国传统历法与术数文献做成可视化工具——农历节气、八字、紫微、奇门等 22 项，全部在本机从零推算，不查现成表格、不联网、不调用第三方接口。 | Xael: traditional Chinese calendrics and mantic literature presented as a visual tool — 22 items including solar terms, Four Pillars, Zi Wei and Qi Men, computed from scratch on the local machine.`
 >
 > **话题标签 / Topics**（20 个，仅英文）： `almanac` `bazi` `calendar-conversion` `chinese-classics` `chinese-culture` `da-liuren` `digital-humanities` `ephemeris` `liuyao` `local-first` `lunar-calendar` `meihua-yishu` `offline-first` `pwa` `qimen-dunjia` `sexagenary-cycle` `solar-terms` `textual-research` `uni-app` `ziwei-doushu`
 
@@ -189,7 +189,7 @@
 
 - **亮点名称**：内核零内嵌依赖。
 - **价值**：解决「不知道结果从哪来」的问题。内嵌第三方发行包意味着内核里有一块无法审计、无法按文献校改的区域。
-- **实现方式**：5.0.0 重构前，内核曾内嵌第三方历法/紫微发行包；重构后**全部移除**。农历、干支、节气、紫微安星、奇门、六壬、六爻、梅花、飞星均为本项目独立实现，内核 61 文件 12,518 行。
+- **实现方式**：5.0.0 重构前，内核曾内嵌第三方历法/紫微发行包；重构后**全部移除**。农历、干支、节气、紫微安星、奇门、六壬、六爻、梅花、飞星均为本项目独立实现，内核 94 文件 22,378 行。
 - **差异化**：多数开源项目以「集成多个库」为能力证明，本项目相反——**依赖数量是负债，不是资产**。参考过的项目在 NOTICE 中逐条声明，只参考思路与规则，不复制代码与数据。
 - **证据**：`package.json` 的 `dependencies` 为空；`npm test` 的 1,491 项断言全部在本仓库内实现，无测试框架依赖。
 
@@ -228,7 +228,7 @@
 - **价值**：解决「一个文件两千行、改一处不敢动」的问题。
 - **实现方式**：奇门按「家」拆在 `src/core/mystic-gates/` 下——`hour-chart.js`（时家转盘）、`day-chart.js`（日家）、`quarter-chart.js`（刻家）、`mirror-chart.js`（宝鉴日奇）、`year-month-chart.js`（年家月家）、`flying-chart.js`（飞盘）、`patterns.js`（格局）。六壬在 `src/core/six-ren/` 下——`tables.js` / `three-transmissions.js` / `heavenly-generals.js` / `bifa.js` / `chart.js`。
 - **差异化**：按「术数门类」拆而不是按「技术层次」拆，每个文件单一职责、可单独测试。
-- **证据**：每个模块都有对应断言，`tests/core.test.js` 单文件 1,190 项。
+- **证据**：每个模块都有对应断言，`tests/core.test.js` 单文件 1,207 项。
 
 ### 亮点六：三端共用一套内核
 
@@ -327,7 +327,7 @@ Service Worker 的请求处理顺序：网络 → 缓存 → 离线页。`404.ht
 
 | 文件 | 断言数 |
 |---|---|
-| `tests/core.test.js` | 1,190 |
+| `tests/core.test.js` | 1,207 |
 | `tests/calendar.test.js` | 154 |
 | `tests/geomancy.test.js` | 48 |
 | `tests/mp-shell.test.js` | 33 |
@@ -485,7 +485,7 @@ xael version
 
 ```
 Xael/
-├── src/core/                    # 内核：61 个模块 12,518 行
+├── src/core/                    # 内核：94 个模块 22,378 行
 │   ├── calendar/                # 历法层：儒略日、节气、农历、干支
 │   ├── almanac/                 # 黄历
 │   ├── four-pillars/            # 八字
@@ -497,7 +497,7 @@ Xael/
 │   ├── geomancy/                # 八宅与飞星
 │   ├── features/                # 搜索与归一化
 │   └── common/                  # 共用工具
-├── shared/                      # 共享层：9 个模块 1,148 行
+├── shared/                      # 共享层：9 个模块 1,154 行
 ├── bin/                         # 命令行：xael.js / xael-api.js
 ├── mcp/                         # MCP 服务：server.js
 ├── skills/xael/                 # AI 技能卡
@@ -583,7 +583,7 @@ Xael/
 
 **当前版本 5.0.0**（重构完成）：
 
-- 移除内核内嵌的全部第三方历法/紫微发行包，改为完全自研（61 文件 12,518 行）；
+- 移除内核内嵌的全部第三方历法/紫微发行包，改为完全自研（94 文件 22,378 行）；
 - 算法按库内 22 部公版古籍逐条校正，逐条出处记入 `docs/CALIBER-NOTES.md`；
 - 命名体系全部改为英文；
 - 建立约 536 万例回归对拍基线（`docs/COMPARISON-REPORT.md`）；
