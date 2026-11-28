@@ -6,7 +6,9 @@
 >
 > 演乾坤 · 知天命。
 
-**Xael**（玄玖灵犀）是本地离线的中华文化术数文献库，兼作文献整理、校勘与数字化演算工具。它在你的设备上把历法换算、四柱八字、紫微斗数、奇门遁甲、大六壬、六爻、梅花易数、玄空飞星与黄历择吉**从零算一遍**——不查表、不联网、不调用任何第三方术数接口。
+**将中国传统历法与术数文献做成可视化工具——农历节气、八字、紫微、奇门等 22 项，全部在本机从零推算，不查询现成表格、不联网、不调用第三方接口。**
+
+**Xael**（玄玖灵犀）是一个做文献研究的工具：20 部公版古籍作底本逐条校勘，算农历、算术数、显示界面三件事严格分开——算农历的部分不掺术数，算术数的部分不自己算农历。它明确不是算命服务：给结论必须给依据（哪部书、哪一篇、什么条件），给不出依据的条目不生成；各流派分歧全部写在 `docs/CALIBER-NOTES.md`，任何人都能按自己的说法替换。
 
 ![Release Download](https://img.shields.io/github/downloads/ntars/Xael/total?style=flat-square)
 [![Version](https://img.shields.io/badge/version-5.0.0-fb8500.svg?style=flat-square)](https://github.com/ntars/Xael/releases)
@@ -40,9 +42,9 @@
 
 ## 一、项目名称与定位
 
-> **仓库描述 / Description**：`玄玖灵犀 Xael：本地离线的中华术数文献库，八字、紫微、奇门等 22 项功能从零演算 | An offline Chinese metaphysics library computing BaZi, Zi Wei, Qi Men and 19 more from scratch.`
+> **仓库描述 / Description**：`玄玖灵犀 Xael：将中国传统历法与术数文献做成可视化工具——农历节气、八字、紫微、奇门等 22 项，全部在本机从零推算，不查询现成表格、不联网、不调用第三方接口。 | Traditional Chinese calendrics and mantic literature presented as a visual tool: 22 items including solar terms, Four Pillars, Zi Wei and Qi Men, all computed from scratch on the local machine, with no lookup tables, no network and no third-party APIs.`
 >
-> **话题标签 / Topics**（20 个，仅英文）：`bazi`, `chinese-almanac`, `chinese-culture`, `chinese-metaphysics`, `da-liuren`, `digital-humanities`, `divination`, `feng-shui`, `liuyao`, `local-first`, `lunar-calendar`, `meihua-yishu`, `offline-first`, `pwa`, `qimen-dunjia`, `uni-app`, `vanilla-javascript`, `wechat-miniprogram`, `ziwei-doushu`, `almanac`
+> **话题标签 / Topics**（20 个，仅英文）： `almanac` `bazi` `calendar-conversion` `chinese-classics` `chinese-culture` `da-liuren` `digital-humanities` `ephemeris` `liuyao` `local-first` `lunar-calendar` `meihua-yishu` `offline-first` `pwa` `qimen-dunjia` `sexagenary-cycle` `solar-terms` `textual-research` `uni-app` `ziwei-doushu`
 
 
 **名称**：玄玖灵犀 Xael。「玄玖」取自「玄之又玄」，亦为工作室「星玖」之玖；「灵犀」取「心有灵犀」，指推算结果能与文献原意相通。
