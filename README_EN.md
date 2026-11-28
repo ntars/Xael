@@ -6,7 +6,9 @@
 >
 > Xuanjiu Lingxi · Xael.
 
-**Xael** (玄玖灵犀) is a local, offline library of traditional Chinese mantic literature (术数), also serving as a toolkit for collating, proofreading and digitally computing that corpus. It computes the calendar, Four Pillars, Zi Wei Dou Shu, Qi Men Dun Jia, Da Liu Ren, Liu Yao, Mei Hua Yi Shu, Xuan Kong Fei Xing and the almanac **from first principles, on your device** — no lookup tables, no network, no third-party divination API.
+**Traditional Chinese calendrics and mantic literature presented as a visual tool: 22 items including solar terms, Four Pillars, Zi Wei and Qi Men, all computed from scratch on the local machine, with no lookup tables, no network and no third-party APIs.**
+
+**Xael** is a research tool: twenty public-domain classics are collated entry by entry, and three jobs are kept strictly apart — computing the calendar, computing the mantic rules, and drawing the interface. The calendar side contains no mantic rules; the mantic side never computes its own calendar. It is explicitly not a fortune-telling service: a conclusion must carry its evidence (which book, which chapter, under what conditions), and entries without evidence are not produced; school-dependent choices are declared in `docs/CALIBER-NOTES.md` so anyone can swap in their own conventions.
 
 ![Release Download](https://img.shields.io/github/downloads/ntars/Xael/total?style=flat-square)
 [![Version](https://img.shields.io/badge/version-5.0.0-fb8500.svg?style=flat-square)](https://github.com/ntars/Xael/releases)
@@ -40,9 +42,9 @@
 
 ## 1. Name and Positioning
 
-> **仓库描述 / Description**：`玄玖灵犀 Xael —— 本地离线的中华文化术数文献库：四柱八字、紫微斗数、奇门遁甲等 22 项功能从零演算 | An offline Chinese metaphysics library: BaZi, Zi Wei, Qi Men and 19 more functions computed from scratch, no network.`
+> **仓库描述 / Description**：`玄玖灵犀 Xael：将中国传统历法与术数文献做成可视化工具——农历节气、八字、紫微、奇门等 22 项，全部在本机从零推算，不查询现成表格、不联网、不调用第三方接口。 | Traditional Chinese calendrics and mantic literature presented as a visual tool: 22 items including solar terms, Four Pillars, Zi Wei and Qi Men, all computed from scratch on the local machine, with no lookup tables, no network and no third-party APIs.`
 >
-> **话题标签 / Topics**（20 个，仅英文）：`bazi`, `chinese-almanac`, `chinese-culture`, `chinese-metaphysics`, `da-liuren`, `digital-humanities`, `divination`, `feng-shui`, `liuyao`, `local-first`, `lunar-calendar`, `meihua-yishu`, `offline-first`, `pwa`, `qimen-dunjia`, `uni-app`, `vanilla-javascript`, `wechat-miniprogram`, `ziwei-doushu`, `almanac`
+> **话题标签 / Topics**（20 个，仅英文）： `almanac` `bazi` `calendar-conversion` `chinese-classics` `chinese-culture` `da-liuren` `digital-humanities` `ephemeris` `liuyao` `local-first` `lunar-calendar` `meihua-yishu` `offline-first` `pwa` `qimen-dunjia` `sexagenary-cycle` `solar-terms` `textual-research` `uni-app` `ziwei-doushu`
 
 
 **Name.** 「玄玖」draws on 「玄之又玄」("the mystery of mysteries") and echoes the 玖 of the studio name 星玖; 「灵犀」refers to the rhinoceros horn said to join kindred minds — here, results that stay faithful to the original intent of the source texts.
