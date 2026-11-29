@@ -31,7 +31,7 @@ Copyright (c) 2024-2026 星玖工作室 Ntarstudio
 | `mcp/` | **Apache-2.0** | MCP 服务端，供外部工具接入 |
 | `experts/` | **Apache-2.0** | 专家包定义 |
 | `skills/` | **Apache-2.0** | Agent Skill 定义，随内核一同对外 |
-| `src/shells/` | **MIT** | 三端外壳：PWA / 微信小程序 / uni-app |
+| `src/shells/` | **MIT** | Web 外壳：PWA |
 | `bin/` | **MIT** | 命令行入口 |
 | `tools/` `tests/` | **MIT** | 构建脚本与测试 |
 | `docs/` | **MIT** | 口径说明、对比报告、部署说明 |

@@ -1,4 +1,4 @@
-/* 玄玖灵犀 Xael —— 界面层（历算文献官网，不含任何第三方运行时依赖）
+/* 玄玖灵犀 Xael —— 界面层（以 Qoder 全新重建，不含任何第三方运行时依赖）
  * 三张面孔：总览（宣传）、算法台（复现与依据）、文献（底本与阅读）。
  * 合规基线：这里只呈现「古籍文献的确定性规则复现」与「古典文本原样引述」，不为任何人占卜。
  * 措辞基线：界面自撰文案只用中文规范标点，不用箭头、间隔号、斜杠或 emoji 代替词语；
@@ -344,7 +344,7 @@ function renderHome() {
           <h1 class="hero"><span class="ln" data-t="历算千载"><span class="ink">历算千载</span></span><span class="ln" data-t="字字有据"><span class="ink">字字有据</span></span></h1>
           <p class="lead">${D.graph.length} 套依古籍自研的历算与式盘构造算法，${D.books.length} 部公版底本随包全文；每条规则都写清出处，可点开原文复核。校勘、换算、复原：三类查核在浏览器里当场做完。</p>
           <p class="cta"><a class="btn primary" href="#/algo?run=1">运行一套算法</a><a class="btn" href="#/books">通读古籍底本</a></p>
-          <p class="fine">算法内核为本人先于本界面发布于 GitHub 的开源项目 <a href="https://github.com/ntars/Xael" target="_blank" rel="noreferrer">ntars/Xael</a>（演算内核 Apache-2.0，外壳与工具 MIT）；随包底本原文属公版，其校勘、标点与数字化成果归星玖工作室。本界面与数据管线纳入 Xael 仓库统一维护。</p>
+          <p class="fine">算法内核为本人先于本界面发布于 GitHub 的开源项目 <a href="https://github.com/ntars/Xael" target="_blank" rel="noreferrer">ntars/Xael</a>（演算内核 Apache-2.0，外壳与工具 MIT）；随包底本原文属公版，其校勘、标点与数字化成果归星玖工作室。本界面与数据管线以 Qoder 全新重建。</p>
         </div>
         <div class="dialbox" id="dial"></div>
       </div>
@@ -405,9 +405,9 @@ function renderHome() {
     <section class="act"><div class="wrap">
       <h2 class="act-h">来源与署名</h2>
       <ul class="mt-6 src-list">
-        <li><span class="sk">算法内核与底本</span><span>本人的开源项目 <a href="https://github.com/ntars/Xael" target="_blank" rel="noreferrer">ntars/Xael</a>（玄玖灵犀），先于本界面发布于 GitHub：演算内核与共享层 Apache-2.0，三端外壳与工具 MIT；再分发须依 Apache-2.0 保留其版权声明与 NOTICE 归属，修改版不得以原品牌名义发布。随包底本原文属公有领域，校勘、标点与数字化成果归星玖工作室，不随代码许可授予。界面不含任何第三方运行时依赖；精密朔气与通书神煞两组数据表按 MIT 收录，其版权与许可原文、逐层许可与归属全文均见随包分发的 <a href="NOTICE.txt" target="_blank" rel="noreferrer">NOTICE</a>。</span></li>
-        <li><span class="sk">界面与数据管线</span><span>纳入 Xael 仓库维护的研究界面与数据管线：引用图谱提取、篇名到原文偏移的锚定、证据分级对齐、算法复现台、底本阅读器与封面历算仪表。</span></li>
-        <li><span class="sk">构建与部署</span><span>底本统一重排、数据管线、界面、动效与验证门禁由仓库内零依赖构建脚本与浏览器门禁共同执行；每一轮先用浏览器门禁检查措辞、配色、盘面几何、可达性与实时性，再行发布。</span></li>
+        <li><span class="sk">算法内核与底本</span><span>本人的开源项目 <a href="https://github.com/ntars/Xael" target="_blank" rel="noreferrer">ntars/Xael</a>（玄玖灵犀），先于本界面发布于 GitHub：演算内核与共享层 Apache-2.0，Web 外壳与工具 MIT；再分发须依 Apache-2.0 保留其版权声明与 NOTICE 归属，修改版不得以原品牌名义发布。随包底本原文属公有领域，校勘、标点与数字化成果归星玖工作室，不随代码许可授予。界面不含任何第三方运行时依赖；精密朔气与通书神煞两组数据表按 MIT 收录，其版权与许可原文、逐层许可与归属全文均见随包分发的 <a href="NOTICE.txt" target="_blank" rel="noreferrer">NOTICE</a>。</span></li>
+        <li><span class="sk">界面与数据管线</span><span>以 Qoder 全新重建的研究界面与数据管线：引用图谱提取、篇名到原文偏移的锚定、证据分级对齐、算法复现台、底本阅读器与封面历算仪表。</span></li>
+        <li><span class="sk">开发与部署</span><span>底本统一重排、数据管线、界面、动效与验证门禁均在 Qoder 中逐轮完成，公网地址由 Qoder Sites 发布；每一轮先在浏览器门禁上过一遍措辞、配色、盘面几何、可达性与实时性，再行发布。开发记录与提交历史保存在本地仓库，可随源码提供。</span></li>
         <li><span class="sk">文献底本</span><span>公版电子文本（来源逐部著录），未精校；书中一切古法断语均为古典文本原样引述，属历史文化现象的研究对象。</span></li>
         <li><span class="sk">标识与署名</span><span>Xael 矢量标识与英文名属星玖工作室；界面只深墨一相、着色只用黑白灰，正文对比度按 WCAG 校准。</span></li>
         <li><span class="sk">免责</span><span>本站内容仅供学术研究、文化遗产与科技史参考，不构成任何预测、建议或决策依据。</span></li>

@@ -1,4 +1,4 @@
-# 构建产物：网页版（根目录）与小程序（dist）均由 tools/ 生成，不入库
+# 构建产物：网页版（根目录）由 tools/ 生成，不入库
 /index.html
 /offline.html
 /404.html

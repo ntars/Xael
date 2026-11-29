@@ -4,7 +4,7 @@
  * 大白话：这一层只管「页面上怎么显示、点了会怎样」。
  *   所有演算调 ../core（内核）；所有文案取 ../shared/settings.js（单一真源）；
  *   所有排版规则取 ../shared/result-format.js；所有配色/字号/动效取 theme.css 的变量。
- *   三个形态（PWA / 小程序 / uni-app）共用同一套内核、同一套文案，壳里不抄第二份。
+ *   PWA 形态共用同一套内核、同一套文案，壳里不抄第二份。
  *
  * 关键约定：
  *   · 搜索框是进结果的唯一入口，四种生辰写法（国历/农历/四柱/八字）都认；
@@ -471,7 +471,7 @@ function makeRow(row, onDanger) {
   wrap.appendChild(el('span', row.danger ? 'nt-icon nt-i-chev-danger' : 'nt-icon nt-i-chev'));
 
   const go = () => {
-    // 路由判定走 settings.rowAction（单一真源，三端同一份）
+    // 路由判定走 settings.rowAction（单一真源，各端同一份）
     const act = rowAction(row);
     if (act === 'clear') { if (onDanger) onDanger(); return; }
     if (act === 'us') { show('us'); return; }

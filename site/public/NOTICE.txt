@@ -10,7 +10,7 @@ Copyright (c) 2024-2026 星玖工作室 Ntarstudio
 https://github.com/ntars/Xael
 
   · 演算内核与跨端共享层 —— Apache License 2.0
-  · 三端外壳、命令行入口与构建、测试工具 —— MIT
+  · Web 外壳、命令行入口与构建、测试工具 —— MIT
 
 再分发或修改本页面所含内核代码时，须依 Apache-2.0 保留版权声明、许可文本与
 各源文件中的声明，并保留上游 NOTICE 文件中的归属声明（第 4 条 d 项）。

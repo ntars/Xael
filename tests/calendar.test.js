@@ -12,8 +12,7 @@ import { PENGZU_VARIANT } from '../src/core/almanac/directions.js';
 import { xiu28Of } from '../src/core/almanac/lunar-mansions.js';
 import { siLiSiJueOf, yueJiOf, monthBreakOf, criticalDaysOf } from '../src/core/almanac/critical-days.js';
 import {
-  solarToLunisolar, lunisolarToSolar, lunarYearDays, leapMonth, lunarDayText,
-  lunarYearStructure,
+  solarToLunisolar, lunisolarToSolar, lunarYearDays, leapMonth, lunarDayText, lunarYearStructure,
 } from '../src/core/calendar/lunisolar.js';
 import {
   daySexagenary, daySexagenaryIndex, yearSexagenary, monthSexagenary, hourSexagenary, effectiveDay, hourBranchIndex,
@@ -68,8 +67,8 @@ eq(lunarDayText(2025, 7, 25), '闰六月初一', '2025 闰六月初一');
 eq(leapMonth(2023), 2, '2023 闰二月');
 eq(leapMonth(2025), 6, '2025 闰六月');
 eq(leapMonth(2024), 0, '2024 无闰月');
-eq(lunarYearDays(2024), 354, '2024 农历年天数（无闰月为十二月之年）');
-eq(lunarYearDays(2025), 384, '2025 农历年天数（闰六月为十三月之年）');
+eq(lunarYearDays(2024), 354, '2024 农历年天数（既无闰月则是十二月之年）');
+eq(lunarYearDays(2025), 384, '2025 农历年天数（闰六月则是十三月之年）');
 // 往返一致（1901-2099 广域抽样）
 let rt = true;
 for (let n = dayNo(1901, 1, 5); n <= dayNo(2099, 12, 25); n += 397) {
@@ -81,21 +80,18 @@ for (let n = dayNo(1901, 1, 5); n <= dayNo(2099, 12, 25); n += 397) {
 }
 eq(rt, true, '农历往返一致（1901-2099 抽样）');
 
-// 岁表必须把第二个正月归次年：月数、岁长与相邻正月初一三者逐年自洽（1902-2098 全扫）。
+// 岁尾归年：结构表月数 = 12+闰、岁长 = 次年初一 − 本年初一（1902-2098 逐年普查）
 {
-  let bad = 0, firstBad = '';
+  let bad = 0;
   for (let y = 1902; y <= 2098; y++) {
     const s = lunarYearStructure(y);
-    const nextFirst = lunarYearStructure(y + 1).firstDayNo;
+    const nf = lunarYearStructure(y + 1).firstDayNo;
     const days = s.months.reduce((a, m) => a + m.days, 0);
-    if (s.months.length !== 12 + (leapMonth(y) ? 1 : 0)
-      || days !== nextFirst - s.firstDayNo || days !== lunarYearDays(y)
-      || s.months.some((m) => m.startDayNo >= nextFirst || m.m > 12)) {
-      bad++;
-      if (!firstBad) firstBad = `${y} 年（${s.months.length} 月 / ${days} 日）`;
-    }
+    if (s.months.length !== 12 + (leapMonth(y) ? 1 : 0)) bad++;
+    if (days !== nf - s.firstDayNo || days !== lunarYearDays(y)) bad++;
+    if (s.months.some((m) => m.startDayNo >= nf || m.m > 12)) bad++;
   }
-  eq(bad, 0, `农历岁表月数与岁长逐年相符（1902-2098）${bad ? `，首处 ${firstBad}` : ''}`);
+  eq(bad, 0, '农历岁表月数与岁长逐年相符（1902-2098）');
 }
 
 // ---------- 干支（锚点=公开万年历事实） ----------
@@ -301,6 +297,25 @@ eq(monthView(2024, 2).length, 29, '2024-02 月视图 29 天');
   eq(/不一致/.test(po.说明), true, '月破·说明须点明与「诸事不宜」不一致');
   eq(po.说明.includes(String(r.宜.length)), true, '月破·说明须写出当日宜项数');
   eq(/通书表/.test(po.说明), true, '月破·说明须点明来源为通书表而非原书');
+}
+
+/* ---- 四柱所记农历日须与历法内核逐日一致（曾误取 LUNAR_DAY_NAMES[d]，整体错后一天）---- */
+{
+  const { lunarTextFull } = await import('../src/core/almanac/daily.js');
+  const { fourPillarsChart } = await import('../src/core/four-pillars/chart.js');
+  let bad = 0, firstBad = '';
+  for (let i = 0; i < 365; i++) {
+    const t = new Date(Date.UTC(2026, 0, 1 + i));
+    const y = t.getUTCFullYear(), m = t.getUTCMonth() + 1, d = t.getUTCDate();
+    const got = fourPillarsChart({ y, m, d, h: 12 }).lunar, want = lunarTextFull(y, m, d);
+    if (got !== want) { bad++; if (!firstBad) firstBad = `${y}-${m}-${d} 四柱「${got}」历法「${want}」`; }
+  }
+  eq(bad, 0, `四柱·2026 全年 365 天农历日与历法换算相合${bad ? `（首处 ${firstBad}）` : ''}`);
+  let spot = 0;
+  for (let y = 1901; y <= 2100; y += 7) {
+    for (let m = 1; m <= 12; m++) if (fourPillarsChart({ y, m, d: 15, h: 12 }).lunar !== lunarTextFull(y, m, 15)) spot++;
+  }
+  eq(spot, 0, '四柱·1901—2100 逐月望日农历日相合');
 }
 
 export const passed = pass;

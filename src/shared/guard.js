@@ -7,7 +7,7 @@
  *   2. 给用户统一的一句提示，绝不把技术细节抛到脸上；
  *   3. 不拦截、不改写错误本身——控制台里仍然是原来的错，方便排查。
  *
- * 适配：Web 用 window 事件；小程序没有 window，由壳层在 onError 里直接调 record()。
+ * 适配：Web 用 window 事件；无 window 的运行环境由壳层在 onError 里直接调 record()。
  */
 
 import { storage } from './storage.js';
