@@ -1388,3 +1388,15 @@ sexagenary.js   干支（儒略日 mod 60）
 **接入方式固定**：新底本放进 `refs-texts/` 并补齐五类元数据 → `check-refs` 过 → 引用写成《书名·篇名》→ `check-cites` 过 → 断语表接 `check-readings` → `npm test` 与 `npm run check` 全绿才算升档完成。
 
 **升档不是改注释，是换证据。**
+
+---
+
+## 相关文件
+
+- 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)
+- 证据映射（每条断语 → 底本 → 校验脚本）：[`docs/EVIDENCE-MAP.md`](./docs/EVIDENCE-MAP.md)
+- 口径说明（统计与断语的分档规则）：[`docs/CALIBER-NOTES.md`](./docs/CALIBER-NOTES.md)
+- 公开对照报告：[`docs/COMPARISON-REPORT.md`](./docs/COMPARISON-REPORT.md)
+- 站点设计与部署：[`docs/SITE-DESIGN.md`](./docs/SITE-DESIGN.md) · [`docs/DEPLOY.md`](./docs/DEPLOY.md)
+- 许可分层路由：[`LICENSING.md`](./LICENSING.md) · 第三方组件：[`NOTICE`](./NOTICE)
+- English version: [`README_EN.md`](./README_EN.md)

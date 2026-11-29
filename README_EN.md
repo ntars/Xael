@@ -1380,3 +1380,15 @@ These four are not decoration: `check:cites` once found 87 problems among 178 ci
 **The integration path is fixed**: place the new text in `refs-texts/` with the five metadata fields → `check-refs` passes → write citations as "book · chapter" → `check-cites` passes → wire the reading table into `check-readings` → `npm test` and `npm run check` all green before the upgrade counts.
 
 **Upgrading a tier is not editing a comment; it is replacing evidence.**
+
+---
+
+## Related Files
+
+- Changelog: [`CHANGELOG.md`](./CHANGELOG.md)
+- Evidence map (each claim → source text → verifying script): [`docs/EVIDENCE-MAP.md`](./docs/EVIDENCE-MAP.md)
+- Caliber notes (grading rules for statistics and claims): [`docs/CALIBER-NOTES.md`](./docs/CALIBER-NOTES.md)
+- Public comparison report: [`docs/COMPARISON-REPORT.md`](./docs/COMPARISON-REPORT.md)
+- Site design and deployment: [`docs/SITE-DESIGN.md`](./docs/SITE-DESIGN.md) · [`docs/DEPLOY.md`](./docs/DEPLOY.md)
+- Licence layering and routing: [`LICENSING.md`](./LICENSING.md) · Third-party components: [`NOTICE`](./NOTICE)
+- Chinese version: [`README.md`](./README.md)
