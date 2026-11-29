@@ -227,7 +227,7 @@ function buildMonthsFrom(k0, y) {
       seenZheng = true;
       belongsTo = y;
     } else if (seenZheng && mNo === 1 && !isLeap) {
-      // 第二个正月已属次年；若归本年度，岁尾会多出一段而虚增至十三个月。
+      // 第二个正月：已是次年正月，属 y+1（平年若不如此归年，岁尾多出一段，岁长虚增一月）
       belongsTo = y + 1;
     } else {
       belongsTo = seenZheng ? y : y - 1;

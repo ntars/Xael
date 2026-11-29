@@ -136,6 +136,7 @@ export function fourPillarsChart(input) {
   return {
     input: { y, m, d, h, minute, gender, sect },
     solar: `${eff.y}-${String(eff.m).padStart(2, '0')}-${String(eff.d).padStart(2, '0')} ${String(h).padStart(2, '0')}:00`,
+    // solarToLunisolar().d 是 1 起日号，数组须取 d-1（与 almanac/daily.js 同法）；直接取 d 会整体错后一天
     lunar: lunar ? `${lunar.y}年${lunar.isLeap ? '闰' : ''}${LUNAR_MONTH_NAMES[lunar.m - 1]}月${LUNAR_DAY_NAMES[lunar.d - 1]}` : '',
     shengxiao,
     pillars,

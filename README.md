@@ -20,23 +20,21 @@
 
 [![JavaScript](https://img.shields.io/badge/javascript-ES2015%2B-F7DF1E.svg?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg?style=flat-square&color=6da86a)](#)
-[![Tests](https://img.shields.io/badge/tests-1491%20assertions-blue.svg?style=flat-square)](#)
+[![Tests](https://img.shields.io/badge/tests-1449%20assertions-blue.svg?style=flat-square)](#)
 
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8.svg?style=flat-square)](#)
-[![WeChat](https://img.shields.io/badge/WeChat%20Mini%20Program-ready-07C160.svg?style=flat-square&logo=wechat&logoColor=white)](#)
-[![uni-app](https://img.shields.io/badge/uni--app-ready-2B9939.svg?style=flat-square)](https://uniapp.dcloud.net.cn/)
 
 | | |
 |---|---|
 | 产品 | 玄玖灵犀 Xael |
 | 版本 | 5.0.0 |
-| 状态 | 5.0.0 重构完成：算法按库内公版古籍逐条校正，命名体系全英文；约 536 万例回归对拍作为基线；网页版 / 小程序 / uni-app 三端外壳齐备 |
+| 状态 | 5.0.0 重构完成：算法按库内公版古籍逐条校正，命名体系全英文；约 536 万例回归对拍作为基线；网页版外壳齐备 |
 | 仓库 | <https://github.com/ntars/Xael> |
 | 官网 | <https://x.ntars.cn/> |
-| 形态 | 浏览器 PWA（已实现）/ 微信小程序（已实现）/ uni-app（已实现，产物由 HBuilderX 生成） |
+| 形态 | 浏览器 PWA（已实现） |
 | 许可 | MIT（全仓） |
 | 运行时依赖 | 零（纯 JavaScript，不引入任何 npm 包） |
-| 规模 | 内核 94 个模块 22,378 行（含自研天文数据表）；共享层 9 个模块 1,154 行；三端外壳 59 个文件 |
+| 规模 | 内核 94 个模块 22,378 行（含自研天文数据表）；共享层 9 个模块 1,154 行；外壳 23 个文件 |
 
 ---
 
@@ -44,7 +42,7 @@
 
 > **仓库描述 / Description**：`玄玖灵犀 Xael：将中国传统历法与术数文献做成可视化工具——农历节气、八字、紫微、奇门等 22 项，全部在本机从零推算，不查现成表格、不联网、不调用第三方接口。 | Xael: traditional Chinese calendrics and mantic literature presented as a visual tool — 22 items including solar terms, Four Pillars, Zi Wei and Qi Men, computed from scratch on the local machine.`
 >
-> **话题标签 / Topics**（20 个，仅英文）： `almanac` `bazi` `calendar-conversion` `chinese-classics` `chinese-culture` `da-liuren` `digital-humanities` `ephemeris` `liuyao` `local-first` `lunar-calendar` `meihua-yishu` `offline-first` `pwa` `qimen-dunjia` `sexagenary-cycle` `solar-terms` `textual-research` `uni-app` `ziwei-doushu`
+> **话题标签 / Topics**（19 个，仅英文）： `almanac` `bazi` `calendar-conversion` `chinese-classics` `chinese-culture` `da-liuren` `digital-humanities` `ephemeris` `liuyao` `local-first` `lunar-calendar` `meihua-yishu` `offline-first` `pwa` `qimen-dunjia` `sexagenary-cycle` `solar-terms` `textual-research` `ziwei-doushu`
 
 
 **名称**：玄玖灵犀 Xael。「玄玖」取自「玄之又玄」，亦为工作室「星玖」之玖；「灵犀」取「心有灵犀」，指推算结果能与文献原意相通。
@@ -83,7 +81,7 @@
 |---|---|---|---|
 | 历法层 | `src/core/calendar/` | 用天文级数实时求太阳黄经、日月合朔与节气时刻 | 不含任何术数规则 |
 | 规则层 | `src/core/four-pillars/`、`purple-star/`、`mystic-gates/` 等 | 只消费标准化的干支与节气数据 | 不自己算历法 |
-| 端壳层 | `miniprogram/`、站点根目录、`uni-app` | 只负责交互与渲染 | 不含任何算法 |
+| 端壳层 | 站点根目录 | 只负责交互与渲染 | 不含任何算法 |
 
 历法层不依赖任何历表：公历 → 儒略日 → 太阳黄经（VSOP87 截断级数 + 章动/光行差/ΔT）→ 日月合朔（1985 年前走寿星精密朔表 SHUO_KB，之后走级数）→ 朔日定月 → 两冬至间无中气置闰。
 
@@ -191,7 +189,7 @@
 - **价值**：解决「不知道结果从哪来」的问题。内嵌第三方发行包意味着内核里有一块无法审计、无法按文献校改的区域。
 - **实现方式**：5.0.0 重构前，内核曾内嵌第三方历法/紫微发行包；重构后**全部移除**。农历、干支、节气、紫微安星、奇门、六壬、六爻、梅花、飞星均为本项目独立实现，内核 94 文件 22,378 行。
 - **差异化**：多数开源项目以「集成多个库」为能力证明，本项目相反——**依赖数量是负债，不是资产**。参考过的项目在 NOTICE 中逐条声明，只参考思路与规则，不复制代码与数据。
-- **证据**：`package.json` 的 `dependencies` 为空；`npm test` 的 1,491 项断言全部在本仓库内实现，无测试框架依赖。
+- **证据**：`package.json` 的 `dependencies` 为空；`npm test` 的 1,449 项断言全部在本仓库内实现，无测试框架依赖。
 
 ### 亮点三：算法以古籍原文为准，536 万例回归对拍
 
@@ -230,13 +228,13 @@
 - **差异化**：按「术数门类」拆而不是按「技术层次」拆，每个文件单一职责、可单独测试。
 - **证据**：每个模块都有对应断言，`tests/core.test.js` 单文件 1,207 项。
 
-### 亮点六：三端共用一套内核
+### 亮点六：一套内核，一个外壳
 
 - **亮点名称**：内核不感知端。
-- **价值**：解决「网页版对、小程序错」的问题。三端各写一份算法，结果必然分叉。
-- **实现方式**：小程序把 ESM 逐文件转写为 CommonJS（`tools/build-mp.js`），PWA 直接把 ESM 放到站点根目录（`tools/build-web.js`），uni-app 复用同一批模块。
+- **价值**：解决「不同端各写一份算法、结果必然分叉」的问题。
+- **实现方式**：PWA 直接把 ESM 放到站点根目录（`tools/build-web.js`）。
 - **差异化**：产物一致性由 `npm run check` 逐文件比对——不是「相信它们一致」，而是每次构建都验。
-- **证据**：`npm run check` 十二项发布自检，含逐文件产物比对。
+- **证据**：`npm run check` 九项发布自检，含逐文件产物比对。
 
 ### 亮点七：可直接托管，网页版就在仓库根目录
 
@@ -301,9 +299,9 @@ Service Worker 的请求处理顺序：网络 → 缓存 → 离线页。`404.ht
 
 ### 5.7 视觉与单位纪律
 
-- 深浅主题 320ms 交叉过渡，手动优先于系统，小程序端同步 `wx.setBackgroundColor`；
+- 深浅主题 320ms 交叉过渡，手动优先于系统；
 - 响应式四档：<360px 满宽、360–767 设计稿、768–1023 居中 640、≥1024 居中 720，字号恒定；
-- 单位一律 px / rem，**不使用 rpx**（uni-app 端如需条件编译适配小程序尺寸，见 `docs/DEPLOY.md`）；
+- 单位一律 px / rem，**不使用 rpx**；
 - 开屏 1.2s 停留 + 400ms 缩放交接；按压 120ms；弹窗「先播后摘」；
 - 导出图片：结果页镜像排版，2 倍图，单页超 4096pt 自动分页并标注「(接上页)」「第 i/n 张」。
 
@@ -320,20 +318,17 @@ Service Worker 的请求处理顺序：网络 → 缓存 → 离线页。`404.ht
 | 工具 | 版本 | 版权方 | 许可证 | 地址 | 用途 | 是否修改 |
 |---|---|---|---|---|---|---|
 | Node.js | ≥ 18 | OpenJS Foundation | MIT | <https://nodejs.org/> | 运行测试与构建脚本 | 否 |
-| uni-app | 3.x（可选） | DCloud | Apache-2.0 | <https://uniapp.dcloud.net.cn/> | uni-app 端构建（仅开发期） | 否 |
-| Vue 3 | 3.x（可选） | Evan You | MIT | <https://vuejs.org/> | uni-app 端框架（仅开发期） | 否 |
 
 测试为零依赖的自写断言，由 `tests/run.js` 统一执行，不需要测试框架：
 
 | 文件 | 断言数 |
 |---|---|
-| `tests/core.test.js` | 1,207 |
-| `tests/calendar.test.js` | 154 |
+| `tests/core.test.js` | 1,198 |
+| `tests/calendar.test.js` | 158 |
 | `tests/geomancy.test.js` | 48 |
-| `tests/mp-shell.test.js` | 33 |
-| `tests/tolerance.test.js` | 33 |
+| `tests/tolerance.test.js` | 31 |
 | `tests/ai-entry.test.js` | 14 |
-| **合计** | **1,491** |
+| **合计** | **1,449** |
 
 ### 6.3 参考过的项目（仅思路，未复制代码）
 
@@ -358,10 +353,9 @@ Service Worker 的请求处理顺序：网络 → 缓存 → 离线页。`404.ht
 ```bash
 git clone https://github.com/ntars/Xael.git
 cd Xael
-npm test          # 1,491 项断言
-npm run build     # 生成网页版（根目录）与小程序产物（dist/mp-weixin）
-npm run build:uni # 校验 uni-app 壳（导入/样式约束，产物由 HBuilderX 生成）
-npm run check     # 十二项发布自检
+npm test          # 1,449 项断言
+npm run build     # 生成网页版（根目录）
+npm run check     # 九项发布自检
 npm run check:cites # 文献引用审计（《书名·篇名》逐条回到 refs-texts/ 底本核）
 ```
 
@@ -370,14 +364,6 @@ npm run check:cites # 文献引用审计（《书名·篇名》逐条回到 refs
 `npm run build:web` 后，仓库根目录即完整的静态站点；若环境无 npm，可改跑 `node tools/build-web.js`，产物相同。静态托管平台连接本仓库、不填构建命令即可自动发布。详见 `docs/DEPLOY.md`。
 
 新版「历算文献工作台」官网由 `node tools/build-site.js` 生成到 `dist/site/`，设计规格见 `docs/SITE-DESIGN.md`；该产物与根目录 PWA 并存，不覆盖原有部署。
-
-### 7.3 部署微信小程序
-
-`npm run build` 产出 `dist/mp-weixin`，用微信开发者工具导入该目录。构建脚本把 ESM 逐文件转写为 CommonJS，不打包、不压缩，产物可读。
-
-### 7.4 uni-app 端
-
-`npm run build:uni` 只做校验（导入与样式约束），实际产物由 HBuilderX 生成。
 
 ---
 
@@ -502,19 +488,18 @@ Xael/
 ├── mcp/                         # MCP 服务：server.js
 ├── skills/xael/                 # AI 技能卡
 ├── experts/xael/5.0.0/          # 专家包
-├── tests/                       # 1,491 项断言
+├── tests/                       # 1,449 项断言
 ├── tools/                       # 构建与检查脚本
 ├── docs/                        # CALIBER-NOTES / EVIDENCE-MAP / COMPARISON-REPORT / DEPLOY
 ├── refs-texts/                  # 22 部公版古籍底本
 ├── static/                      # 静态资源
-├── dist/mp-weixin/              # 小程序产物
 ├── index.html                   # 网页版入口（构建产物，位于根目录）
 ├── sw.js                        # Service Worker
 ├── 404.html / offline.html      # 离线兜底
 └── package.json
 ```
 
-三端外壳合计 59 个文件，均不含算法。
+Web 外壳合计 23 个文件，均不含算法。
 
 ---
 
@@ -532,7 +517,6 @@ Xael/
 
 | 形态 | 体积 |
 |---|---|
-| 小程序产物 | 270 KB |
 | 网页版 | 425 KB |
 
 两者均在首屏可承受范围。首次加载后由 Service Worker 缓存，二次打开不再走网络。
@@ -560,8 +544,6 @@ Xael/
 |---|---|---|
 | Node ≥ 18 | ✅ 直跑 | 测试与构建脚本 |
 | 现代浏览器 | ✅ 直跑 | ES2015+，无 polyfill |
-| 微信小程序 | ✅ 经转写 | `tools/build-mp.js` 逐文件转 ESM → CommonJS |
-| uni-app | ✅ 复用模块 | 走 Vue 3 编译，产物由 HBuilderX 生成 |
 | 旧版浏览器（IE 等） | ❌ 不支持 | 使用了 ES2015+ 语法，不提供降级 |
 
 ---
@@ -587,7 +569,7 @@ Xael/
 - 算法按库内 22 部公版古籍逐条校正，逐条出处记入 `docs/CALIBER-NOTES.md`；
 - 命名体系全部改为英文；
 - 建立约 536 万例回归对拍基线（`docs/COMPARISON-REPORT.md`）；
-- 补齐网页版 / 小程序 / uni-app 三端外壳；
+- 补齐网页版外壳；
 - 新增命令行、MCP、技能卡、专家包四种 AI 宿主接入形态。
 
 历史版本与逐条变更见 [GitHub 发行版](https://github.com/ntars/Xael/releases)。
@@ -602,7 +584,6 @@ Xael/
 2. **六爻纳甲补充神煞层与六亲旺衰的月日加权细则**。当前旺衰判定较粗，月建日建的权重需要按《增删卜易》细化。
 3. **官网内容完善与文档站**。<https://x.ntars.cn/> 目前是单页，需要按门类拆成可检索的文档站。
 4. **交节边界 3 例随天文级数精化收敛**。见对拍报告，这三例是级数截断带来的秒级差异。
-5. **小程序分包与首屏体积优化**。当前 270 KB 单包，接近小程序主包上限，需要按门类分包。
 
 ---
 
@@ -616,8 +597,8 @@ Xael/
 ### 18.2 提交前检查
 
 ```bash
-npm test            # 1,491 项断言
-npm run check       # 十二项发布自检
+npm test            # 1,449 项断言
+npm run check       # 九项发布自检
 npm run check:cites # 文献引用审计
 npm run audit:invariants
 npm run check:refs

@@ -108,13 +108,6 @@ export function run() {
       ok(/--nt-halo-soft:\s*rgba\(255,\s*255,\s*255/.test(darkBlock), '深色光晕是白色');
       ok(!/--nt-halo-soft:\s*rgba\(0,\s*0,\s*0/.test(darkBlock), '深色光晕不是黑色');
 
-      // 九、小程序与 uni-app 的深色光晕同步
-      const mp = readFileSync(join(ROOT, 'src/shells/mp-weixin/pages/index/index.wxss'), 'utf8');
-      const mpDark = mp.slice(mp.indexOf('.nt-dark {'), mp.indexOf('}', mp.indexOf('.nt-dark {')));
-      ok(/--nt-halo-soft: rgba\(255, 255, 255/.test(mpDark), '小程序深色光晕是白色');
-      const uni = readFileSync(join(ROOT, 'src/shells/uniapp/pages/index/index.vue'), 'utf8');
-      ok(/--nt-halo-soft: rgba\(255, 255, 255/.test(uni), 'uni-app 深色光晕是白色');
-
       // 十、版本与提示词都在（防止误删单一真源）
       eq(VERSION, '5.0.0', '版本号');
 
