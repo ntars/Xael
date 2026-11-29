@@ -6,9 +6,9 @@
 >
 > Xuanjiu Lingxi · Xael.
 
-**Traditional Chinese calendrics and mantic literature presented as a visual tool: 22 items including solar terms, Four Pillars, Zi Wei and Qi Men, all computed from scratch on the local machine, with no lookup tables, no network and no third-party APIs.**
+**Traditional Chinese calendrics and mantic literature organised as a reproducible algorithm library: textual collation, rule reproduction and deterministic computation, all on the local machine — no lookup tables, no network, no third-party APIs.**
 
-**Xael** is a research tool: twenty public-domain classics are collated entry by entry, and three jobs are kept strictly apart — computing the calendar, computing the mantic rules, and drawing the interface. The calendar side contains no mantic rules; the mantic side never computes its own calendar. It is explicitly not a fortune-telling service: a conclusion must carry its evidence (which book, which chapter, under what conditions), and entries without evidence are not produced; school-dependent choices are declared in `docs/CALIBER-NOTES.md` so anyone can swap in their own conventions.
+**Xael** is an algorithm library for traditional calendrics and mantic literature: public-domain classics are collated entry by entry, and the inferential rules they document are written as readable, testable, replaceable pure functions, with AI-engineering methods used for regression cross-checking and structured retrieval. Calendar, rules and interface are kept strictly apart — the calendar layer carries no mantic rules, the rule layer computes no calendar. It offers no fortune-telling, chart consultation, date selection or life-prediction service: every output is a deterministic computation of documented rules for a given input, with source and convention attached; entries without evidence are not produced, and school-dependent choices are declared in `docs/CALIBER-NOTES.md` so anyone can swap in their own conventions.
 
 ![Release Download](https://img.shields.io/github/downloads/ntars/Xael/total?style=flat-square)
 [![Version](https://img.shields.io/badge/version-5.0.0-fb8500.svg?style=flat-square)](https://github.com/ntars/Xael/releases)
@@ -40,18 +40,18 @@
 
 ## 1. Name and Positioning
 
-> **仓库描述 / Description**：`玄玖灵犀 Xael：将中国传统历法与术数文献做成可视化工具——农历节气、八字、紫微、奇门等 22 项，全部在本机从零推算，不查现成表格、不联网、不调用第三方接口。 | Xael: traditional Chinese calendrics and mantic literature presented as a visual tool — 22 items including solar terms, Four Pillars, Zi Wei and Qi Men, computed from scratch on the local machine.`
+> **仓库描述 / Description**：`玄玖灵犀 Xael：中国传统历法与术数文献的算法库——古籍校勘、规则复现、确定性演算与 AI 工具接入，全部在本机运行。 | Xael: an algorithm library for traditional Chinese calendrics and mantic literature — textual collation, rule reproduction, deterministic computation and AI tool integration, all running locally.`
 >
 > **话题标签 / Topics**（19 个，仅英文）： `almanac` `bazi` `calendar-conversion` `chinese-classics` `chinese-culture` `da-liuren` `digital-humanities` `ephemeris` `liuyao` `local-first` `lunar-calendar` `meihua-yishu` `offline-first` `pwa` `qimen-dunjia` `sexagenary-cycle` `solar-terms` `textual-research` `ziwei-doushu`
 
 
 **Name.** 「玄玖」draws on 「玄之又玄」("the mystery of mysteries") and echoes the 玖 of the studio name 星玖; 「灵犀」refers to the rhinoceros horn said to join kindred minds — here, results that stay faithful to the original intent of the source texts.
 
-**One-line positioning.** An offline corpus that computes Chinese mantic arts from the calendar foundation up to the chart conclusion, with reproducible results, auditable conventions and readable code.
+**One-line positioning.** A local engineering project that turns Chinese calendrical and mantic literature into an algorithm library: rules drawn from public-domain classics, computations reproducible step by step, conventions auditable line by line.
 
 **Three boundaries.**
 
-1. **A textual tool, not a fortune-telling service.** Every conclusion carries its basis (which book, which chapter, under what condition). Items without a basis are not generated.
+1. **An algorithm library and textual engineering project, not a provider of any mantic service.** No readings, consultation, chart interpretation, date selection, fate alteration or decision advice. Every output is a computation of documented rules for a given input, with its source attached, and makes no claim about real-world events.
 2. **A local program, not an online API.** No network, no third-party divination API, no upload of birth data. Working offline is a hard requirement.
 3. **A collatable edition, not an unquestionable black box.** Every school choice lives in `docs/CALIBER-NOTES.md`; switching schools means changing one table.
 
@@ -83,15 +83,16 @@ Pipeline: Gregorian → Julian Day → solar longitude (truncated VSOP87 series 
 
 ### 2.4 Use cases
 
-- Textual collation and manual chart verification by researchers;
-- Developer integration (birth data → Four Pillars, term reminders, almanac data);
-- Teaching traditional calendrics (every intermediate value is inspectable);
-- Products needing a transparent self-built core.
+- Digitisation, textual collation and terminology research on classical texts;
+- Algorithmic reproduction, teaching demonstrations and result verification for calendrical and mantic rules;
+- Developer integration (calendar conversion, sexagenary and solar-term data, structured text retrieval);
+- AI tool integration (CLI / MCP / skill package) exposing the above as callable tools.
 
 ### 2.5 Non-goals
 
+- No fortune-telling, chart reading, compatibility matching, date selection, naming or fate-alteration service or advice of any kind.
 - No accuracy claims about prediction: results follow a stated convention; they are not assertions about the future.
-- No consultation service: no readings, no master endorsement.
+- No consultation or interpretation: no human service, no master endorsement, no paid channel.
 - No cloud account: no user system, no history sync.
 - No items lacking textual basis: omission over invention.
 
@@ -99,7 +100,9 @@ Pipeline: Gregorian → Julian Day → solar longitude (truncated VSOP87 series 
 
 ## 3. Core Features
 
-Search is the single entry point: type a sentence into the search capsule on the home page, and trigger words match by "longest first, ties listed side by side". Fate-related functions require birth data; time-based functions default to the current moment when no time is given.
+Search is the single entry point: type a sentence into the search capsule on the home page, and trigger words match by "longest first, ties listed side by side". Entries that need birth data require it; time-based entries default to the current moment when no time is given.
+
+The 22 items below are the textual categories and rule sets the library covers, each tied to inferential passages in the source texts. They are callable algorithm entries, not a service menu, and they do not constitute a judgement about any person.
 
 ### 3.1 Calendar and almanac
 
@@ -108,7 +111,7 @@ Search is the single entry point: type a sentence into the search capsule on the
 | Almanac | Date (defaults to today) | Gregorian / lunar / sexagenary, value star, yellow-black path, 28 mansions, clashes, Peng Zu taboos, foetal deity, auspicious and inauspicious activities, auspicious and baleful deities |
 | Lunar conversion | Date (defaults to today) | Lunar month and day, leap month, solar term, zodiac animal |
 
-### 3.2 Four Pillars (BaZi)
+### 3.2 Four Pillars (deterministic derivation)
 
 | Function | Input | Output |
 |---|---|---|
@@ -136,7 +139,7 @@ Search is the single entry point: type a sentence into the search capsule on the
 | Flying plate | Date and time | Flying-plate nine-palace movement, central palace not hosted, heavenly bird listed separately |
 | Pattern detection | Date and time | Ten-stem interaction patterns such as Azure Dragon Turning Its Head and Flying Bird Diving into the Nest; five-inauspicious hours |
 
-### 3.5 Liu Yao
+### 3.5 Liu Yao casting
 
 | Function | Input | Output |
 |---|---|---|
@@ -221,7 +224,7 @@ All seven are reproducible and verifiable. Each gives the name, the value, the i
 - **Name**: Module boundaries by branch.
 - **Value**: Solves "one file of two thousand lines, afraid to touch anything".
 - **Implementation**: Qi Men is split by branch under `src/core/mystic-gates/` — `hour-chart.js`, `day-chart.js`, `quarter-chart.js`, `mirror-chart.js`, `year-month-chart.js`, `flying-chart.js`, `patterns.js`. Liu Ren lives under `src/core/six-ren/` — `tables.js`, `three-transmissions.js`, `heavenly-generals.js`, `bifa.js`, `chart.js`.
-- **Differentiation**: Split by divination category rather than technical layer, so each file has one responsibility and can be tested alone.
+- **Differentiation**: Split by textual category rather than technical layer, so each file has one responsibility and can be tested alone.
 - **Evidence**: Every module has corresponding assertions; `tests/core.test.js` alone holds 1,207.
 
 ### Highlight 6: One core, one shell
@@ -391,7 +394,7 @@ await analyze('排奇门 2024年12月21日 12点');
 
 ```bash
 npm link                                  # afterwards the short command xael is available
-xael ask "白玖玖，女，2005年6月9日子时 八字"
+xael ask "排八字 1990年6月15日 10点 男"
 xael ask "今日宜忌" --text
 xael list
 xael schema
@@ -550,7 +553,7 @@ Both are acceptable for first paint. After first load the Service Worker caches 
 2. **95 of the 100 Bi Fa items are decidable**: the other 5 (93/97/98/99/100) are methodology for reading a lesson with no independent plate criterion, so they are catalogued but not judged; item 56 requires the querent's life branch to be supplied.
 3. **Qi Men patterns limited to ten-stem interactions**: undetected patterns are simply not generated — omission over invention.
 4. **Holiday data has a cutoff**: current through the 2026 State Council announcement; later years require a source update.
-5. **Second-level differences from the official astronomical almanac**: irrelevant to divination use, but unsuitable for astronomical observation.
+5. **Second-level differences from the official astronomical almanac**: irrelevant to mantic computation, but unsuitable for astronomical observation.
 6. **Unverified textual items**: Tai Ji noble, golden chariot and red beauty have no textual source and are marked "unverified" rather than dressed up as sourced.
 
 ---
@@ -634,7 +637,7 @@ Both licenses allow commercial use, modification, closed-source distribution and
 
 **Trademarks.** The names and marks 「星玖工作室」, 「Ntarstudio」, 「玄玖灵犀」 and 「Xael」 belong to Ntarstudio. The code licenses grant copyright permissions only, not trademark rights. Derivative works must not imply they are produced or endorsed by Ntarstudio.
 
-**No warranty.** This program is provided "as is", without any express or implied warranty. Divination conclusions belong to the study of traditional culture and do not constitute advice of any kind.
+**No warranty.** This program is provided "as is", without any express or implied warranty. All outputs belong to the study of traditional culture and texts, and constitute no advice, service or conclusion about real-world events.
 
 ---
 

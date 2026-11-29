@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-14T17:15:55Z",
+  "title": "Design System: 玄玖灵犀 · 历算文献工作台 (Xael Workbench)",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink 墨",
+        "canonical": "oklch(0.208 0.015 261.6)",
+        "tonalRamp": [
+          "#0a0c0e",
+          "#23262a",
+          "#3e434b",
+          "#5d626b",
+          "#7e838c",
+          "#a0a6af",
+          "#c4cad4",
+          "#edeff3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "oklch(0.406 0.025 257.5)",
+        "tonalRamp": [
+          "#090c0f",
+          "#21262e",
+          "#3a4350",
+          "#596270",
+          "#7a8492",
+          "#9ca6b5",
+          "#c0cbda",
+          "#ebeff5"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary",
+        "canonical": "oklch(0.514 0.023 257.5)",
+        "tonalRamp": [
+          "#0a0c0f",
+          "#21262d",
+          "#3b434f",
+          "#5a626f",
+          "#7a8491",
+          "#9da6b5",
+          "#c0cbd9",
+          "#eceff5"
+        ]
+      },
+      "zhu": {
+        "role": "accent",
+        "displayName": "Vermilion 朱",
+        "canonical": "oklch(0.554 0.170 32.1)",
+        "tonalRamp": [
+          "#1f0100",
+          "#4e0000",
+          "#860000",
+          "#ad2b15",
+          "#d5523b",
+          "#fe775e",
+          "#ff9c81",
+          "#ffe1d6"
+        ]
+      },
+      "zhu-deep": {
+        "role": "accent",
+        "displayName": "Vermilion Deep",
+        "canonical": "oklch(0.433 0.136 32.6)",
+        "tonalRamp": [
+          "#1c0402",
+          "#470e05",
+          "#7b1805",
+          "#a03d2a",
+          "#c7604b",
+          "#ee836d",
+          "#ffa790",
+          "#ffe4db"
+        ]
+      },
+      "zhu-wash": {
+        "role": "accent",
+        "displayName": "Vermilion Wash",
+        "canonical": "oklch(0.955 0.015 37.9)",
+        "tonalRamp": [
+          "#0e0b0a",
+          "#2a2422",
+          "#4a403d",
+          "#6a5f5c",
+          "#8b807c",
+          "#afa29f",
+          "#d3c6c3",
+          "#f2eeec"
+        ]
+      },
+      "qing": {
+        "role": "secondary",
+        "displayName": "Indigo Ink 青",
+        "canonical": "oklch(0.435 0.075 221.2)",
+        "tonalRamp": [
+          "#010e13",
+          "#002b36",
+          "#004b5e",
+          "#266b80",
+          "#4b8da3",
+          "#6eb1c7",
+          "#92d5ec",
+          "#ddf3fc"
+        ]
+      },
+      "qing-wash": {
+        "role": "secondary",
+        "displayName": "Indigo Wash",
+        "canonical": "oklch(0.946 0.010 219.6)",
+        "tonalRamp": [
+          "#0a0c0d",
+          "#222628",
+          "#3d4446",
+          "#5c6366",
+          "#7c8487",
+          "#9fa7aa",
+          "#c3cbce",
+          "#eceff1"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cold Paper",
+        "canonical": "oklch(0.964 0.003 264.5)",
+        "tonalRamp": [
+          "#0b0c0c",
+          "#252526",
+          "#424244",
+          "#616263",
+          "#828384",
+          "#a4a5a7",
+          "#c9cacb",
+          "#eeeff0"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "oklch(1.000 0.000 177.5)",
+        "tonalRamp": [
+          "#0c0c0c",
+          "#252525",
+          "#424242",
+          "#626262",
+          "#838383",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#efefef"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Panel Near-White",
+        "canonical": "oklch(0.988 0.002 247.8)",
+        "tonalRamp": [
+          "#0b0c0c",
+          "#252626",
+          "#424243",
+          "#616263",
+          "#828384",
+          "#a5a5a6",
+          "#c9cacb",
+          "#efefef"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Hover Wash",
+        "canonical": "oklch(0.976 0.003 264.5)",
+        "tonalRamp": [
+          "#0b0c0c",
+          "#252526",
+          "#424244",
+          "#616263",
+          "#828384",
+          "#a4a5a7",
+          "#c9cacb",
+          "#eeeff0"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.921 0.008 260.7)",
+        "tonalRamp": [
+          "#0b0c0d",
+          "#242628",
+          "#404347",
+          "#5f6266",
+          "#808387",
+          "#a3a6aa",
+          "#c7cacf",
+          "#eeeff1"
+        ]
+      },
+      "hair-2": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "oklch(0.868 0.011 256.7)",
+        "tonalRamp": [
+          "#0b0c0d",
+          "#232629",
+          "#3f4348",
+          "#5e6268",
+          "#7f838a",
+          "#a1a6ad",
+          "#c5cad1",
+          "#edeff2"
+        ]
+      },
+      "fam-lizhi": {
+        "role": "tertiary",
+        "displayName": "Family · 历法天文",
+        "canonical": "oklch(0.435 0.075 221.2)",
+        "tonalRamp": [
+          "#010e13",
+          "#002b36",
+          "#004b5e",
+          "#266b80",
+          "#4b8da3",
+          "#6eb1c7",
+          "#92d5ec",
+          "#ddf3fc"
+        ]
+      },
+      "fam-ziwei": {
+        "role": "tertiary",
+        "displayName": "Family · 紫微安星",
+        "canonical": "oklch(0.532 0.115 62.7)",
+        "tonalRamp": [
+          "#170700",
+          "#3e1b00",
+          "#6b3000",
+          "#8e5000",
+          "#b37230",
+          "#d89555",
+          "#ffb979",
+          "#ffead4"
+        ]
+      },
+      "fam-qimen": {
+        "role": "tertiary",
+        "displayName": "Family · 奇门式盘",
+        "canonical": "oklch(0.472 0.091 160.6)",
+        "tonalRamp": [
+          "#011007",
+          "#002e1c",
+          "#005132",
+          "#277150",
+          "#4c9470",
+          "#6fb892",
+          "#93ddb6",
+          "#ddf6e8"
+        ]
+      },
+      "fam-liuren": {
+        "role": "tertiary",
+        "displayName": "Family · 六壬课式",
+        "canonical": "oklch(0.418 0.110 0.0)",
+        "tonalRamp": [
+          "#18050b",
+          "#401424",
+          "#6e2340",
+          "#92445f",
+          "#b86580",
+          "#de88a3",
+          "#ffabc7",
+          "#ffe5ee"
+        ]
+      },
+      "fam-yi": {
+        "role": "tertiary",
+        "displayName": "Family · 易卦变",
+        "canonical": "oklch(0.447 0.034 261.3)",
+        "tonalRamp": [
+          "#090c11",
+          "#1f2631",
+          "#384355",
+          "#576276",
+          "#778398",
+          "#9aa6bc",
+          "#bdcae1",
+          "#eaeff7"
+        ]
+      },
+      "fam-kanyu": {
+        "role": "tertiary",
+        "displayName": "Family · 堪舆方位",
+        "canonical": "oklch(0.439 0.083 100.2)",
+        "tonalRamp": [
+          "#0e0c01",
+          "#2c2601",
+          "#4d4300",
+          "#6d6324",
+          "#8e8447",
+          "#b1a769",
+          "#d6cc8c",
+          "#f3f0da"
+        ]
+      },
+      "fam-ganzhi": {
+        "role": "tertiary",
+        "displayName": "Family · 干支子平",
+        "canonical": "oklch(0.302 0.029 244.8)",
+        "tonalRamp": [
+          "#080c10",
+          "#1e272e",
+          "#364451",
+          "#546471",
+          "#758593",
+          "#97a8b7",
+          "#bbccdc",
+          "#eaf0f5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "每个视图唯一的 h1（.page-h），34px/28px。"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "历头数值 .alm-v，tabular 数字，锚点单元取朱色。"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "卡片内 h2、篇名 .cite-name、底本卡标题。"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "全站默认正文 17px/1.65。"
+      },
+      "callout": {
+        "displayName": "Callout",
+        "purpose": "导语 .lead 与原文引述 .excerpt（行距 2）。"
+      },
+      "sub": {
+        "displayName": "Sub",
+        "purpose": "控件文字：按钮、页签、定位与边界正文。"
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "附注、历头副行、表格说明。"
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "眉批式小标签：.sec-h / .grp-h / .alm-k / 表头，400 字重 + .12em 字距。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "tab-active-rule",
+        "value": "inset 0 -2px 0 var(--zhu)",
+        "purpose": "选中页签的朱色下划线；全站唯一的状态性阴影。"
+      },
+      {
+        "name": "libcard-hover-lift",
+        "value": "0 2px 0 var(--wash)",
+        "purpose": "底本卡悬停的极轻抬起，仅用 Wash 色而非黑色投影。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-state",
+        "value": "ease (0.14–0.16s)",
+        "purpose": "悬停/选中态的颜色过渡。"
+      },
+      {
+        "name": "press",
+        "value": "transform .12s ease",
+        "purpose": "按钮 :active 的 1px 位移。"
+      },
+      {
+        "name": "morph-icon",
+        "value": "morphicons Spring 默认 + reducedMotion:'user'",
+        "purpose": "路由切换时门类图标之间的形变，全站唯一动效。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "work",
+        "value": "1180px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      }
+    ],
+    "measure": {
+      "lead": "38em",
+      "pageHead": "24em",
+      "note": "64ch",
+      "aboutBlock": "44em",
+      "readerColumn": "38em"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "全站唯一主操作「运行算法」；墨底白字，44px 命中高。",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg>运行算法</button>",
+      "css": ".ds-btn-primary{background:#14181f;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-width:44px;padding:0 24px;border:1px solid #14181f;border-radius:12px;font:700 15px/1 Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif;cursor:pointer;transition:background .16s ease,transform .12s ease}.ds-btn-primary:hover{background:#00050b}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid #0f5a6e;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "次级操作（查这一规则的出处）；白底发丝框，悬停加深边框。",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 18-6-6 6-6\"/></svg>查这一规则的出处</button>",
+      "css": ".ds-btn-ghost{border:1px solid #cfd4db;background:#fff;color:#14181f;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-width:44px;padding:0 24px;border-radius:12px;font:700 15px/1 Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif;cursor:pointer;transition:border-color .16s ease,background .16s ease}.ds-btn-ghost:hover{border-color:#14181f;background:#f6f7f9}.ds-btn-ghost:focus-visible{outline:2px solid #0f5a6e;outline-offset:3px}"
+    },
+    {
+      "name": "Route Tab",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "报头 6 段导航；选中落下 2px 朱线，横向可滑无滚动条。",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab\">古籍底本</button><button class=\"ds-tab on\">算法复现</button><button class=\"ds-tab\">历法演示</button></nav>",
+      "css": ".ds-tabs{display:flex;gap:4px;background:#fff;border-bottom:1px solid #e2e5ea;padding:0 16px;font-family:Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif}.ds-tab{height:44px;min-width:44px;padding:0 16px;border:0;border-radius:12px;background:transparent;color:#5f6875;font-size:15px;font-weight:400;cursor:pointer;white-space:nowrap;transition:background .16s ease,color .16s ease}.ds-tab:hover{background:#f6f7f9;color:#14181f}.ds-tab.on{background:#f6f7f9;color:#14181f;font-weight:700;box-shadow:inset 0 -2px 0 #c2402a}"
+    },
+    {
+      "name": "Almanac Cell",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "历头栏位：micro 标签 + Title 数值 + Note 副行；锚点数值即朱色的唯一落点。",
+      "html": "<div class=\"ds-alm anchor\"><span class=\"ds-alm-k\">历元 · 儒略日数</span><span class=\"ds-alm-v\">2451545</span><span class=\"ds-alm-s\">2000-01-01 12:00 北京时间</span></div><div class=\"ds-alm\"><span class=\"ds-alm-k\">太阳视黄经</span><span class=\"ds-alm-v\">280.373°</span><span class=\"ds-alm-s\">VSOP87 低阶级数 + 光行差 + 章动</span></div>",
+      "css": ".ds-alm{min-width:0;font-family:Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif;background:#fff;padding:8px 0}.ds-alm-k{display:block;font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#5f6875;margin-bottom:8px}.ds-alm-v{display:block;font-size:26px;font-weight:700;line-height:1.15;color:#14181f;font-variant-numeric:tabular-nums}.ds-alm.anchor .ds-alm-v{color:#c2402a}.ds-alm-s{display:block;font-size:13px;color:#414a57;margin-top:4px}"
+    },
+    {
+      "name": "Rail Item",
+      "kind": "custom",
+      "refersTo": "rail-item",
+      "description": "左轨 22 条构造规则：门类色 8px 方块 + 证据档字母；选中态加朱色标尺。",
+      "html": "<div class=\"ds-rail\"><button class=\"ds-feat on\"><span class=\"ds-tick\" style=\"border-color:#22303c\"></span><span class=\"ds-fn\">四柱干支构造</span><span class=\"ds-gr\">A</span></button><button class=\"ds-feat\"><span class=\"ds-tick\" style=\"border-color:#1f6b4a\"></span><span class=\"ds-fn\">奇门·时家式盘</span><span class=\"ds-gr\">A</span></button></div>",
+      "css": ".ds-rail{background:#fff;border:1px solid #e2e5ea;border-radius:16px;padding:16px 8px;display:grid;gap:2px;font-family:Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif}.ds-feat{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:12px;background:transparent;color:#14181f;font-size:15px;text-align:left;cursor:pointer;transition:background .14s ease}.ds-feat:hover{background:#f6f7f9}.ds-feat.on{background:#f6f7f9;border-color:#cfd4db;font-weight:700}.ds-feat.on::after{content:\"\";position:absolute;left:-9px;top:50%;transform:translateY(-50%);width:3px;height:20px;border-radius:2px;background:#c2402a}.ds-tick{width:8px;height:8px;border:1.5px solid #5f6875;border-radius:2px;background:#fff;flex:none}.ds-fn{font-weight:400}.ds-gr{margin-left:auto;font-size:12px;color:#5f6875}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "28px 胶囊：门类归属、命中状态、证据档；证据档借用门类色描边。",
+      "html": "<span class=\"ds-chip\">干支 · 子平</span><span class=\"ds-chip plain\">构造规则编号 four-pillars</span><span class=\"ds-chip grade-a\">A</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:1px solid #e2e5ea;border-radius:999px;font:13px/1 Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif;color:#414a57;background:#fff;white-space:nowrap}.ds-chip.plain{border-color:transparent;background:#f6f7f9}.ds-chip.grade-a{color:#1f6b4a;border-color:#bcd8c9}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "历元输入：micro 大写标签 + 44px 控件 + tabular 数字。",
+      "html": "<label class=\"ds-field\"><span>年</span><input type=\"text\" value=\"2000\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font:400 12px/1 Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif;letter-spacing:.12em;text-transform:uppercase;color:#5f6875}.ds-field input{height:44px;min-width:0;width:100%;padding:0 16px;border:1px solid #cfd4db;border-radius:12px;background:#fff;color:#14181f;font:400 15px/1 Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}.ds-field input:hover{border-color:#5f6875}.ds-field input:focus-visible{outline:2px solid #0f5a6e;outline-offset:2px;border-color:#0f5a6e}"
+    },
+    {
+      "name": "Panel Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "纯平白面板 + 发丝线 + 16px 圆角；卡内不再套卡，层级用分隔线与左规则线。",
+      "html": "<div class=\"ds-card\"><h2 class=\"ds-h\">四柱干支构造</h2><p class=\"ds-mech\">以立春交节时刻换年、节气换月、子初换日。</p></div>",
+      "css": ".ds-card{background:#fff;border:1px solid #e2e5ea;border-radius:16px;padding:32px;font-family:Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif}.ds-h{margin:0 0 16px;font-size:20px;font-weight:700;color:#14181f}.ds-mech{margin:0;border-left:2px solid #14181f;padding:4px 0 4px 24px;font-size:15px;line-height:1.7;color:#414a57}"
+    }
+  ],
+  "narrative": {
+    "northStar": "历头 · 朱墨套印",
+    "overview": "整套界面是一页持续重算的历头。清代《时宪书》与明刻朱墨套印本的排版纪律被翻译成数字扁平系统：结构、文字、留白全部由一色墨承担，第二色朱只落在内核当场算出来的量上，交互另立一色青。界面与文献共用同一副宋体/明体字族，chrome 不靠字体对比建立层级，只靠字号、字重、字距与留白。",
+    "keyCharacteristics": [
+      "一色墨管结构，朱色是数据不是装饰。",
+      "单一字族、零纹理、零渐变文字、几乎无投影；层级来自留白与发丝线。",
+      "8pt 栅格 + Apple HIG 字阶，正文区上下留 48/96。",
+      "所有控件命中高度 44px。",
+      "唯一动效：MorphIcons 在路由切换时形变门类图标。"
+    ],
+    "rules": [
+      {
+        "name": "The 套印纪律 Rule",
+        "body": "一屏之内，朱色只允许标记「引擎当场算出的量」与「算法指认的原文」。任何装饰性强调、任何静态文案、任何标题，一律用墨。朱色稀缺即其含义。",
+        "section": "colors"
+      },
+      {
+        "name": "The 非占卜措辞 Rule",
+        "body": "界面 chrome 不得出现占卜类操作词；结果框定为「古典文本引述 + 确定性规则复现」。neutralize() 只做显示层替换，内核数据与引用完整性不动。",
+        "section": "colors"
+      },
+      {
+        "name": "The 一副面孔 Rule",
+        "body": "不引入第二字族，不用无衬线做「界面字」，不用等宽做「代码字」。需要区分时用字重、字距与颜色，而不是换字体。",
+        "section": "typography"
+      },
+      {
+        "name": "The 宋体不加负字距 Rule",
+        "body": "全站标题 letter-spacing:0；只有 micro 标签使用正字距（.12em）。",
+        "section": "typography"
+      },
+      {
+        "name": "The 平铺到底 Rule",
+        "body": "表面在静止态没有投影。若需要层次，先加留白或发丝线；只有状态（悬停、选中）才允许出现那两条 2px。",
+        "section": "elevation"
+      },
+      {
+        "name": "The 卡内不套卡 Rule",
+        "body": "卡片内部不再出现卡片；引述与机制说明改用 2px 左规则线，出处条目之间用 1px 上分隔线。",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do 让新界面接上历头与报头的左内容边；容器 1320px、gutter 与 8pt 栅格沿用现值。",
+      "Do 用字重 400/700 两档与 micro 字距建立层级；正文行距 1.65，引述 2。",
+      "Do 把算出来的数交给朱，把点得动的东西交给青，其余留给墨。"
+    ],
+    "donts": [
+      "Don't 加第二字族、webfont、CDN 或插画与渐变。",
+      "Don't 做卡片套卡片。",
+      "Don't 把门类色铺进正文或底色；它是标记，不是皮肤。",
+      "Don't 写任何占卜式操作词，也不要为美观改动内核数据与引用锚点偏移。"
+    ]
+  }
+}

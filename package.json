@@ -1,7 +1,7 @@
 {
   "name": "xael",
   "version": "5.0.0",
-  "description": "玄玖灵犀 Xael —— 中国传统术数文献整理、校勘与数字化演算工具（PWA）",
+  "description": "玄玖灵犀 Xael —— 传统历法与术数文献的算法库（PWA）",
   "type": "module",
   "private": true,
   "license": "(Apache-2.0 AND MIT)",
