@@ -40,9 +40,9 @@
 
 ## 一、项目名称与定位
 
-> **仓库描述 / Description**：`玄玖灵犀 Xael：中国传统历法与术数文献的算法库——古籍校勘、规则复现、确定性演算与 AI 工具接入，全部在本机运行。 | Xael: an algorithm library for traditional Chinese calendrics and mantic literature — textual collation, rule reproduction, deterministic computation and AI tool integration, all running locally.`
+> **仓库描述 / Description**：`玄玖灵犀 Xael：将中国传统历法与术数文献做成可视化工具——农历节气、八字、紫微、奇门等 22 项，全部在本机从零推算，不查现成表格、不联网、不调用第三方接口。 | Xael: traditional Chinese calendrics and mantic literature as an algorithm library — 22 items, all computed locally.`
 >
-> **话题标签 / Topics**（19 个，仅英文）： `almanac` `bazi` `calendar-conversion` `chinese-classics` `chinese-culture` `da-liuren` `digital-humanities` `ephemeris` `liuyao` `local-first` `lunar-calendar` `meihua-yishu` `offline-first` `pwa` `qimen-dunjia` `sexagenary-cycle` `solar-terms` `textual-research` `ziwei-doushu`
+> **话题标签 / Topics**（20 个，仅英文）： `almanac` `bazi` `calendar` `chinese-classics` `chinese-culture` `da-liuren` `digital-humanities` `ephemeris` `javascript` `liuyao` `local-first` `lunar-calendar` `meihua-yishu` `offline-first` `pwa` `qimen-dunjia` `sexagenary-cycle` `solar-terms` `textual-research` `ziwei-doushu`
 
 
 **名称**：玄玖灵犀 Xael。「玄玖」取自「玄之又玄」，亦为工作室「星玖」之玖；「灵犀」取「心有灵犀」，指推算结果能与文献原意相通。
@@ -472,7 +472,7 @@ xael version
 
 ## 十一、目录结构
 
-```
+```text
 Xael/
 ├── src/core/                    # 内核：94 个模块 22,378 行
 │   ├── calendar/                # 历法层：儒略日、节气、农历、干支
@@ -697,7 +697,7 @@ Ntarstudio（星玖工作室）· <https://www.ntars.cn/>
 
 五个文件，逐层递进，**不使用任何历表**：
 
-```
+```text
 julian.js       公历 ↔ 儒略日（Fliegel–Van Flandern 整数式）、日序、星期
      ↓
 astronomy.js    太阳视黄经（VSOP87 截断级数）
@@ -774,7 +774,7 @@ sexagenary.js   干支（儒略日 mod 60）
 
 建除十二神按**日支与月建支之差**定值，不按日序推支：
 
-```
+```text
 索引 = (日支 − 月建支) mod 12
 序列 = 建 除 满 平 定 执 破 危 成 收 开 闭
 ```
@@ -1234,7 +1234,7 @@ sexagenary.js   干支（儒略日 mod 60）
 
 大游年八星按翻卦法：以本宫三爻为始，按「上、中、下、中、上、中、下、中」逐位翻变，依次得：
 
-```
+```text
 生气(贪狼木) → 五鬼(廉贞火) → 延年(武曲金) → 六煞(文曲水)
 → 祸害(禄存土) → 天医(巨门土) → 绝命(破军金) → 伏位(辅弼木)
 ```

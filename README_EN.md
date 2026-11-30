@@ -40,9 +40,9 @@
 
 ## 1. Name and Positioning
 
-> **仓库描述 / Description**：`玄玖灵犀 Xael：中国传统历法与术数文献的算法库——古籍校勘、规则复现、确定性演算与 AI 工具接入，全部在本机运行。 | Xael: an algorithm library for traditional Chinese calendrics and mantic literature — textual collation, rule reproduction, deterministic computation and AI tool integration, all running locally.`
+> **仓库描述 / Description**：`玄玖灵犀 Xael：将中国传统历法与术数文献做成可视化工具——农历节气、八字、紫微、奇门等 22 项，全部在本机从零推算，不查现成表格、不联网、不调用第三方接口。 | Xael: traditional Chinese calendrics and mantic literature as an algorithm library — 22 items, all computed locally.`
 >
-> **话题标签 / Topics**（19 个，仅英文）： `almanac` `bazi` `calendar-conversion` `chinese-classics` `chinese-culture` `da-liuren` `digital-humanities` `ephemeris` `liuyao` `local-first` `lunar-calendar` `meihua-yishu` `offline-first` `pwa` `qimen-dunjia` `sexagenary-cycle` `solar-terms` `textual-research` `ziwei-doushu`
+> **Topics** (20, English only): `almanac`, `bazi`, `calendar`, `chinese-classics`, `chinese-culture`, `da-liuren`, `digital-humanities`, `ephemeris`, `javascript`, `liuyao`, `local-first`, `lunar-calendar`, `meihua-yishu`, `offline-first`, `pwa`, `qimen-dunjia`, `sexagenary-cycle`, `solar-terms`, `textual-research`, `ziwei-doushu`
 
 
 **Name.** 「玄玖」draws on 「玄之又玄」("the mystery of mysteries") and echoes the 玖 of the studio name 星玖; 「灵犀」refers to the rhinoceros horn said to join kindred minds — here, results that stay faithful to the original intent of the source texts.
@@ -468,7 +468,7 @@ Changing a convention requires updating `docs/CALIBER-NOTES.md`, and `npm run ch
 
 ## 11. Repository Layout
 
-```
+```text
 Xael/
 ├── src/core/                    # Core: 94 modules, 22,378 lines
 │   ├── calendar/                # Calendar layer: Julian day, solar terms, lunar, sexagenary
@@ -689,7 +689,7 @@ The calendar is not one function but the shared premise of all 22. If it is wron
 
 Five files, layer by layer, **using no almanac table at all**:
 
-```
+```text
 julian.js       Gregorian ↔ Julian Day (Fliegel–Van Flandern integer formula), day number, weekday
      ↓
 astronomy.js    Apparent solar longitude (truncated VSOP87 series)
@@ -766,7 +766,7 @@ Reason: the reference implementation rounds the term instant to the minute in it
 
 The twelve day officers are determined by the **difference between the day branch and the month-establishment branch**, not by day number:
 
-```
+```text
 index = (day branch − month branch) mod 12
 sequence = 建 除 满 平 定 执 破 危 成 收 开 闭
 ```
@@ -1226,7 +1226,7 @@ Life gua: add the last two digits of the birth year to a single digit → subtra
 
 The eight wandering-year stars follow the hexagram-flipping method: starting from the home palace's three lines, flipping each position in the sequence "top, middle, bottom, middle, top, middle, bottom, middle" yields in order:
 
-```
+```text
 Life (greedy wolf, wood) → Five Ghosts (chaste, fire) → Longevity (martial, metal) → Six Killings (literary, water)
 → Mishap (emolument, earth) → Heavenly Doctor (giant gate, earth) → Severed Life (broken army, metal) → Fixed Position (assistant, wood)
 ```
