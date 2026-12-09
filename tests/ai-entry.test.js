@@ -27,7 +27,7 @@ function runBin(args) {
 
 // ---- ① CLI version / list / schema ----
 const v = runBin(['version']);
-ok('version 输出 5.0.0', v.code === 0 && v.out.trim() === '5.0.0', v.out + v.err);
+ok('version 输出 1.0.0', v.code === 0 && v.out.trim() === '1.0.0', v.out + v.err);
 
 const l = runBin(['list']);
 let listOk = false, listCount = 0;

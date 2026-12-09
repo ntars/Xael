@@ -27,7 +27,7 @@ export const MOTION = {
 
 /**
  * 参与主题过渡的类名白名单。
- * 只写具体类名，不写通配选择器——受限渲染环境不支持通配，全站共用同一份约定。
+ * 只写具体类名，不写通配选择器——WXSS 不支持通配，三端共用同一份约定。
  */
 export const THEME_FADE_SELECTORS = [
   '.nt-layer', '.nt-dl-card', '.nt-setrow', '.nt-pill', '.nt-pill-btn',

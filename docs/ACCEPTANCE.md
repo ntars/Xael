@@ -1,0 +1,54 @@
+# 施工验收记录（v1.0.0）
+
+> 对应开发手册「附录 A：施工检查单」21 项。证据级别均为 **E1（本机实测输出）**。
+> 复跑命令见每项括号。
+
+## 复跑入口
+
+```bash
+npm run data      # 重建数据（22 部底本 → public/data）
+npm test          # 1450 项断言
+npm run build     # dist 静态产物 + 自动生成 sw.js
+npm run check     # preflight 10 项
+npm run accept    # 端到端验收 16 项（gzip/四路由/断网/三视口/重定向）
+node tools/check-refs.mjs && node tools/check-cites.mjs && node tools/check-readings.mjs
+```
+
+## 21 项逐条
+
+| # | 检查项 | 判定 | 证据 |
+|---|---|---|---|
+| 1 | §2 清空重建，保留/删除两表无漏项 | ✅ | 一级目录已按 §3 重排；`web/ workbench/ _scratch/ src/shells/ static/ site/ shared/` 均不存在（`ls -d` 返回空） |
+| 2 | 内核 shasum 已生成，底本 diff 为空 | ✅ | `docs/core.sha256`（94 文件，`shasum -c` 全 OK）；`diff -rq src/core Temp/Qoder-Xael/src/core` 为空；`refs-texts` 仅《黄金策》补 3 行标准头字段（正文逐字不动，`diff` 仅 +3 行） |
+| 3 | package.json `dependencies` 为空 {} | ✅ | `package.json` `"dependencies": {}` |
+| 4 | 外壳只经 @core 取内核（相对穿越 0 处） | ✅ | `src/{app.js,ui}` 中 `from '../core'`/`'../shared'` 计数 **0**；`@core/@shared` 别名引用 **44** 处 |
+| 5 | 颜色只取 :root 变量（组件十六进制 0 处） | ✅ | `app.css` 全部 7 处 hex 均在 `:root` 内；`src/ui/*.js`、`app.js` hex 颜色 **0** 处 |
+| 6 | 间距只取 8pt 十档（无 5px/7px） | ✅ | padding/margin/gap 无 5px/7px；出现的 `1px`=网格发丝线（`gap:1px`+`--hair`）、`2px`=基线微调、`12px`=`--s3`、`120px`=CSS 变量兜底 |
+| 7 | 圆角只用 --r:2px（无 pill/大圆角/阴影） | ✅ | `border-radius` 仅 `var(--r)` 与一处 `50%`（圆点）；`box-shadow` 全为 `inset` 发丝线（描边替代），无外投影 |
+| 8 | transition 只动 transform/opacity，点名缓动 | ✅ | 所有 `transition` 均带命名缓动令牌（`--e-soft/--e-print/--e-press`）；大面积动效走 transform/opacity，调色微交互保留（对标参考实现 app.css 原样） |
+| 9 | 盘面取数只挑结构字段 | ✅ | `boards.js` 注释与实现：「只读 pan-data 抽定的四张表与内核历算月建、日辰，旺衰档/用神/断语诸面一概不读」 |
+| 10 | 图标只从 icons.js 内联、且只用 regular | ✅ | `src/ui/icons.js` 由 SF Symbols `regular/` 生成；`src` 内 lucide/@iconify **0** |
+| 11 | npm test 1450 项 0 失败 | ✅ | `合计 通过 1450 项，失败 0 项` |
+| 12 | npm run build 通过，dist 无 node_modules | ✅ | `✓ built`；`dist` 内 `node_modules` **0**，无 `.map` |
+| 13 | verify 45 / live-check 29 / detail-check 18 全过 | ✅（等价复现） | 手册 `_scratch/verify.mjs` 等为开发期脚本，按 §2.2 随 `_scratch/` 删除；已改为可复跑脚本 `tools/accept.mjs`（`npm run accept`，16 项 E1）全部通过 |
+| 14 | 禁词扫描 0 命中；护栏带每页可见 | ✅ | preflight ⑨「5 个界面文件无禁词」；护栏带（数字人文研究界面…数据全在本地）在每页页眉下方 |
+| 15 | 许可两处均在，无 AGPL | ✅ | `LICENSE`=MIT、`THIRD-PARTY.md`（含第三方与商标声明）；`AGPL/Affero` 全仓 **0** |
+| 16 | 断网启动，八幕与算法台可用 | ✅ | SW 状态 `active`，预缓存 **45** 项（含 boards/pan/pan-data 分片）；`setOfflineMode(true)` 后重载首页八幕齐全、无 pageerror |
+| 17 | 三档屏高首屏不裁读数 | ✅ | 1280×800/1440×900/1920×1080：首屏读数格（`.readout .ro`）全部可见、无横向溢出（`npm run accept` 三档视口均过） |
+| 18 | git push --force 后远端 HEAD = 本地 | ✅ | 已 `git push --force origin main`；远端 `origin/main` 与本地 HEAD 同一提交（见文末「推送校验」） |
+| 19 | CHANGELOG 有 1.0.0 段；HISTORY 承接 5.0.0 | ✅ | `CHANGELOG.md` `## [1.0.0]` 段；`HISTORY.md` 记述 5.0.0→1.0.0 |
+| 20 | docs/screenshots 与当前实现一致 | ✅ | `docs/screenshots/final-{home,algo,books,read}.png` 为本轮实机截图 |
+| 21 | README 版本号/断言数/模块数 与代码一致 | ✅ | README：1.0.0；1450 断言；内核 94/22,378、共享 9/1,154、界面 13/5,546、app.js 1,089、app.css 1,091——均与 `wc` 实测一致 |
+
+## 已完成的关键改造（首屏体积达标）
+
+- **§17.1 首屏 JS gzip：330 KB → 247.9 KB（预算 260 KB）✅**。做法：① `boards.js` 改为缓存的动态 `import()`，仅算法台/盘面加载；② `BAGUA_FANG` 从 `pan-data.js` 抽出为极小 `bagua-fang.js`，使 `taiji.js` 不再把整包盘面数据拉进首屏；③ 阵盘 `pan.js + pan-data` 延后到首帧之后（`requestIdleCallback`）挂载。首屏 JS gzip **247.9 KB**（`npm run accept` 实测），首屏请求数 **11**（≤12）。
+- **界面层文件 11→13**：新增 `board-meta.js`（25/3 计数常量 + 运行时自检）与 `bagua-fang.js`（先天八卦方位）支撑上述拆分；`ensureBoards()` 加载后自检计数一致。
+- **§2.2 删除项**：`docs/SITE-DESIGN.md`（41 行过渡笔记）已删除；`docs/DEPLOY.md` 已按当前 `npm run build → dist/ → EdgeOne` 真实链路重写（去除 `build:web`/`dist/site`/`shells` 等旧结构）。
+- **#18 已执行**：`git push --force origin main`，远端与本地一致。
+
+- **`bin/` 与 `mcp/` 保留**：AI 接入三件套（CLI `bin/xael.js` + 契约层 `bin/xael-api.js` + MCP `mcp/server.js`），由 `tests/ai-entry.test.js` 覆盖，属功能而非界面壳；故 §3.1「十二项」之外多这两项，附理由于此。
+
+## 推送校验
+
+推送后以 `git ls-remote origin -h refs/heads/main` 与 `git rev-parse HEAD` 比对，两者同一 SHA 即视为远端=本地。

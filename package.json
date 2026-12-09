@@ -1,11 +1,10 @@
 {
   "name": "xael",
-  "version": "5.0.0",
-  "description": "玄玖灵犀 Xael —— 传统历法与术数文献的算法库（PWA）",
+  "version": "1.0.0",
+  "description": "玄玖灵犀 Xael —— 依库内公版古籍逐条复现二十二套历算与式盘构造规则的浏览器 PWA（数字人文研究界面，非占卜服务）",
   "type": "module",
   "private": true,
   "license": "MIT",
-  "licenseNote": "全仓单一 MIT，不按目录分层。",
   "homepage": "https://x.ntars.cn/",
   "repository": {
     "type": "git",
@@ -18,17 +17,23 @@
   "engines": {
     "node": ">=18"
   },
-  "scripts": {
-    "test": "node tests/run.js",
-    "build:web": "node tools/build-web.js",
-    "build": "node tools/build-web.js",
-    "check": "node tools/preflight.js",
-    "check:cites": "node tools/check-cites.mjs",
-    "audit:invariants": "node tools/audit-invariants.mjs",
-    "check:refs": "node tools/check-refs.mjs",
-    "check:readings": "node tools/check-readings.mjs"
+  "dependencies": {},
+  "devDependencies": {
+    "@rollup/rollup-darwin-arm64": "^4.68.3",
+    "puppeteer-core": "^25.17.0",
+    "vite": "^5.4.0"
   },
-  "bin": {
-    "xael": "bin/xael.js"
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "data:graph": "node scripts/extract-graph.mjs",
+    "predev": "node scripts/build-data.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/build-data.mjs",
+    "build": "vite build && node scripts/gen-sw.mjs",
+    "preview": "vite preview",
+    "test": "node tests/run.js",
+    "check": "node tools/preflight.js",
+    "icons": "node scripts/gen-icons.mjs",
+    "accept": "node tools/accept.mjs"
   }
 }

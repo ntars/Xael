@@ -93,23 +93,22 @@ export function run() {
       qs.forEach((r, i) => eq(r.type, 'results', '口语问法 #' + (i + 1) + ' 有结果'));
       eq(qs[0].results[0].shortName, '查黄历', '「今天宜忌是什么」→ 查黄历');
 
-      // 七、滚动词条：条数与节奏令牌一致（改条数必须同步改 CSS keyframes）
+      // 七、滚动词条：条数与节奏令牌一致（shared 层 MOTION 是单一真源）
       const hints = about().searchHints || [];
       eq(hints.length, 8, '滚动词条 8 条');
       eq(MOTION.dPhRotate, hints.length * 5500, '一圈时长 = 条数 × 5.5s');
 
-      const css = readFileSync(join(ROOT, 'src/shells/pwa/static/theme.css'), 'utf8');
-      ok(/--d-ph-rotate:\s*44s/.test(css), 'theme.css 有 --d-ph-rotate: 44s');
-      ok(/@keyframes nt-ph-step/.test(css), 'theme.css 有 nt-ph-step 分档');
-      ok(/\.nt-ph-track\s*\{[^}]*animation:\s*nt-ph-step/.test(css), '.nt-ph-track 挂了轮播动画');
+      // 八、视觉单一真源：v1.0.0 深墨一相（color-scheme 只声明 dark，底色 --bg:#0a0d12）
+      const css = readFileSync(join(ROOT, 'src/app.css'), 'utf8');
+      ok(/color-scheme:\s*dark/.test(css), 'app.css 声明 color-scheme: dark');
+      ok(/--bg:\s*#0a0d12/.test(css), 'app.css 底色 --bg:#0a0d12');
+      ok(!/--nt-bg:\s*#ffffff/.test(css), '不残留浅色主题变量 --nt-bg');
+      ok(/--f-song/.test(css), 'app.css 有宋体族 --f-song（正文与底本原文）');
+      ok(/--r:\s*2px/.test(css), '圆角令牌 --r:2px 一枚走全站');
+      ok(!/transition:\s*all/.test(css), '无 transition: all（§5.7 禁则）');
 
-      // 八、深色模式：光晕必须换白色（纯黑底上墨色晕看不见）
-      const darkBlock = css.slice(css.indexOf('.nt-dark {'), css.indexOf('}', css.indexOf('.nt-dark {')));
-      ok(/--nt-halo-soft:\s*rgba\(255,\s*255,\s*255/.test(darkBlock), '深色光晕是白色');
-      ok(!/--nt-halo-soft:\s*rgba\(0,\s*0,\s*0/.test(darkBlock), '深色光晕不是黑色');
-
-      // 十、版本与提示词都在（防止误删单一真源）
-      eq(VERSION, '5.0.0', '版本号');
+      // 九、版本号单一真源
+      eq(VERSION, '1.0.0', '版本号');
 
       return { passed, failed };
     });

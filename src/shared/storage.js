@@ -1,7 +1,7 @@
 /**
  * src/shared/storage.js —— 本地存储三承诺（读不抛 / 默认值 / 只清自己的键）
  *
- * 大白话：把 localStorage（Web）/ 平台存储驱动包一层：
+ * 大白话：把 localStorage（Web）/ wx.setStorageSync（小程序）包一层：
  *   · 读的时候坏了/不存在 → 返回默认值，绝不抛错；
  *   · 写 1MB 以上的数组直接放弃（防爆仓）；
  *   · 清除时只清 xael_ 前缀的键，不碰别人。
@@ -14,7 +14,7 @@ const MAX_BYTES = 1024 * 1024;
 /**
  * 默认驱动：浏览器/WebView 直接认 localStorage（不需要每个壳再注入一次）；
  * 拿不到（Node 测试、隐私模式被禁）就回落到内存 Map。
- * 非 Web 端由各自壳显式 setStorageDriver(平台适配器) 覆盖。
+ * 小程序/uni-app 由各自壳显式 setStorageDriver(wx 适配器) 覆盖。
  */
 function webDriver() {
   try {
@@ -27,7 +27,7 @@ function webDriver() {
 let driver = webDriver();
 let fallback = null; // 内存驱动单例（默认驱动每次调用不能新建，否则写读分离）
 
-/** 注入平台驱动（Web = localStorage；测试 = 内存 Map） */
+/** 注入平台驱动（Web = localStorage；小程序 = wx storage；测试 = 内存 Map） */
 export function setStorageDriver(d) {
   driver = d;
 }
