@@ -34,6 +34,8 @@
     "test": "node tests/run.js",
     "check": "node tools/preflight.js",
     "icons": "node scripts/gen-icons.mjs",
-    "accept": "node tools/accept.mjs"
+    "accept": "node tools/accept.mjs",
+    "retype-all": "node tools/retype-all.mjs --all",
+    "check-algo": "node tools/check-algo.mjs --all"
   }
 }

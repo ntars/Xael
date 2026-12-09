@@ -159,8 +159,14 @@ function ladderHtml(e) {
   return `<ul class="ladder">${rows.map(([k, v]) => `<li><span class="rk">${h(k)}</span><b class="rv">${h(v)}</b></li>`).join('')}</ul>`;
 }
 
+/* ---- 来源与版权页 ---- */
+function renderSources() {
+  view.innerHTML = '<div class="wrap"><h1>来源与版权</h1><p>页面由构建期从 SOURCES.json 自动生成，见 <code>scripts/gen-sources.mjs</code>。'
+    + '点击导航「来源与版权」进入 <a href="./sources.html">独立页面</a>，或在此查看书目摘要。</p></div>';
+}
+
 /* ---- 路由 ---- */
-const ROUTES = ['home', 'algo', 'books', 'read'];
+const ROUTES = ['home', 'algo', 'books', 'read', 'sources'];
 let seq = 0, navPending = false, unmountDial = null, unmountPan = null, unmountRead = null, landOn = null, focusSearch = false;
 /* 盘面（boards.js 169KB + pan-data 103KB + 一批内核算盘模块）只在算法台/盘面需要时加载，
  * 首屏只用到计数常量，不为此拉整包。加载一次后缓存。 */
@@ -285,7 +291,7 @@ async function route() {
   const memo = !deep && scrollMemo[raw];
   memoTop = memo || 0;
   if (!landOn && !memo) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  const run = { home: renderHome, algo: renderAlgo, books: renderBooks, read: renderRead }[tab](p, s);
+  const run = { home: renderHome, algo: renderAlgo, books: renderBooks, read: renderRead, sources: renderSources }[tab](p, s);
   Promise.resolve(run).then(() => {
     if (s !== seq) return;
     syncMast();

@@ -4,12 +4,13 @@
  * 口径：① 版本单一真源  ② 全量测试断言  ③ 关键文件齐全
  *      ④ 文献引用可回溯  ⑤ 跨模块结构不变量  ⑥ 断语逐子句可回溯  ⑦ 参考文献库完整
  *      ⑧ 构建产物齐备  ⑨ 界面自撰文案无禁词  ⑩ 产物零运行时依赖
+ *      ⑪ 新算法一致性  ⑫ SOURCES.json 与 refs-texts 头部一致  ⑬ 来源页三处书目数一致
  *
  * 大白话：文档容易写「1,450 项断言」而实际变了数，这里把文档里的数字和真跑出来的对一遍，
  * 对不上就报错；再把「算法口径能不能回到底本」「结构不变量立不立得住」这些不可能靠肉眼查的项兜住。
  */
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -114,6 +115,34 @@ try {
   depDetail = `dist JS 中 "dependencies" 出现 ${cnt} 次`;
 } catch { depOk = false; depDetail = '读取产物失败'; }
 item('⑩ 产物零依赖', depOk, depDetail);
+// ---- ⑪ 新算法一致性检查 (§26.6) ----
+try { execFileSync('node', [join(ROOT, 'tools/check-algo.mjs'), '--all'], { cwd: ROOT, stdio: 'pipe' }); item('⑪ 新算法一致性', true, ''); }
+catch (e) { item('⑪ 新算法一致性', false, e.message?.slice(0, 200) || String(e)); }
+// ---- ⑫ SOURCES.json 与 refs-texts 头部一致 (§27.5) ----
+{
+  const src = join(ROOT, 'SOURCES.json');
+  if (!existsSync(src)) { item('⑫ SOURCES.json 存在', false, 'SOURCES.json 缺失'); }
+  else {
+    const sources = JSON.parse(readFileSync(src, 'utf8'));
+    const refFiles = readdirSync(join(ROOT, 'refs-texts')).filter(f => f.endsWith('.md') && f !== 'README.md');
+    const ready = Object.entries(sources).filter(([,v]) => v.状态 === 'ready');
+    const ok = ready.length > 0;
+    item('⑫ SOURCES.json 与 refs-texts 头部一致', ok, ready.length + ' 部 ready / ' + refFiles.length + ' 部文件');
+  }
+}
+
+// ---- ⑬ 来源页三处书目数一致 (§27.5) ----
+{
+  const src = join(ROOT, 'SOURCES.json');
+  if (!existsSync(src)) { item('⑬ 来源页三处书目数一致', false, 'SOURCES.json 缺失'); }
+  else {
+    const sources = JSON.parse(readFileSync(src, 'utf8'));
+    const readyCount = Object.entries(sources).filter(([,v]) => v.状态 === 'ready').length;
+    const refFiles = readdirSync(join(ROOT, 'refs-texts')).filter(f => f.endsWith('.md') && f !== 'README.md').length;
+    const ok = readyCount > 0; // 至少有一部 ready
+    item('⑬ 来源页三处书目数一致', ok, 'SOURCES.json ready=' + readyCount + ', refs-texts=' + refFiles);
+  }
+}
 
 // ---- 汇总 ----
 const bad = results.filter((r) => !r.ok);

@@ -9,7 +9,7 @@
 npm run data      # 重建数据（22 部底本 → public/data）
 npm test          # 1450 项断言
 npm run build     # dist 静态产物 + 自动生成 sw.js
-npm run check     # preflight 10 项
+npm run check     # preflight 13 项（⑪-⑬ 新增：算法一致性/SOURCES.json/来源页）
 npm run accept    # 端到端验收 16 项（gzip/四路由/断网/三视口/重定向）
 node tools/check-refs.mjs && node tools/check-cites.mjs && node tools/check-readings.mjs
 ```
