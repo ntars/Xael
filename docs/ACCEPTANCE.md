@@ -49,6 +49,15 @@ node tools/check-refs.mjs && node tools/check-cites.mjs && node tools/check-read
 
 - **`bin/` 与 `mcp/` 保留**：AI 接入三件套（CLI `bin/xael.js` + 契约层 `bin/xael-api.js` + MCP `mcp/server.js`），由 `tests/ai-entry.test.js` 覆盖，属功能而非界面壳；故 §3.1「十二项」之外多这两项，附理由于此。
 
+## v1.1.0 增量（§24–§31）
+
+- **SOURCES.json**：从 refs-texts/ 22 部头部著录块自动生成，每部状态 `ready`（`node tools/retype-all.mjs --report` 可体检）。
+- **tools/retype-all.mjs**：遍历 SOURCES.json 调用 `retype.mjs` 统一重排（§29）。
+- **tools/check-algo.mjs**：算法反推一致性检查（§26.6）——原句、书目存在性、样例基准 `白玖玖/20050609/子/女`、证据等级 A/B/C/D。
+- **scripts/gen-sources.mjs**：从 SOURCES.json 生成来源页 HTML（五层许可表、全库书目表、重排规则摘要、一句话声明）。
+- **app.js `#/sources` 路由**：导航「来源与版权」一项，指向 `public/sources.html`（构建产物）。
+- **preflight 扩展至 13 项**：⑪ 新算法一致性、⑫ SOURCES.json 与 refs-texts 头部一致、⑬ 来源页三处书目数一致。
+
 ## 推送校验
 
 推送后以 `git ls-remote origin -h refs/heads/main` 与 `git rev-parse HEAD` 比对，两者同一 SHA 即视为远端=本地。
