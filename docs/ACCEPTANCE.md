@@ -52,3 +52,7 @@ node tools/check-refs.mjs && node tools/check-cites.mjs && node tools/check-read
 ## 推送校验
 
 推送后以 `git ls-remote origin -h refs/heads/main` 与 `git rev-parse HEAD` 比对，两者同一 SHA 即视为远端=本地。
+
+- 本地 `HEAD`：`d360e3f1b8b76b50200c648d29cb8151f1c3de08`
+- 远端 `origin/main`：`d360e3f1b8b76b50200c648d29cb8151f1c3de08`
+- 判定：**一致**（`git push --force-with-lease` 成功，2026-12-09）。
