@@ -19,6 +19,8 @@
 - **§24 / §30.3**：新增 astrology-cn / fengshui / xiangs / naming / dreams / divination-slips / misc 七个门类目录。
 - **§26 / §29 / §27**：SOURCES.json、retype-all.mjs、check-algo.mjs、gen-sources.mjs、`#/sources` 来源页。
 - **检查**：`npm run check` 扩至 14 项（增 ⑭ 瘦包）；`npm run accept` 23 项，含首屏 0 次 GitHub 请求与点击后取件。
+- **§30.6 交接回填**：§25.3 寻找清单 230 条导入 `SOURCES.json`（ready 22 / 待核实 230，覆盖十二支）；新增 6 条 A/B 级算法（5 A + 1 B，均有原句/样例/证据档）；签占支无明文按 §26.7 保持待反推。
+- **审计口径**：`check-algo.mjs` 不再把「待反推」空壳当实质算法计数，输出实质算法/空壳分列；新增算法数据此回填手册 §30.6。
 
 ## 5.0.0 重构
 

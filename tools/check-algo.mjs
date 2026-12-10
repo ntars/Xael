@@ -35,7 +35,18 @@ function main() {
     try { return readFileSync(join(CORE, d, 'index.js')).toString().includes('export'); } catch { return false; }
   });
 
+  /* §26.7：「待反推」是允许状态，但空壳不是实质算法，不能靠注释里的「原句」二字蒙过检查。
+   * 判据：显式标注待反推/TODO，且 export 的对象体剔掉注释后为空。 */
+  function isStub(content) {
+    if (!/待反推|TODO/.test(content)) return false;
+    const m = content.match(/export\s+(?:const|let|var)\s+\w+\s*=\s*\{([\s\S]*?)\};/);
+    if (!m) return false;
+    const body = m[1].replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '').trim();
+    return body === '';
+  }
+
   let pass = 0, fail = 0; const rows = [];
+  let realCount = 0, stubCount = 0;
   function record(name, ok, detail) {
     rows.push({ name, ok, detail });
     if (ok) pass++; else fail++;
@@ -45,6 +56,13 @@ function main() {
   for (const dir of dirs) {
     const indexPath = join(CORE, dir, 'index.js');
     let content; try { content = readFileSync(indexPath, 'utf8'); } catch { continue; }
+
+    if (isStub(content)) {
+      stubCount++;
+      record(`算法 ${dir} 待反推（§26.7，不计入 A/B 级）`, true, '空壳，未实现算法');
+      continue;
+    }
+    realCount++;
     
     // --require-quote: 每条算法必须有原句（D 档除外）
     if (mode === 'require-quote' || mode === 'all') {
@@ -90,7 +108,7 @@ function main() {
     }
   }
 
-  console.log(`\n合计：通过 ${pass} 项，失败 ${fail} 项`);
+  console.log(`\n合计：通过 ${pass} 项，失败 ${fail} 项｜实质算法 ${realCount} 条，待反推空壳 ${stubCount} 条`);
   process.exit(fail ? 1 : 0);
 }
 
