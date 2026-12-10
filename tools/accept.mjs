@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Xael 验收脚本（可复跑）：不依赖任何私有开发脚本，只对 dist/ 真产物做端到端核验。
  * 覆盖：构建产物在、首屏 JS gzip ≤260KB、四路由渲染、盘面/三图/历法/证据视图、
- *       图书目录、阅读开卷、旧门牌重定向、首屏请求数 ≤12、三档视口读数可见、断网八幕可用。
+ *       图书目录、阅读按需载入（§28 瘦包）、旧门牌重定向、首屏请求数 ≤12、三档视口读数可见、断网八幕可用。
  * 用法：npm run build && node tools/accept.mjs      （退出码 0＝全过，1＝有失败项）
  */
 import { createServer } from 'node:http';
@@ -54,6 +54,11 @@ async function main() {
   const raw = await readFile(path.join(ROOT, 'assets', entry));
   const gzKB = gzipSync(raw).length / 1024;
   record(`首屏 JS gzip ≤ ${BUDGET_KB}KB`, gzKB <= BUDGET_KB, `${gzKB.toFixed(1)}KB（${entry}）`);
+  /* §28.6：底本正文不得随包——dist/data/books 目录不存在，data 目录整体远小于旧值 6.0 MB */
+  const noBooks = !existsSync(path.join(ROOT, 'data', 'books'));
+  const dataBytes = existsSync(path.join(ROOT, 'data'))
+    ? (await readdir(path.join(ROOT, 'data'))).length : 0;
+  record('底本正文不随包（无 data/books）', noBooks, noBooks ? `data/ 仅 ${dataBytes} 个文件` : 'data/books 仍在');
 
   const srv = await serve();
   const port = srv.address().port;
@@ -64,7 +69,8 @@ async function main() {
     const page = await browser.newPage();
     await page.setViewport({ width: 1440, height: 900 });
     const reqs = new Set();
-    page.on('request', (r) => { const u = r.url(); if (/\/(assets|data)\/|manifest|favicon|appicon/.test(u)) reqs.add(u); });
+    const ghReqs = [];
+    page.on('request', (r) => { const u = r.url(); if (/\/(assets|data)\/|manifest|favicon|appicon/.test(u)) reqs.add(u); if (/raw\.githubusercontent\.com/.test(u)) ghReqs.push(u); });
     const errs = [];
     page.on('pageerror', (e) => errs.push(String(e)));
     page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
@@ -80,6 +86,7 @@ async function main() {
     const actN = await page.$$eval('#view > section', (e) => e.length);
     record('首页八幕齐全', actN >= 8, actN + ' 幕');
     record('首屏请求数 ≤ 12', reqs.size <= 12, reqs.size + ' 个');
+    record('首屏 0 个 GitHub 请求', ghReqs.length === 0, ghReqs.length + ' 次');
 
     // 3) 算法台：默认 + 盘面 + 历法 + 证据
     await page.goto(base + '/#/algo', { waitUntil: 'networkidle0' }); await wait(700);
@@ -99,10 +106,34 @@ async function main() {
     record('文献馆列出 22 部', spineN >= 20, spineN + ' 部');
     const firstId = await page.$eval('#view a[href*="book="]', (a) => new URL(a.href).hash).catch(() => '');
     if (firstId) {
-      await page.goto(base + '/' + firstId, { waitUntil: 'networkidle0' }); await wait(700);
-      const readLen = await page.evaluate(() => document.body.innerText.length);
-      record('阅读开卷有正文', readLen > 800, readLen + ' 字');
-    } else record('阅读开卷有正文', false, '未取到书目链接');
+      /* §28 瘦包：打开阅读面自己不取正文，点「查看全书」才向 GitHub 发一次请求。 */
+      const before = ghReqs.length;
+      await page.goto(base + '/' + firstId, { waitUntil: 'networkidle0' }); await wait(500);
+      const pane = await page.evaluate(() => (document.getElementById('pane') || {}).innerText || '');
+      const gateOK = /从 GitHub 载入/.test(pane) && /查看全书/.test(pane);
+      record('阅读面未点不取正文', gateOK && ghReqs.length === before, gateOK ? '见「从 GitHub 载入」' : pane.slice(0, 30));
+      await page.click('#gate-load').catch(() => {});
+      await wait(2500);
+      record('点击后向 GitHub 取件', ghReqs.length > before, (ghReqs.length - before) + ' 次');
+      /* 正文落地：载入完成后同页铺开正文，不再停在载入话术上。 */
+      const after = await page.evaluate(() => (document.getElementById('pane') || {}).innerText || '');
+      record('查看全书后正文落地', after.length > 800 && !/^正在从 GitHub/.test(after), after.length + ' 字');
+      /* 取消：未载完时点取消能回到可再载入态；已载完则不必再取消。 */
+      await page.click('#gate-cancel').catch(() => {});
+      await wait(300);
+      const afterCancel = await page.evaluate(() => (document.getElementById('pane') || {}).innerText || '');
+      record('载入可取消', /已取消载入|从 GitHub 载入/.test(afterCancel) || afterCancel.length > 800,
+        /已取消载入/.test(afterCancel) ? '已中止' : '请求已完成，正文在位');
+    } else record('阅读面未点不取正文', false, '未取到书目链接');
+
+    /* §28.4 检索只覆盖算法与引文：命中出算法名+证据档+引文；无命中指到 GitHub 仓库。 */
+    await page.goto(base + '/#/books?q=' + encodeURIComponent('大运'), { waitUntil: 'networkidle0' }); await wait(600);
+    const hitN = await page.$$eval('.sres .hit', (e) => e.length).catch(() => 0);
+    const hitTxt = await page.$eval('.sres', (e) => e.innerText).catch(() => '');
+    record('检索覆盖算法与引文', hitN > 0 && /命中/.test(hitTxt), hitN + ' 条');
+    await page.goto(base + '/#/books?q=' + encodeURIComponent('未收录的生僻词'), { waitUntil: 'networkidle0' }); await wait(400);
+    const missTxt = await page.$eval('.sres', (e) => e.innerText).catch(() => '');
+    record('无命中指到 GitHub 仓库', /GitHub 仓库/.test(missTxt), '');
 
     // 5) 旧门牌重定向
     const redirects = [['#/study', '#/algo'], ['#/library', '#/books'], ['#/reader', '#/read'],

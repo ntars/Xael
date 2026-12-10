@@ -12,6 +12,14 @@
 - **质量**：`npm test` 1,450 项断言 0 失败；`npm run check` 覆盖引用可回溯、断语回底本、结构不变量、产物一致。
 - **许可**：全仓库单一 MIT，不按目录区分；底本原文属公版而校勘成果保留，品牌与界面保留所有权利，SF Symbols 版权归 Apple 且不再许可。
 
+## v1.1.0 增量（§24–§31，基线 1.0.0）
+
+- **§28 瘦包**：`public/data/books/` 不再随包（6.0 MB → 136 KB）；阅读器点「查看全书」才按需从 GitHub `refs-texts/` 取整本，可中止、仅存内存、不进 SW 缓存；断网有离线话与外链；检索只覆盖算法条目与那一句引文。
+- **§28.2 一句就是一句**：算法台出处只摆完整一句，删折叠与「展开全文」；引文改为整句截取。
+- **§24 / §30.3**：新增 astrology-cn / fengshui / xiangs / naming / dreams / divination-slips / misc 七个门类目录。
+- **§26 / §29 / §27**：SOURCES.json、retype-all.mjs、check-algo.mjs、gen-sources.mjs、`#/sources` 来源页。
+- **检查**：`npm run check` 扩至 14 项（增 ⑭ 瘦包）；`npm run accept` 23 项，含首屏 0 次 GitHub 请求与点击后取件。
+
 ## 5.0.0 重构
 
 算法按库内公版古籍逐条校正，命名体系全英文；网页版 / 小程序 / uni-app 三端外壳齐备；约 536 万例回归对拍作为基线。详见历史提交。

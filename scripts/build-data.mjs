@@ -3,8 +3,8 @@
  * workbench/scripts/build-data.mjs —— 文献⇄算法数据管线（正式版）
  *
  * 产出 workbench/data/ 下前端可直接消费的静态数据：
- *   books.json         书目：id/书名/文件名/元信息六字段/正文大小
- *   books/<id>.txt     单书正文（reader 懒加载，去掉头部）
+ *   books.json         书目：id/书名/文件名/仓库路径/元信息/正文大小
+ *   .work/books/<id>.txt  单书正文（仅构建期工具自用，不进 public、不随包发布，§28）
  *   graph.json         每个功能的出处边 → 原文 excerpt + 正文内偏移（可锚点跳转）
  *   evidence.json      证据强度 A/B/C + 不确定项（读 EVIDENCE-MAP.md，按短名对齐）
  *
@@ -19,7 +19,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'refs-texts');
 const OUT = join(ROOT, 'public', 'data');
-const OUTB = join(OUT, 'books');
+/* §28 瘦包：底本正文不随包发布。正文只落在仓库内的 .work/（不入库、不进 dist），
+ * 供 pan-gen 等构建期工具复算；网页一律按需从 GitHub 拉 refs-texts/ 原件。 */
+const WORK = join(ROOT, '.work');
+const OUTB = join(WORK, 'books');
 
 /* ---- 归一 / 异体字 / 简称（对齐 check-cites）---- */
 const VARIANT = {
@@ -89,14 +92,16 @@ function locate(book, needleRaw) {
   const at = book.seq.indexOf(needle);
   return at < 0 ? -1 : book.offs[at];
 }
-function excerpt(body, off, lead = 10, max = 200) {
-  const start = Math.max(0, off - lead);
-  const winEnd = Math.min(body.length, off + max);
-  const win = body.slice(start, winEnd);
-  const cut = win.indexOf('。', 24);
-  const hlEnd = cut > 0 ? start + cut + 1 : winEnd;
-  const text = body.slice(start, hlEnd).replace(/\s+/g, ' ').trim();
-  return { offset: off, hlStart: start, hlEnd, text };
+/* §28.2：出处只摆「算法直接依据的那一句」——向前收到上一处句末、向后收到本句句末，
+ * 取完整一句，宁长不截；不是截到某个字数就断。 */
+const SENT_P = '。！？；';
+function excerpt(body, off) {
+  let start = Math.max(0, off - 240);
+  for (let i = off - 1; i >= start; i--) if (SENT_P.includes(body[i])) { start = i + 1; break; }
+  let end = Math.min(body.length, off + 400);
+  for (let i = off; i < end; i++) if (SENT_P.includes(body[i])) { end = i + 1; break; }
+  const text = body.slice(start, end).replace(/\s+/g, ' ').trim();
+  return { offset: off, hlStart: start, hlEnd: end, text };
 }
 function chapCandidates(chap) {
   const sv = (x) => x.replace(/^卷[一二三四五六七八九十百]+(之[一二三四五六七八九十]+)?[（(]?[^·）)]*[）)]?·?/, '');
@@ -145,7 +150,8 @@ const evByName = {}; for (const r of evRows) evByName[normEv(r.name)] = r;
 const EV_ALIAS = { '排宝鉴日奇': '排日家' };
 const evFor = (shortName) => evByName[normEv(shortName)] || evByName[EV_ALIAS[shortName] || ''] || null;
 
-mkdirSync(OUTB, { recursive: true });
+/* 幂等：先清掉旧的正文与旧版随包正文目录，防止残留被 vite 拷进 dist */
+if (existsSync(join(OUT, 'books'))) rmSync(join(OUT, 'books'), { recursive: true, force: true });
 if (existsSync(OUTB)) rmSync(OUTB, { recursive: true, force: true });
 mkdirSync(OUTB, { recursive: true });
 
@@ -159,7 +165,7 @@ for (const f of FEATURES) {
     const b = byTitle[c.book];
     if (!b) { stat.miss++; edges.push({ ...c, status: '书名不在库内' }); continue; }
     if (!c.chap) { // 整书级
-      const ex = excerpt(b.body, 0, 0, 140);
+      const ex = excerpt(b.body, 0);
       edges.push({ ...c, bookId: b.id, status: '整书', offset: ex.offset, hlStart: ex.hlStart, hlEnd: ex.hlEnd, excerpt: ex.text });
       stat.whole++; continue;
     }
@@ -186,7 +192,7 @@ for (const id in reverse) {
  * 篇幅口径只有一种，就按一种命名：chars 是正文字数，空白与标点都不计——重排版里的标点是整理者补的，算进古籍字数等于本工作台给自己加分量。
  * 界面若把这一串除以 1024 再说成「千字」或「兆字节」，读到的就是凭空多出来的量纲。 */
 const booksOut = books.map((b) => ({
-  id: b.id, title: b.title, file: b.file, meta: b.meta,
+  id: b.id, title: b.title, file: b.file, repoPath: 'refs-texts/' + b.file, meta: b.meta,
   chars: [...b.body].filter((ch) => !PUNCT.test(ch)).length,
   citedBy: (reverse[b.id] || []).length,
 }));
@@ -200,4 +206,4 @@ console.log('[build-data] 底本', books.length, '部｜功能', graph.length, '
 /* 命中率按库内引用计：库外四类是有意标出的他书引文，不参与底本命中。 */
 console.log('[build-data] 引用 总', stat.total, '｜原文命中', stat.ok, '｜整书', stat.whole, '｜库外', stat.kuWai, '｜未命中', stat.miss,
   `(${(100 * (stat.ok + stat.whole) / (stat.total - stat.kuWai)).toFixed(0)}%)`);
-console.log('[build-data] 输出 →', OUT.replace(ROOT + '/', ''), '(books.json / graph.json / reverse.json / evidence.json / books/*.txt)');
+console.log('[build-data] 输出 →', OUT.replace(ROOT + '/', ''), '(books.json / graph.json / reverse.json / evidence.json；正文不进包)');

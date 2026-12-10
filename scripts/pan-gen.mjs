@@ -1,5 +1,5 @@
 /* 生成 src/ui/pan-data.js：盘环数据与底本引文偏移一律机器取自随包底本原文。
- * 跑法：node scripts/pan-gen.mjs —— 只读 public/data/books/*.txt，只写 src/ui/pan-data.js。
+ * 跑法：node scripts/pan-gen.mjs —— 只读 .work/books/*.txt（构建期中间产物，§28 不随包），只写 src/ui/pan-data.js。
  * 任何一条对不上原文就报错退出，不写文件。 */
 import fs from 'node:fs';
 /* 卦爻之序、宫数之位，另与自研内核的既有表互校：两处不合即不写文件。 */
@@ -21,7 +21,7 @@ import { dayNo, fromDayNo } from '../../src/core/calendar/julian.js';
 /* 第二十五盘另取内核毕法赋之目录：一百法之名、次、卷次与判定之条，与底本两通条头当场相校。 */
 import { BIFA, JUDGED, BIFA_YI_NAMES } from '../../src/core/six-ren/bifa.js';
 
-const BOOK = new URL('../public/data/books/', import.meta.url).pathname;
+const BOOK = new URL('../.work/books/', import.meta.url).pathname;
 const OUT = new URL('../src/ui/pan-data.js', import.meta.url).pathname;
 const T = {};
 for (const id of ['b01', 'b02', 'b03', 'b05', 'b08', 'b10', 'b11', 'b12', 'b14', 'b19', 'b20', 'b21']) T[id] = fs.readFileSync(BOOK + id + '.txt', 'utf8');

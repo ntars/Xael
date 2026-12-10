@@ -56,7 +56,9 @@ node tools/check-refs.mjs && node tools/check-cites.mjs && node tools/check-read
 - **tools/check-algo.mjs**：算法反推一致性检查（§26.6）——原句、书目存在性、样例基准 `白玖玖/20050609/子/女`、证据等级 A/B/C/D。
 - **scripts/gen-sources.mjs**：从 SOURCES.json 生成来源页 HTML（五层许可表、全库书目表、重排规则摘要、一句话声明）。
 - **app.js `#/sources` 路由**：导航「来源与版权」一项，指向 `public/sources.html`（构建产物）。
-- **preflight 扩展至 13 项**：⑪ 新算法一致性、⑫ SOURCES.json 与 refs-texts 头部一致、⑬ 来源页三处书目数一致。
+- **preflight 扩展至 14 项**：⑪ 新算法一致性、⑫ SOURCES.json 与 refs-texts 头部一致、⑬ 来源页三处书目数一致、⑭ 瘦包（正文不随包）。
+- **§28 瘦包落地**：`public/data` 不再生成 `books/`（6.0 MB → 136 KB），底本正文留在 GitHub `refs-texts/`；阅读面打开时不取件，点「查看全书」才向 `raw.githubusercontent.com` 发一次可中止请求，载入后仅存内存、不写 IndexedDB、不进 SW 缓存；断网给离线话与仓库外链。检索改为只覆盖算法条目与其挂载的那一句引文（§28.4）。首页 0 个 GitHub 请求，`npm run accept` 扩至 23 项，增首屏 0 次 GitHub 请求、点击后才取件、检索覆盖算法与引文、无命中指到仓库等判据。
+- **§28.2 一句就是一句**：算法台出处区只摆完整一句，删去 `.folded` 折叠与「展开全文」按钮；`build-data.mjs` 的 `excerpt()` 改为向前收到上一处句末、向后收到本句句末，宁长不截。
 
 ## 推送校验
 

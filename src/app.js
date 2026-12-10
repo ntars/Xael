@@ -361,9 +361,9 @@ function renderHome() {
       <div class="wrap cover-in">
         <div>
           <h1 class="hero"><span class="ln" data-t="历算千载"><span class="ink">历算千载</span></span><span class="ln" data-t="字字有据"><span class="ink">字字有据</span></span></h1>
-          <p class="lead">${D.graph.length} 套依古籍自研的历算与式盘构造算法，${D.books.length} 部公版底本随包全文；每条规则都写清出处，可点开原文复核。校勘、换算、复原：三类查核在浏览器里当场做完。</p>
+          <p class="lead">${D.graph.length} 套依古籍自研的历算与式盘构造算法，${D.books.length} 部公版底本存于 GitHub 仓库、按需载入；每条规则都写清出处，可点开原文复核。校勘、换算、复原：三类查核在浏览器里当场做完。</p>
           <p class="cta"><a class="btn primary" href="#/algo?run=1">运行一套算法</a><a class="btn" href="#/books">通读古籍底本</a></p>
-          <p class="fine">算法内核为本人先于本界面发布于 GitHub 的开源项目 <a href="https://github.com/ntars/Xael" target="_blank" rel="noreferrer">ntars/Xael</a>（MIT 许可）；随包底本原文属公版，其校勘、标点与数字化成果归星玖工作室。本界面与数据管线以 Qoder 全新重建。</p>
+          <p class="fine">算法内核为本人先于本界面发布于 GitHub 的开源项目 <a href="https://github.com/ntars/Xael" target="_blank" rel="noreferrer">ntars/Xael</a>（MIT 许可）；底本原文属公版、存于 GitHub 仓库，其校勘、标点与数字化成果归星玖工作室。本界面与数据管线以 Qoder 全新重建。</p>
         </div>
         <div class="dialbox" id="dial"></div>
       </div>
@@ -388,9 +388,9 @@ function renderHome() {
       <p class="act-note">以下每一项都数自随包数据本身，不是宣传口径。</p>
       <div class="figs">
         <div class="fg"><p class="fn">${D.graph.length}<em>套</em></p><p class="fl">历算与式盘构造算法</p><p class="fs">内核登记项全部随包可运行，输入同一历元必得同一输出。</p></div>
-        <div class="fg"><p class="fn">${D.books.length}<em>部</em></p><p class="fl">公版古籍底本</p><p class="fs">文字照录随包分发，共 ${lenCn(D.books.reduce((n, b) => n + b.chars, 0))}，不计空白与标点，未精校。</p></div>
+        <div class="fg"><p class="fn">${D.books.length}<em>部</em></p><p class="fl">公版古籍底本</p><p class="fs">文字照录存于 GitHub 仓库，共 ${lenCn(D.books.reduce((n, b) => n + b.chars, 0))}，不计空白与标点，未精校；网页按需载入。</p></div>
         <div class="fg"><p class="fn">${c.citeN}<em>条</em></p><p class="fl">逐条核对的规则出处</p><p class="fs">其中 ${c.hit} 条能在底本正文里定位到原始偏移并高亮。</p></div>
-        <div class="fg"><p class="fn">0<em>次</em></p><p class="fl">对外数据请求</p><p class="fs">不联网取数、不上传输入、不记录历元，无统计与广告。</p></div>
+        <div class="fg"><p class="fn">0<em>次</em></p><p class="fl">对外数据请求</p><p class="fs">首屏不联网取数、不上传输入、不记录历元，无统计与广告；仅阅读器在点击后按需向 GitHub 取底本。</p></div>
       </div>
       <div class="mt-8 bounds">
         <div class="bd"><h3>是文献与算法工具，不是占卜服务</h3><p>算法只按文献规则对输入的历元做确定性构造；结果文字均为古典文本原样引述，不构成医疗、法律、财务或其他现实决策建议。</p></div>
@@ -418,13 +418,13 @@ function renderHome() {
         <div class="ek"><h3><span class="grade grade-B">B</span>结构自洽 ${c.grades.B} 项</h3><p>底本给出结构，绝对起点原书自云不可考，按结构复现并如实存疑。</p></div>
         <div class="ek"><h3><span class="grade grade-C">C</span>库外通行 ${c.grades.C} 项</h3><p>库内无载，取近世整理本并标注来源，不假称出自库内某书。</p></div>
       </div>
-      <p class="mt-6 act-note">${h(`逐条核对过的出处连到 ${D.books.filter((b) => c.cited.has(b.id)).length} 部底本，另外 ${D.books.length - c.cited.size} 部随包收录供通读、不构成依据`)}${lone.length ? h(`；${lone.join('、')}不依赖古籍文本构造`) : ''}。<a class="arrow" href="#/algo?v=evidence">看证据总表</a>。</p>
+      <p class="mt-6 act-note">${h(`逐条核对过的出处连到 ${D.books.filter((b) => c.cited.has(b.id)).length} 部底本，另外 ${D.books.length - c.cited.size} 部存于仓库、供按需通读、不构成依据`)}${lone.length ? h(`；${lone.join('、')}不依赖古籍文本构造`) : ''}。<a class="arrow" href="#/algo?v=evidence">看证据总表</a>。</p>
     </div></section>
 
     <section class="act"><div class="wrap">
       <h2 class="act-h">来源与署名</h2>
       <ul class="mt-6 src-list">
-        <li><span class="sk">算法内核与底本</span><span>本人的开源项目 <a href="https://github.com/ntars/Xael" target="_blank" rel="noreferrer">ntars/Xael</a>（玄玖灵犀），先于本界面发布于 GitHub，全仓库单一 MIT 许可：再分发须保留版权声明与许可全文，修改版不得以原品牌名义发布。随包底本原文属公有领域，校勘、标点与数字化成果归星玖工作室，不随代码许可授予。界面不含任何第三方运行时依赖；精密朔气与通书神煞两组数据表按 MIT 收录，其版权与许可原文、许可与归属全文均见随包分发的 <a href="THIRD-PARTY.txt" target="_blank" rel="noreferrer">THIRD-PARTY</a>。</span></li>
+        <li><span class="sk">算法内核与底本</span><span>本人的开源项目 <a href="https://github.com/ntars/Xael" target="_blank" rel="noreferrer">ntars/Xael</a>（玄玖灵犀），先于本界面发布于 GitHub，全仓库单一 MIT 许可：再分发须保留版权声明与许可全文，修改版不得以原品牌名义发布。底本原文属公有领域并存于 GitHub 仓库，校勘、标点与数字化成果归星玖工作室，不随代码许可授予。界面不含任何第三方运行时依赖；精密朔气与通书神煞两组数据表按 MIT 收录，其版权与许可原文、许可与归属全文均见随包分发的 <a href="THIRD-PARTY.txt" target="_blank" rel="noreferrer">THIRD-PARTY</a>。</span></li>
         <li><span class="sk">界面与数据管线</span><span>以 Qoder 全新重建的研究界面与数据管线：引用图谱提取、篇名到原文偏移的锚定、证据分级对齐、算法复现台、底本阅读器与封面历算仪表。</span></li>
         <li><span class="sk">开发与部署</span><span>底本统一重排、数据管线、界面、动效与验证门禁均在 Qoder 中逐轮完成，公网地址由 Qoder Sites 发布；每一轮先在浏览器门禁上过一遍措辞、配色、盘面几何、可达性与实时性，再行发布。开发记录与提交历史保存在本地仓库，可随源码提供。</span></li>
         <li><span class="sk">文献底本</span><span>公版电子文本（来源逐部著录），未精校；书中一切古法断语均为古典文本原样引述，属历史文化现象的研究对象。</span></li>
@@ -488,16 +488,18 @@ function citeBlock(c) {
   const why = c.status === '篇名未命中' ? '引用校验器在底本里没有命中这个篇名，因此不给偏移、不做跳转，也不编一段引文。'
     : c.status === '整书' ? '规则出自该书整体，没有逐句锚点；可打开底本通读，但不做段内高亮。'
       : c.status === '库外' ? `库外依据：不在随包 ${D.books.length} 部底本之内，按证据档如实标注来源。` : '';
+  /* §28.3 溯源端点：阅读器已载入（本会话内存有正文）就连阅读器，未载入就直接外链 GitHub 书页。 */
+  const bk = c.bookId ? D.byId[c.bookId] : null;
+  const loaded = !!(bk && bk._body != null);
   const src = !jumpable
     ? `<span class="cite-name plain">${name}</span>`
-    : `<a class="cite-name" href="${at(`#/read?book=${c.bookId}${c.status === '原文命中' ? `&fs=${c.hlStart ?? 0}&fe=${c.hlEnd ?? 0}` : ''}&jump=${encodeURIComponent(c.raw)}`)}">${name}</a>`;
+    : loaded
+      ? `<a class="cite-name" href="${at(`#/read?book=${c.bookId}${c.status === '原文命中' ? `&fs=${c.hlStart ?? 0}&fe=${c.hlEnd ?? 0}` : ''}&jump=${encodeURIComponent(c.raw)}`)}">${name}</a>`
+      : `<a class="cite-name" href="${ghBlobUrl(bk)}" target="_blank" rel="noopener">${name}</a>`;
+  /* §28.2：算法台只摆那一句，不设折叠、不给「展开全文」。 */
   let exc = '';
   if (c.status === '原文命中' && c.excerpt) {
-    const blocks = layoutBlocks(c.excerpt);
-    const html = blocksHtml(blocks, {});
-    const long = blocks.filter((b) => b.kind !== 'm').length > 2;
-    exc = `<div class="excerpt${long ? ' folded' : ''}">${html}</div>`
-      + (long ? '<button type="button" class="chip exp" aria-expanded="false">展开全文</button>' : '');
+    exc = `<div class="excerpt">${blocksHtml(layoutBlocks(c.excerpt), {})}</div>`;
   }
   return `<div class="cite"><div class="src">${src}<span class="chip ${st}">${h(c.status)}</span>`
     + (c.bookId ? `<span class="chip plain">${h(D.byId[c.bookId]?.title || c.book)}</span>` : '') + '</div>'
@@ -664,7 +666,6 @@ async function renderAlgo(p) {
   if (VIEW === 'plate') {
     paintPlates();
     bindPlateLive(paintPlates, true);
-    bindFolds(view);
     armCites(view);
     return;
   }
@@ -699,7 +700,6 @@ async function renderAlgo(p) {
     document.getElementById('go').click();
     stage.scrollIntoView({ block: 'start' });
   }
-  bindFolds(view);
   armCites(view);
 }
 
@@ -736,7 +736,6 @@ function boardPaint(host, b, live, deep) {
     return;
   }
   host.innerHTML = boardBody(b, out, warn, deep);
-  bindFolds(host);
 }
 
 /* 不依规则的三幅图自成一页：数图不吃历元，分野随历元即算即变。 */
@@ -770,16 +769,7 @@ function bindPlateLive(paintPlates, commit) {
   if (gsel) gsel.addEventListener('change', () => paintPlates(true));
 }
 
-function bindFolds(root) {
-  root.querySelectorAll('.exp').forEach((btn) => {
-    btn.onclick = () => {
-      const box = btn.previousElementSibling;
-      const folded = box.classList.toggle('folded');
-      btn.setAttribute('aria-expanded', String(!folded));
-      btn.textContent = folded ? '展开全文' : '收起全文';
-    };
-  });
-}/* 只有真会点亮某一段的跳转才起笔：跳整部书没有落点，画线就成了假象 */
+/* 只有真会点亮某一段的跳转才起笔：跳整部书没有落点，画线就成了假象 */
 function armCites(root) {
   root.querySelectorAll('a.cite-name[href*="fs="]').forEach((el) => { el.onclick = () => { traceFrom = centerOf(el); }; });
 }
@@ -793,52 +783,60 @@ function blocksOf(b) {
   }
   return b._blocks || null;
 }
-async function ensureBody(id) {
-  const b = D.byId[id];
-  if (!b) return null;
-  if (b._body == null) b._body = await (await fetch('./data/books/' + b.id + '.txt')).text();
-  return b._body;
-}
-async function ensureAll(progress) {
-  let n = 0;
-  for (const b of D.books) {
-    if (b._body != null) continue;
-    try { b._body = await (await fetch('./data/books/' + b.id + '.txt')).text(); b._fail = false; } catch { b._fail = true; }
-    n++;
-    if (progress && n % 2 === 0) { progress(n); await new Promise((r) => setTimeout(r, 0)); }
-  }
-  return n;
-}
-const snipMark = (s, term) => h(s).replace(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), (m) => '<mark>' + m + '</mark>');
-/* 全库检索：总数与列示数是两回事。逐书数清命中，列示只按 cap 截，
- * 每书至多取 perBook 条是为了让结果摊开在各部书里，不是「全书只有三条」。 */
-function searchAll(q, cap = 24, perBook = 3) {
-  const out = [];
-  let total = 0, books = 0;
-  for (const b of D.books) {
-    if (!blocksOf(b)) continue;
-    let i = b._norm.indexOf(q), n = 0;
-    while (i >= 0) {
-      total++;
-      if (n < perBook && out.length < cap) {
-        out.push({ b, s: normToRaw(b._blocks, i), e: normToRaw(b._blocks, i + q.length),
-          snip: b._norm.slice(Math.max(0, i - 42), i + q.length + 42).replace(/\u2029/g, ' ') });
-        n++;
-      }
-      i = b._norm.indexOf(q, i + q.length);
-    }
-    if (n) books++;
-  }
-  return { hits: out, total, books };
+/* ---- §28 瘦包：底本正文不进包，阅读器按需向 GitHub 仓库取件 ---- */
+const REPO = 'ntars/Xael';
+const REPO_BRANCH = 'main';
+const ghPath = (b) => 'refs-texts/' + String(b.file).split('/').map(encodeURIComponent).join('/');
+const ghBlobUrl = (b) => `https://github.com/${REPO}/blob/${REPO_BRANCH}/${ghPath(b)}`;
+const ghRawUrl = (b) => `https://raw.githubusercontent.com/${REPO}/${REPO_BRANCH}/${ghPath(b)}`;
+const ghRepoText = `https://github.com/${REPO}/tree/${REPO_BRANCH}/refs-texts`;
+
+/* 一次取整本；只有点了才发请求，可中止。载入后只存内存，不写 IndexedDB、不进 SW 缓存。 */
+function fetchBook(b, signal) {
+  return fetch(ghRawUrl(b), { signal, cache: 'no-store' }).then((r) => {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  });
 }
 
-async function renderBooks(p) {
+/* 与 scripts/build-data.mjs 同一条口径：去掉部级著录块与派生命名的目录，
+ * 让正文起始偏移与随包的 graph.json / reverse.json 对齐（§28.5 已接受不再给行号）。 */
+function bodyOf(raw) {
+  const hsep = raw.indexOf('\n---');
+  let body = hsep > 0 ? raw.slice(raw.indexOf('\n', hsep + 1) + 1) : raw;
+  const lines = body.split('\n');
+  let k = 0;
+  while (k < lines.length && !lines[k].trim()) k++;
+  if (!/^##\s*目录\s*$/.test((lines[k] || '').trim())) return body;
+  let j = k + 1;
+  while (j < lines.length && (!lines[j].trim() || /^\s*[-*]\s/.test(lines[j]))) j++;
+  return lines.slice(j).join('\n');
+}
+
+/* §28.4 检索只覆盖算法条目与算法挂载的那一句引文；底本正文不检索。 */
+function searchAlgo(q, cap = 24) {
+  const hits = [];
+  let total = 0;
+  const push = (row) => { total++; if (hits.length < cap) hits.push(row); };
+  for (const f of D.graph) {
+    const name = labelOf(f);
+    if ((f.shortName && f.shortName.includes(q)) || name.includes(q)) push({ f, kind: 'name', text: f.source || '' });
+    for (const c of f.cites || []) {
+      if (c.excerpt && c.excerpt.includes(q)) push({ f, kind: 'quote', text: c.excerpt, cite: c });
+    }
+  }
+  return { hits, total };
+}
+
+const snipMark = (s, term) => h(s).replace(new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), (m) => '<mark>' + m + '</mark>');
+
+function renderBooks(p) {
   const q = (p.get('q') || '').trim();
   view.innerHTML = `<div class="wrap act">
     <h1 class="page-h">古籍底本 ${D.books.length} 部</h1>
-    <p class="page-lead">公版电子文本，文字照录、未精校；统一重排所加的题名、目录、分段与无点本句读，都在各书著录里注明来历。全库检索在本机完成：先读入随包分片，再在显示层的规范化文本上定位，命中处映射回本版正文的原始偏移。</p>
+    <p class="page-lead">底本正文存于 GitHub 仓库，网页不随包发布（§28 瘦包）：此处只排书目，点开一部才按需载入，读完全在内存、不入缓存。检索只覆盖 ${D.graph.length} 条算法与其挂载的那一句引文；全书检索请到 <a class="arrow" href="${ghRepoText}" target="_blank" rel="noopener">GitHub 仓库</a>。</p>
     <form class="lib-bar" id="lf" role="search">
-      <label class="field"><span>全库检索</span><input id="lq" type="search" value="${at(q)}" placeholder="输入二字以上，回车检索" aria-label="全库检索"></label>
+      <label class="field"><span>算法与引文检索</span><input id="lq" type="search" value="${at(q)}" placeholder="输入二字以上，回车检索" aria-label="算法与引文检索"></label>
       <button type="submit" class="btn ghost go">检索</button>
     </form>
     <div class="sres" id="lres"></div>
@@ -846,7 +844,7 @@ async function renderBooks(p) {
         <span class="bt">《${h(b.title)}》</span>
         <span class="bm">${h(b.meta['朝代作者'] || '底本未标注')}</span>
         <span class="bm">${lenCn(b.chars)}</span>
-        <span class="bx">${b.citedBy ? `<b>${b.citedBy} 处</b>算法依据指向本书` : '随包收录，供通读与校勘'}</span>
+        <span class="bx">${b.citedBy ? `<b>${b.citedBy} 处</b>算法依据指向本书` : '底本在 GitHub 仓库，按需阅读'}</span>
       </a>`).join('')}</div>
     <p class="mt-6 hint">书的年代与公版依据逐部著录在各自阅读面的「此书」栏；引用研究请核对影印本。</p>
   </div>`;
@@ -867,29 +865,31 @@ async function renderBooks(p) {
   onEnter(lq, doSearch);
   if (!q) return;
   const box = document.getElementById('lres');
-  box.innerHTML = '<p class="loading">正在读入随包底本分片</p>';
-  const total = D.books.length;
-  await ensureAll((n) => { box.innerHTML = `<p class="loading">读入底本 ${n} / ${total}</p>`; });
-  const PER_BOOK = 3;
-  const rowOf = (r) => `<div class="hit"><div><a class="hb cite-name" href="${at(`#/read?book=${r.b.id}&fs=${r.s}&fe=${r.e}&jump=${encodeURIComponent(q)}`)}">《${h(r.b.title)}》</a>
-      <p class="hs">${h(r.b.meta['朝代作者'] || '')}</p></div>
-    <a class="ht" href="${at(`#/read?book=${r.b.id}&fs=${r.s}&fe=${r.e}`)}">${snipMark(r.snip, q)}</a></div>`;
-  /* 截断必须说清：总数、涉书部数、此处列出的条数、每书上限，四者各写各的。
-   * 查询词则整串回显、不截断：本站的自撰文案不用省略号，砍掉又不留痕，人就分不清是词没命中还是词没输完。 */
+  /* 截断必须说清：总数与列示数分开写；查询词整串回显、不截断。 */
   const draw = (cap) => {
-    const r = searchAll(q, cap, PER_BOOK);
-    if (!r.hits.length) {
-      box.innerHTML = `<p class="hint">全库未找到「${h(q)}」。检索按底本原文，不含异体字归并；可换一个词或减少字数。</p>`;
+    const r = searchAlgo(q, cap);
+    if (!r.total) {
+      box.innerHTML = `<p class="hint">算法与引文中未找到「${h(q)}」；全书检索请到 <a class="arrow" href="${ghRepoText}" target="_blank" rel="noopener">GitHub 仓库</a>。</p>`;
       return;
     }
-    const listable = Math.min(r.total, r.books * PER_BOOK);
-    box.innerHTML = `<p class="hint">「${h(q)}」全库共 ${r.total} 处，涉书 ${r.books} 部。`
-      + `此处列 ${r.hits.length} 处${r.total > listable ? `，每书至多列 ${PER_BOOK} 处、故最多可列 ${listable} 处` : ''}。</p>`
-      + r.hits.map(rowOf).join('')
-      + (r.hits.length < listable ? `<button type="button" class="chip ghost" id="lmore">继续列 ${Math.min(24, listable - r.hits.length)} 处</button>` : '');
+    const rows = r.hits.map((x) => {
+      const grade = x.f.evidence && x.f.evidence.grade ? x.f.evidence.grade : '?';
+      const cite = x.cite;
+      const canJump = cite && cite.bookId && (cite.status === '原文命中' || cite.status === '整书');
+      const to = canJump
+        ? `#/read?book=${cite.bookId}${cite.status === '原文命中' ? `&fs=${cite.hlStart ?? 0}&fe=${cite.hlEnd ?? 0}` : ''}&jump=${encodeURIComponent(q)}`
+        : '';
+      const head = `<a class="hb cite-name" href="${at('#/algo?k=' + x.f.key)}">${h(labelOf(x.f))}</a>
+        <span class="hs">证据档 ${h(grade)}${cite ? ' · 《' + h(cite.raw) + '》' : ' · 规则名命中'}</span>`;
+      return `<div class="hit"><div>${head}</div>${to
+        ? `<a class="ht" href="${at(to)}">${snipMark(x.text, q)}</a>`
+        : `<p class="hs">${snipMark(x.text, q)}</p>`}</div>`;
+    }).join('');
+    box.innerHTML = `<p class="hint">「${h(q)}」在算法与引文中命中 ${r.total} 处`
+      + `${r.total > r.hits.length ? `，此处列 ${r.hits.length} 处` : ''}。底本正文不检索，读全文请开书页。</p>` + rows
+      + (r.total > r.hits.length ? `<button type="button" class="chip ghost" id="lmore">继续列 ${Math.min(24, r.total - r.hits.length)} 处</button>` : '');
     const more = document.getElementById('lmore');
     if (more) more.onclick = () => draw(cap + 24);
-    bindFolds(view);
     armCites(view);
   };
   draw(24);
@@ -901,11 +901,52 @@ const MARK_CAP = 400;
 const juduOf = (b) => b.meta['底本句读'] || '底本著录未标注句读来历，引用前请核对影印本';
 let hitStep = null;
 
+/* 加载前：只写「从 GitHub 载入」与来源链接，不放骨架；加载中可取消；失败给离线话与仓库外链。
+   §28.3：只在点击时发请求，载入后仅存内存（b._body），不落 IndexedDB、不进 SW 缓存。 */
+function renderGate(pane, b) {
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  const idle = (note) => {
+    pane.innerHTML = `<p class="note${offline ? ' st-miss' : ''}" id="gate-msg">${note || (offline
+      ? '离线时无法读取全书，可打开 GitHub 仓库查看。'
+      : `从 GitHub 载入《${h(b.title)}》…`)}</p>
+      <p class="run-btns"><button type="button" class="btn" id="gate-load"${offline ? ' disabled' : ''}>查看全书</button>
+      <a class="btn ghost" href="${ghBlobUrl(b)}" target="_blank" rel="noopener">在 GitHub 打开书页</a></p>`;
+    const btn = document.getElementById('gate-load');
+    if (btn && !offline) btn.onclick = () => start();
+  };
+  const start = () => {
+    const ac = new AbortController();
+    let cancelled = false;
+    pane.innerHTML = `<p class="loading" id="gate-msg">正在从 GitHub 载入《${h(b.title)}》…</p>
+      <p class="run-btns"><button type="button" class="btn ghost" id="gate-cancel">取消</button>
+      <a class="btn ghost" href="${ghBlobUrl(b)}" target="_blank" rel="noopener">在 GitHub 打开书页</a></p>`;
+    document.getElementById('gate-cancel').onclick = () => {
+      cancelled = true;
+      ac.abort();
+      idle(`已取消载入《${h(b.title)}》，底本仍在 GitHub 仓库。`);
+    };
+    fetchBook(b, ac.signal).then((text) => {
+      if (cancelled) return;
+      /* 仓库原件带部级著录块与派生命名的目录；阅读面只读正文本体，元信息走侧栏。 */
+      b._body = bodyOf(text);
+      b._fail = false;
+      /* 地址没变，hashchange 不会再来：直接重走一遍路由，让正文落进同一页。 */
+      route();
+    }).catch(() => {
+      if (cancelled) return;
+      pane.innerHTML = `<p class="note st-miss">离线时无法读取全书，可打开 <a class="arrow" href="${ghBlobUrl(b)}" target="_blank" rel="noopener">GitHub 仓库</a>查看。</p>
+        <p class="run-btns"><button type="button" class="btn ghost" id="gate-retry">重新载入</button></p>`;
+      document.getElementById('gate-retry').onclick = () => idle();
+    });
+  };
+  idle();
+}
+
 async function renderRead(p, s) {
   const id = p.get('book') || D.books[0].id;
   if (!D.byId[id]) {
     view.innerHTML = `<div class="wrap act"><h1 class="page-h">底本编号不存在</h1>
-      <p class="page-lead">编号「${h(String(id))}」不在随包的 ${D.books.length} 部公版底本之内，可能是链接被改动。可在<a class="arrow" href="#/books">古籍底本</a>挑一部打开。</p></div>`;
+      <p class="page-lead">编号「${h(String(id))}」不在库内 ${D.books.length} 部公版底本之内，可能是链接被改动。可在<a class="arrow" href="#/books">古籍底本</a>挑一部打开。</p></div>`;
     return;
   }
   const b = D.byId[id];
@@ -967,16 +1008,11 @@ async function renderRead(p, s) {
   if (more) more.onclick = () => { document.getElementById('idx-list').innerHTML = reverse.map(idxChip).join(''); more.remove(); bindIdx(); };
 
   const pane = document.getElementById('pane'), bar = view.querySelector('.rd-bar-in');
-  let body = b._body;
-  if (body == null) { try { body = await ensureBody(b.id); } catch { body = null; } }
   if (s !== seq) return;
   if (!pane) return;
-  if (!body) {
-    pane.innerHTML = `<p class="note st-miss">本书底本分片未能读到，可能是缓存被清理或随包文件缺失；其余 ${D.books.length - 1} 部不受影响。</p>
-      <p class="run-btns"><button type="button" class="btn ghost" id="retry">重新载入本书</button><a class="btn ghost" href="#/books">改选一部底本</a></p>`;
-    document.getElementById('retry').onclick = () => { delete b._body; delete b._blocks; delete b._norm; nav('read', `book=${b.id}`); };
-    return;
-  }
+  /* §28.3 阅读器独立触发：默认不取正文，点了「查看全书」才向 GitHub 发请求。 */
+  if (b._body == null) { renderGate(pane, b); return; }
+  const body = b._body;
   const blocks = blocksOf(b);
   const nHit = q ? b._norm.split(q).length - 1 : 0;
   /* 一部九千段的书一次挂完，首屏要等整篇排完才见字。长书改为分批挂载，滚到近底再续下一批；

@@ -5,6 +5,7 @@
  *      ④ 文献引用可回溯  ⑤ 跨模块结构不变量  ⑥ 断语逐子句可回溯  ⑦ 参考文献库完整
  *      ⑧ 构建产物齐备  ⑨ 界面自撰文案无禁词  ⑩ 产物零运行时依赖
  *      ⑪ 新算法一致性  ⑫ SOURCES.json 与 refs-texts 头部一致  ⑬ 来源页三处书目数一致
+ *      ⑭ 瘦包：底本正文不随包、阅读器按需向 GitHub 取件（§28.6）
  *
  * 大白话：文档容易写「1,450 项断言」而实际变了数，这里把文档里的数字和真跑出来的对一遍，
  * 对不上就报错；再把「算法口径能不能回到底本」「结构不变量立不立得住」这些不可能靠肉眼查的项兜住。
@@ -142,6 +143,23 @@ catch (e) { item('⑪ 新算法一致性', false, e.message?.slice(0, 200) || St
     const ok = readyCount > 0; // 至少有一部 ready
     item('⑬ 来源页三处书目数一致', ok, 'SOURCES.json ready=' + readyCount + ', refs-texts=' + refFiles);
   }
+}
+
+// ---- ⑭ 瘦包：底本正文不随包，阅读器按需向 GitHub 取件（§28.6）----
+{
+  const bad = [];
+  if (existsSync(join(ROOT, 'public/data/books'))) bad.push('public/data/books 仍在');
+  if (existsSync(join(ROOT, 'dist/data/books'))) bad.push('dist/data/books 仍在');
+  const appSrc = readFileSync(join(ROOT, 'src/app.js'), 'utf8');
+  if (/data\/books\//.test(appSrc)) bad.push('app.js 仍读本地分片');
+  if (!/raw\.githubusercontent\.com/.test(appSrc)) bad.push('阅读器未接 GitHub 原件');
+  if (!/AbortController/.test(appSrc)) bad.push('阅读器缺可中止');
+  const pj = join(ROOT, 'public/data');
+  const files = existsSync(pj) ? readdirSync(pj) : [];
+  const ok = bad.length === 0 && files.length > 0;
+  item('⑭ 瘦包：正文不随包', ok, ok
+    ? `public/data 仅 ${files.length} 个数据文件，无 books/；阅读器按需取 GitHub`
+    : (bad.join('；') || 'public/data 未生成'));
 }
 
 // ---- 汇总 ----

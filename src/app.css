@@ -513,7 +513,6 @@ input[type=number]{font-variant-numeric:tabular-nums}
 .cite-name.plain{color:var(--fg-2);border-bottom:0;font-weight:400}
 .cite .excerpt{margin-top:var(--s3);max-width:70ch;font-size:var(--fs-body);line-height:2;color:var(--fg-2)}
 .cite .excerpt .tp{margin:0}
-.cite .exp{margin-top:var(--s3)}
 
 /* 表格 */
 .tbl-wrap{overflow-x:auto;border:1px solid var(--hair)}
@@ -1061,7 +1060,6 @@ mark{background:var(--yang-wash);color:var(--yang-ink);padding:0 2px;border-radi
 /* ============ 状态、折叠与补遗 ============ */
 [hidden]{display:none !important}
 .st-miss{color:var(--fg-3)}
-.excerpt.folded>:nth-child(n+3){display:none}
 .pane{animation:fadein var(--t-2) var(--e-soft) both}
 .pane .tp{animation:none}
 .rd-bar-in{grid-template-columns:auto minmax(0,auto) minmax(140px,1fr) auto}

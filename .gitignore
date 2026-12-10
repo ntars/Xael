@@ -2,6 +2,7 @@
 node_modules/
 dist/
 public/data/
+.work/
 .icons-tmp/
 
 # 本地痕迹
