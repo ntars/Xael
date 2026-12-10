@@ -1,0 +1,25 @@
+{
+  "id": "08-liuren-001",
+  "name": "大六壬（四课装法 + 取用初传 + 三传 + 课体）",
+  "input": {
+    "calendar": "国历",
+    "date": "2005-06-09",
+    "hour": "子",
+    "sex": "女",
+    "dayGan": "辛",
+    "dayBranch": "巳",
+    "jiangBranch": "亥"
+  },
+  "expected": {
+    "fourLessons": { "ke1": "巳", "ke2": "辛", "ke3": "亥", "ke4": "巳", "upGan": "巳", "upZhi": "亥" },
+    "takeInitial": { "chu": "巳", "fa": "贼克", "ke": "巳" },
+    "threeTransmissions": { "chu": "巳", "zhong": "午", "mo": "未" },
+    "keTi": []
+  },
+  "evidence": {
+    "grade": "B",
+    "quote": "今第一课卯加辰，卯木辰内乙亦木不克，第二课寅加卯第三课辰加巳俱不克……是支课不足用也，当以日遥克为用，卦名弹射",
+    "source": "《六壬断案》"
+  },
+  "note": "分支归属：8 三式独立。dayGan/dayBranch/jiangBranch 为领域参数，基准日期仅作 §26.4 统一样例。"
+}
