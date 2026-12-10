@@ -2,7 +2,7 @@
  * src/core/calendar/data/new-moon-tables.js —— 寿星精密朔气表（纯数据）
  *
  * 来源：寿星万年历（许剑伟）SHUO_KB / QI_KB / SB / QB 四张表，
- * 由 lunar-javascript 内嵌的同名表原样导出（算法思想参考声明见 NOTICE 与 settings.js DEPS）。
+ * 由 lunar-javascript 内嵌的同名表原样导出（算法思想参考声明见 THIRD-PARTY.md 与 settings.js DEPS）。
  * 用途：1985 年以前的朔（SHUO_KB）与节气（QI_KB）以本表为准——
  *   截断级数在这些年代的误差可达数十分钟，足以把初一/交节错开一天；
  *   表区间 [首项-7/14, 2436935)（即 1984 年前）走表，1984 年后走高精度级数。

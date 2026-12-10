@@ -85,14 +85,13 @@ a{color:#8ab4f8;text-decoration:none}
 <body>
 <h1>来源与版权</h1>
 
-<h2>五层许可表</h2>
+<h2>许可与归属</h2>
 <table>
 <tr><th>层</th><th>内容</th><th>许可</th></tr>
-<tr><td>内核</td><td><code>src/core</code>, <code>src/shared</code></td><td>MIT</td></tr>
-<tr><td>外壳</td><td><code>src/app.js</code>, <code>src/ui</code></td><td>MIT</td></tr>
+<tr><td>代码</td><td><code>src/</code> 全部源码、构建脚本、测试与样式</td><td>MIT</td></tr>
 <tr><td>底本原文</td><td><code>refs-texts/</code> 正文</td><td>公有领域（逐部判定）</td></tr>
 <tr><td>校勘与重排</td><td>标点、分段、校勘记、重排格式</td><td>星玖工作室保留</td></tr>
-<tr><td>算法新编</td><td>v1.1.0 新增规则与样例</td><td>随全仓 MIT</td></tr>
+<tr><td>算法新编</td><td>v1.1.0 新增规则与样例</td><td>MIT</td></tr>
 </table>
 
 <h2>全库书目表（${books.length} 部）</h2>

@@ -10,7 +10,7 @@
 - **图标**：移除 lucide / @iconify，改用 Apple SF Symbols（regular 字重）内联 SVG，全站图标经 `ic()` 单一出口渲染。
 - **数据**：数据管线迁到仓库根 `scripts/`，产物落 `public/data/`；`npm run data` 重生成 22 部书目 + 22 部全文 + 图谱 / 反查 / 证据表。
 - **质量**：`npm test` 1,450 项断言 0 失败；`npm run check` 覆盖引用可回溯、断语回底本、结构不变量、产物一致。
-- **许可**：全仓 MIT（含内核与共享层、外壳 / 脚本 / 测试 / 样式）；SF Symbols 版权归 Apple，本项目不再许可其使用。
+- **许可**：全仓库单一 MIT，不按目录区分；底本原文属公版而校勘成果保留，品牌与界面保留所有权利，SF Symbols 版权归 Apple 且不再许可。
 
 ## 5.0.0 重构
 

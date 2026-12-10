@@ -32,7 +32,7 @@ node tools/check-refs.mjs && node tools/check-cites.mjs && node tools/check-read
 | 12 | npm run build 通过，dist 无 node_modules | ✅ | `✓ built`；`dist` 内 `node_modules` **0**，无 `.map` |
 | 13 | verify 45 / live-check 29 / detail-check 18 全过 | ✅（等价复现） | 手册 `_scratch/verify.mjs` 等为开发期脚本，按 §2.2 随 `_scratch/` 删除；已改为可复跑脚本 `tools/accept.mjs`（`npm run accept`，16 项 E1）全部通过 |
 | 14 | 禁词扫描 0 命中；护栏带每页可见 | ✅ | preflight ⑨「5 个界面文件无禁词」；护栏带（数字人文研究界面…数据全在本地）在每页页眉下方 |
-| 15 | 许可两处均在，无 AGPL | ✅ | `LICENSE`=MIT、`THIRD-PARTY.md`（含第三方与商标声明）；`AGPL/Affero` 全仓 **0** |
+| 15 | 许可单一口径 + THIRD-PARTY.txt 均在，无 AGPL | ✅ | `LICENSE`=MIT（唯一许可）、`THIRD-PARTY.md`、`public/THIRD-PARTY.txt`（进离线）；`AGPL/Affero/Apache` 全仓 **0** |
 | 16 | 断网启动，八幕与算法台可用 | ✅ | SW 状态 `active`，预缓存 **45** 项（含 boards/pan/pan-data 分片）；`setOfflineMode(true)` 后重载首页八幕齐全、无 pageerror |
 | 17 | 三档屏高首屏不裁读数 | ✅ | 1280×800/1440×900/1920×1080：首屏读数格（`.readout .ro`）全部可见、无横向溢出（`npm run accept` 三档视口均过） |
 | 18 | git push --force 后远端 HEAD = 本地 | ✅ | 已 `git push --force origin main`；远端 `origin/main` 与本地 HEAD 同一提交（见文末「推送校验」） |

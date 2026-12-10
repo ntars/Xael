@@ -34,9 +34,9 @@ const pushVer = (file) => {
   if (!existsSync(p)) return verBad.push(`${file}(缺)`);
   if (!readFileSync(p, 'utf8').includes(ver)) verBad.push(file);
 };
-['NOTICE', 'README.md', 'CHANGELOG.md', 'HISTORY.md'].forEach(pushVer);
+['THIRD-PARTY.md', 'README.md', 'CHANGELOG.md', 'HISTORY.md'].forEach(pushVer);
 item('① 版本单一真源', ver === ver2 && verBad.length === 0,
-  `package.json ${ver} = settings.js ${ver2}；NOTICE/README/CHANGELOG/HISTORY ${verBad.length ? '不符：' + verBad.join(',') : '一致'}`);
+  `package.json ${ver} = settings.js ${ver2}；THIRD-PARTY/README/CHANGELOG/HISTORY ${verBad.length ? '不符：' + verBad.join(',') : '一致'}`);
 
 // ---- ② 全量测试 ----
 let testOut = '';

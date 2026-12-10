@@ -22,7 +22,7 @@
 | 仓库 | <https://github.com/ntars/Xael> |
 | 官网 | <https://x.ntars.cn/> |
 | 形态 | 浏览器 PWA（可安装、离线可用），单壳；不含小程序 / uni-app |
-| 许可 | MIT（全仓，含内核与共享层、外壳、构建脚本、测试与样式）；品牌与界面归星玖工作室 Ntarstudio |
+| 许可 | MIT（全仓库单一许可，不按目录区分；品牌与界面归星玖工作室 Ntarstudio） |
 | 运行时依赖 | 零（`package.json` 的 `dependencies` 为空对象，运行时不加载任何 npm 包） |
 | 规模 | 内核 94 个模块约 22,378 行（含自研天文数据表）；共享层 9 个模块约 1,154 行；界面层 13 个模块约 5,546 行；外壳 `app.js` 1,089 行、`app.css` 1,091 行 |
 
@@ -74,7 +74,7 @@ src/
   shared/               共享层（存储 / 设置 / 导出 / 会话）
   app.js  app.css       外壳
   ui/                   界面模块（盘面、仪表、图标、PWA 等）
-public/                 静态资源（data / icons / manifest.json / NOTICE.txt / offline.html / 404.html）
+public/                 静态资源（data / icons / manifest.json / THIRD-PARTY.txt / offline.html / 404.html）
 scripts/                数据管线与 SW 生成
 tests/                  测试（Node 直跑，零依赖）
 tools/                  自检工具（引用 / 读法 / 不变量）
@@ -84,9 +84,9 @@ docs/                   设计 / 校勘 / 证据等文档
 
 ## 许可
 
-全仓（含 `src/core/`、`src/shared/`、外壳、构建脚本、测试与样式）统一以 **MIT** 发布。底本原文属公版，整理、标点与数字化成果归星玖工作室。详见 [`LICENSE`](./LICENSE) 与 [`THIRD-PARTY.md`](./THIRD-PARTY.md)。
+全仓库采用 **MIT** 许可，不按目录区分，不存在第二套许可。源码、文档、测试与构建脚本统一适用，全文见 [`LICENSE`](./LICENSE)。
 
-图标为 Apple SF Symbols（regular 字重）的轮廓，版权归 Apple Inc.，本项目不因 MIT 而对其再许可。
+MIT 只给代码权利：底本原文属公版，整理、标点与数字化成果归星玖工作室，不随代码许可授予；品牌与界面设计保留所有权利；图标为 Apple SF Symbols（regular 字重）的轮廓，版权归 Apple Inc.，本项目不因 MIT 而对其再许可。第三方组件与上述归属的逐项披露见 [`THIRD-PARTY.md`](./THIRD-PARTY.md)，随包分发的副本为 [`public/THIRD-PARTY.txt`](./public/THIRD-PARTY.txt)。
 
 ## 声明
 

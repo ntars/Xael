@@ -17,7 +17,7 @@ dist/index.html          站点入口
 dist/assets/             app.js / app.css 及按需分片（boards / pan / pan-data）
 dist/data/               books.json / graph.json / reverse.json / evidence.json / books/*.txt
 dist/sw.js               构建期生成：文件名哈希作缓存版本，逐文件预缓存
-dist/manifest.json  offline.html  404.html  NOTICE.txt  图标四档（*.png *.svg）
+dist/manifest.json  offline.html  404.html  THIRD-PARTY.txt  图标四档（*.png *.svg）
 ```
 
 ## 二、EdgeOne Pages 部署

@@ -5,7 +5,7 @@
  * 拼成一张完整黄历。宜忌采用库外《玉匣记》系通书逐日条目表（见 yiji.js）：
  *   以「六十甲子日 × 十二月」为索引查表得 宜/忌 与 吉神宜趋/凶煞宜忌，
  *   另以建除/黄黑道做参考注记（值星、天神字段单列）。
- * 数据为公版古籍条目；查表算法参考声明见 NOTICE 与 settings.js DEPS。
+ * 数据为公版古籍条目；查表算法参考声明见 THIRD-PARTY.md 与 settings.js DEPS。
  */
 
 import { yongShenYiJiOf } from './yongshi.js';
