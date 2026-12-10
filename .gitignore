@@ -11,3 +11,6 @@ public/data/
 __MACOSX/
 *.log
 *.swp
+
+# 云盘上传临时文件
+*\.baiduyun\.uploading\.cfg

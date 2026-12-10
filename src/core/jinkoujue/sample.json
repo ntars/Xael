@@ -1,28 +1,24 @@
 {
-  "id": "08-001",
-  "name": "金口诀十干所属",
+  "id": "08-jinkou-001",
+  "name": "六壬神课金口诀（四位 + 天乙贵神 + 五子元遁 + 四课生克 + 天将类象）",
   "input": {
     "calendar": "国历",
     "date": "2005-06-09",
     "hour": "子",
-    "sex": "女"
+    "sex": "女",
+    "dayGan": "丙",
+    "month": 2,
+    "hourIdx": 6,
+    "diFen": "申"
   },
   "expected": {
-    "chart": [
-      "甲乙木",
-      "丙丁火",
-      "戊己土",
-      "庚辛金",
-      "壬癸水"
-    ],
-    "rules": [
-      "十干起四课三传"
-    ]
+    "guiShen": { "day": "昼", "gui": "亥", "dir": 1 },
+    "fourPositions": { "diFen": "申", "yueJiang": "戌", "guiShen": "亥", "renYuan": "甲午", "hourGanZhi": "甲午" }
   },
   "evidence": {
-    "grade": "B",
-    "quote": "入式歌解十干所属",
+    "grade": "A",
+    "quote": "凡课有四位：一地分、二月将、三贵神、四人元……三贵神是天乙贵神，照甲戊庚日牛羊之例，取昼夜以行顺逆。四人元是五子元遁，丙辛生戊子",
     "source": "《六壬神课金口诀》"
   },
-  "note": "分支归属：8 三式独立；输入为领域参数，基准日期仅作 §26.4 统一样例。"
+  "note": "分支归属：8 三式独立。dayGan/month/hourIdx/diFen 为领域参数，基准日期仅作 §26.4 统一样例。"
 }

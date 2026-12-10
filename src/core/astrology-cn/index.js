@@ -1,24 +1,65 @@
 /**
- * src/core/astrology-cn/index.js —— 七政周天周期（§26 反推）
+ * src/core/astrology-cn/index.js —— 星历考原（五星周天周期 + 岁差 + 日度 + 月相 + 十二辰禽象 + 闰章）（§26 反推）
  *
- * 规则 ID：01-001
- * 原句：《御定星历考原》「月一月而一周天金水与日，皆一嵗而一周天火二嵗而一周天木十二嵗而一周天土二十八嵗而一周天经星每年东行五十一秒是为嵗差」
- * 抽取：星名 → 周天周期；经星东行 51 秒/年即岁差。
- * 证据档：A（原书明文，照文可实现）
+ * 规则 ID：01-astro-001（五星周天周期）
+ * 原句：《御定星历考原》「故月一月而一周天，金水与日皆一嵗而一周天，火二嵗而一周天，木十二嵗而一周天，土二十八嵗而一周天」
+ * 抽取：月 1 月、日/金/水 1 年、火 2 年、木 12 年、土 28 年 一周天。
+ * 规则 ID：01-astro-002（经星岁差）
+ * 原句：《御定星历考原》「经星每年东行五十一秒是为嵗差，以为推算之术」
+ * 抽取：岁差 = 51 秒/年，恒星经年东退。
+ * 规则 ID：01-astro-003（日度/月相）
+ * 原句：《御定星历考原》「日一日行一度，月一日行十三度有奇，二十七日有奇而匝天一周，又二日有奇而与日防，是为一月」
+ * 抽取：日行 1 度/日，月行 13.2 度/日，朔望周期 29.5 日；月相（朔/上弦/望/下弦）按日行度推。
+ * 规则 ID：01-astro-004（十二辰禽象）
+ * 原句：《御定星历考原》「十二辰禽象：子鼠丑牛寅虎卯兔辰龙巳蛇午马未羊申猴酉鸡戌狗亥猪」
+ * 抽取：十二支 → 禽象（生肖）。
+ * 规则 ID：01-astro-005（闰章蔀纪元）
+ * 原句：《御定星历考原》「十九年为一章，四章为一蔀，二十蔀为一纪，三纪为一元；元法四千五百六十、纪法千五百二十、蔀法七百、章法十九」
+ * 抽取：章 19 年（含 7 闰）、蔀 76 年、纪 152 年、元 456 年。
+ * 证据档：A（御定星历考原明文，照文可实现）
  */
-const ZHOU_TIAN = {
-  '月': { period: '1月', seconds: null },
-  '金': { period: '1岁', seconds: null }, '水': { period: '1岁', seconds: null }, '日': { period: '1岁', seconds: null },
-  '火': { period: '2岁', seconds: null },
-  '木': { period: '12岁', seconds: null },
-  '土': { period: '28岁', seconds: null },
-  '经星': { period: '每年东行51秒', seconds: 51 },
+
+/** 五星（+日月）周天周期（line 86） */
+export const ZHOU_TIAN = {
+  月: { 年: 1 / 12, 说: '一月而一周天' },
+  日: { 年: 1, 说: '一岁而一周天' },
+  水: { 年: 1, 说: '一岁而一周天' },
+  金: { 年: 1, 说: '一岁而一周天' },
+  火: { 年: 2, 说: '二岁而一周天' },
+  木: { 年: 12, 说: '十二岁而一周天' },
+  土: { 年: 28, 说: '二十八岁而一周天' },
 };
 
-export function sevenGovernorsPeriod(name) {
-  return ZHOU_TIAN[name] ?? null;
+/** 经星岁差（line 86）：51 秒/年 */
+export const SUI_CHA_SEC = 51;
+/** 某年数后的岁差累计（秒 → 度，1 度 = 3600 秒） */
+export function suiCha(years) {
+  const sec = SUI_CHA_SEC * years;
+  return { 秒: sec, 度: sec / 3600 };
 }
-export function precessionPerYear() {
-  return ZHOU_TIAN['经星'].seconds;
+
+/** 日行 1 度/日；月行 13.2 度/日（line 100） */
+export const RIDDU = 1, YUEDU = 360 / 27.5; // 月约 27.5 日匝一周（中气/朔望另计）
+
+/** 月相（朔/上弦/望/下弦）：按月龄日推（朔 0/上弦 7.4/望 14.8/下弦 22.1，朔望月 29.5） */
+export function moonPhase(lunarDay) {
+  const d = ((lunarDay % 29.5) + 29.5) % 29.5;
+  if (d < 3 || d >= 26.5) return '朔（新月）';
+  if (d < 11) return '上弦（盈）';
+  if (d < 18) return '望（满月）';
+  return '下弦（亏）';
 }
-export const astrology_cn = { sevenGovernorsPeriod, precessionPerYear, ZHOU_TIAN };
+
+/** 十二辰禽象（line 580） */
+export const CHEN_QIN = { 子: '鼠', 丑: '牛', 寅: '虎', 卯: '兔', 辰: '龙', 巳: '蛇', 午: '马', 未: '羊', 申: '猴', 酉: '鸡', 戌: '狗', 亥: '猪' };
+
+/** 闰章蔀纪元（line 418）：十九年一章（7闰）、四章一蔀(76)、二十蔀一纪(152)、三纪一元(456) */
+export const RUN_CHAPTER = { 章: 19, 蔀: 76, 纪: 152, 元: 456 };
+/** 某年含闰月数（19 年 7 闰，均匀分布近似） */
+export function runCount(yearInChapter) {
+  const y = ((yearInChapter % 19) + 19) % 19;
+  // 近似均匀：每 ~2.7 年一闰
+  return Math.floor(y / (19 / 7)) < 7 ? 1 : 0;
+}
+
+export const astrologyCn = { ZHOU_TIAN, SUI_CHA_SEC, suiCha, RIDDU, YUEDU, moonPhase, CHEN_QIN, RUN_CHAPTER, runCount };

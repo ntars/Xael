@@ -19,6 +19,10 @@ import {
 } from './mystic-gates.js';
 import { sixLinesText, sixLinesStrengthText, plumBlossomText } from './six-lines.js';
 import { flyingStarsText, eightMansionsText, almanacText, lunisolarConvertText } from './geomancy.js';
+import {
+  taixuanText, astrologyCnText, fengshuiText, jianchuText, jinkoujueText, dreamsText,
+  lingqiText, xiangsText, namingText, miscText, divinationSlipsText,
+} from './independent.js';
 
 /** 处理器名 → 出料函数 */
 export const TEXT_OF = {
@@ -44,6 +48,17 @@ export const TEXT_OF = {
   'eight-mansions': eightMansionsText,
   almanac: almanacText,
   'lunisolar-convert': lunisolarConvertText,
+  taixuan: taixuanText,
+  'astrology-cn': astrologyCnText,
+  fengshui: fengshuiText,
+  jianchu: jianchuText,
+  jinkoujue: jinkoujueText,
+  dreams: dreamsText,
+  lingqi: lingqiText,
+  xiangs: xiangsText,
+  naming: namingText,
+  misc: miscText,
+  'divination-slips': divinationSlipsText,
 };
 
 /**

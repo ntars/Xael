@@ -50,8 +50,8 @@ const NEUTRAL = {
   'almanac': '传统历书条目', 'lunisolar-convert': '朔望节气换算',
   'taixuan': '太玄三方九州立数', 'lingqi': '灵棋三经四纬构卦', 'jinkoujue': '金口诀十干起式',
   'jianchu': '建除十二值日神', 'shushu': '术数类七属目录', 'meizhong': '少数民族术数（占位）',
-  'astrology-cn': '七政周天周期', 'xiangs': '五行配五常', 'naming': '十干方位', 'dreams': '梦占四法',
-  'divination-slips': '签占（待反推）', 'misc': '五运生成数', 'fengshui': '阳宅东西四宅',
+  'astrology-cn': '七政周天周期', 'xiangs': '相法五行五官', 'naming': '命名天干方位', 'dreams': '梦占四法',
+  'divination-slips': '签占诸葛神数', 'misc': '五运六气', 'fengshui': '八宅命卦游年',
 };
 /* 问句参数只给内核真会读的规则：六爻两家按事类取用神，六壬只从问句认「本命某支／虚岁N」以推行年。
  * 毕法赋、梅花、奇门时家的出料不读事类（奇门时家只认年家月家等家别字样），给框子等于收一个不用的参数。 */
@@ -521,7 +521,7 @@ function featureStage(f) {
   return `<header class="stage-hd">
       <h1>${h(labelOf(f))}</h1>
       <div class="stage-meta"><span class="chip plain">${h(sysOf(f.key))}</span>${gradeChip(f.evidence?.grade)}
-        <span class="chip plain">内核 22 项登记之一，规则编号 ${h(f.key)}</span>
+        <span class="chip plain">内核登记规则，编号 ${h(f.key)}</span>
         ${mine.map((x) => `<span class="chip plain">其盘 ${h(x.name)}</span>`).join('')}</div>
     </header>
     <section class="run">
