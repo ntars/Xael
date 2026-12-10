@@ -1,0 +1,22 @@
+{
+  "id": "02-qizheng-001",
+  "name": "七政四余（二十八宿垣次 + 立命 + 四余吉凶）",
+  "input": {
+    "calendar": "国历",
+    "date": "2005-06-09",
+    "hour": "子",
+    "sex": "女",
+    "mingXiu": "张",
+    "stars": ["月", "孛"]
+  },
+  "expected": {
+    "liMing": { "xuan": "张", "wuxing": "月", "zheng": "月", "yuan": "正垣" },
+    "siyu": { "solo": ["孛"], "conflict": false, "verdict": "四余孛独行，主贵" }
+  },
+  "evidence": {
+    "grade": "B",
+    "quote": "五太阴以未宫鬼度为正垣，其次心危毕张为偏垣……五太阴中以张月鹿为第一宫……会孛为太乙抱蟾皆为贵格；四余不宜冲突惟喜独行为佳",
+    "source": "《星命总括》"
+  },
+  "note": "分支归属：2 占候之属。mingXiu/stars 为领域参数，基准日期仅作 §26.4 统一样例。"
+}

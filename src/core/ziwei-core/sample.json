@@ -1,0 +1,25 @@
+{
+  "id": "05-ziwei-001",
+  "name": "紫微斗数（安命身 + 紫微定位 + 十四主星 + 四化）",
+  "input": {
+    "calendar": "国历",
+    "date": "2005-06-09",
+    "hour": "子",
+    "sex": "女",
+    "month": 1,
+    "hourZhi": "子",
+    "yearGan": "甲",
+    "day": 1
+  },
+  "expected": {
+    "anMingShen": { "mingGong": 2, "shenGong": 2 },
+    "ziwei": { "wuxing": "火", "ju": 5, "ziweiGong": 10 },
+    "sihua": { "禄": "廉贞", "权": "破军", "科": "武曲", "忌": "太阳" }
+  },
+  "evidence": {
+    "grade": "B",
+    "quote": "人命俱从寅上起正月顺数至本生月止，又自人生月起子时逆至本生时安命顺至本生时安身；正月生子时就在寅宫安身命；甲己之年丙为首……火局酉宫起初一日就从酉宫起紫微",
+    "source": "《紫微斗数全书》"
+  },
+  "note": "分支归属：5 命书相书之属。month/hourZhi/yearGan/day 为领域参数，基准日期仅作 §26.4 统一样例。"
+}
