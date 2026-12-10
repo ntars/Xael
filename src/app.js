@@ -21,15 +21,20 @@ const D = { graph: [], books: [], reverse: {}, evidence: [], byKey: {}, byId: {}
 const view = document.getElementById('view');
 const mast = document.querySelector('.mast');
 
-/* 科技史七类（中性学科归类，非占卜门类） */
+/* 十二支门类（§24.3 四库七属主干 + 五层补充）—— 侧栏按支分组折叠 */
 const SYS = [
-  ['干支与子平', ['four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars']],
-  ['紫微安星', ['purple-star', 'transformations']],
-  ['奇门式盘', ['mystic-gates-hour', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror', 'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns']],
-  ['六壬课式', ['six-ren', 'six-ren-bifa']],
-  ['易与卦变', ['six-lines', 'six-lines-strength', 'plum-blossom']],
-  ['堪舆方位', ['flying-stars', 'eight-mansions']],
-  ['历法与天文', ['almanac', 'lunisolar-convert']],
+  ['1 数学之属', ['taixuan']],
+  ['2 占候之属', ['astrology-cn', 'almanac', 'lunisolar-convert']],
+  ['3 相宅相墓', ['fengshui', 'flying-stars', 'eight-mansions']],
+  ['4 占卜之属', ['lingqi', 'divination-slips']],
+  ['5 命书相书', ['xiangs', 'naming', 'four-pillars', 'luck-cycles', 'chart-patterns', 'symbolic-stars', 'purple-star', 'transformations']],
+  ['6 阴阳五行', ['misc']],
+  ['7 杂技术之属', ['dreams']],
+  ['8 三式独立', ['jinkoujue', 'mystic-gates-hour', 'mystic-gates-day', 'mystic-gates-quarter', 'mystic-gates-mirror', 'mystic-gates-year-month', 'mystic-gates-flying', 'mystic-gates-patterns', 'six-ren', 'six-ren-bifa']],
+  ['9 民间术数', ['jianchu']],
+  ['10 道教术数', []],
+  ['11 少数民族术数', ['meizhong']],
+  ['12 文献通论', ['shushu']],
 ];
 const sysOf = (k) => (SYS.find(([, a]) => a.includes(k)) || ['其他'])[0];
 
@@ -43,6 +48,10 @@ const NEUTRAL = {
   'six-lines': '六爻纳甲装卦', 'six-lines-strength': '六爻旺衰规则', 'plum-blossom': '梅花易数起卦',
   'flying-stars': '玄空飞星布局', 'eight-mansions': '八宅游年方位',
   'almanac': '传统历书条目', 'lunisolar-convert': '朔望节气换算',
+  'taixuan': '太玄三方九州立数', 'lingqi': '灵棋三经四纬构卦', 'jinkoujue': '金口诀十干起式',
+  'jianchu': '建除十二值日神', 'shushu': '术数类七属目录', 'meizhong': '少数民族术数（占位）',
+  'astrology-cn': '七政周天周期', 'xiangs': '五行配五常', 'naming': '十干方位', 'dreams': '梦占四法',
+  'divination-slips': '签占（待反推）', 'misc': '五运生成数', 'fengshui': '阳宅东西四宅',
 };
 /* 问句参数只给内核真会读的规则：六爻两家按事类取用神，六壬只从问句认「本命某支／虚岁N」以推行年。
  * 毕法赋、梅花、奇门时家的出料不读事类（奇门时家只认年家月家等家别字样），给框子等于收一个不用的参数。 */
