@@ -1,0 +1,28 @@
+{
+  "id": "08-taiyi-001",
+  "name": "黄帝太一八门入式（阳卦顺行 / 阴卦逆行）",
+  "input": {
+    "calendar": "国历",
+    "date": "2005-06-09",
+    "hour": "子",
+    "sex": "女",
+    "dayGan": "乙",
+    "dayZhi": "酉"
+  },
+  "expected": {
+    "palace": 8,
+    "door": "伤",
+    "gua": "艮",
+    "yinYang": "阴",
+    "start": 9,
+    "sanQi": false,
+    "sanQiText": "门不值三奇",
+    "pathDoors": ["景", "惊", "死", "伤"]
+  },
+  "evidence": {
+    "grade": "B",
+    "quote": "阴卦逆行门则顺干：甲子甲辰离九宫……从九至一名逆行；合乙丙丁便是吉，门值三奇宜出行",
+    "source": "《黄帝太乙八门入式诀》"
+  },
+  "note": "分支归属：8 三式独立。输入 dayGan/dayZhi 为领域参数（日干支），基准日期仅作 §26.4 统一样例。"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "08-qimen-001",
+  "name": "奇门遁甲三元三候起局 + 值符值使落宫",
+  "input": {
+    "calendar": "国历",
+    "date": "2005-06-09",
+    "hour": "子",
+    "sex": "女",
+    "jie": "芒种",
+    "yuan": 2,
+    "hourBranchIdx": 0
+  },
+  "expected": {
+    "ju": { "dun": "阳", "ju": 9, "gua": "巽", "gong": 4 },
+    "zhiFu": { "hourGan": "甲", "fuGong": 1, "fuDoor": "休", "shiGong": 1, "shiDoor": "休" }
+  },
+  "evidence": {
+    "grade": "B",
+    "quote": "立夏四一七、小满五二八、芒种六三九……阳遁上中下三元三候起局；直符在坎一宫则直使应在休门，占甲子时直符加甲应到一宫，直使即在一宫",
+    "source": "《奇门法窍》"
+  },
+  "note": "分支归属：8 三式独立。jie/yuan/fuGong/hourBranchIdx 为领域参数，基准日期仅作 §26.4 统一样例。"
+}
