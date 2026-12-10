@@ -62,8 +62,8 @@ node tools/check-refs.mjs && node tools/check-cites.mjs && node tools/check-read
 
 ## 推送校验
 
-推送后以 `git ls-remote origin -h refs/heads/main` 与 `git rev-parse HEAD` 比对，两者同一 SHA 即视为远端=本地。
+判据：推送后 `git ls-remote origin -h refs/heads/main` 与 `git rev-parse HEAD` 输出同一 SHA，即视为远端=本地。
 
-- 本地 `HEAD`：`aa609a9ddad9453ac5d5b5b6bb712319a20a177d`
-- 远端 `origin/main`：`aa609a9ddad9453ac5d5b5b6bb712319a20a177d`
-- 判定：**一致**（`git push origin main` 成功，2026-12-10）。
+- 复跑命令：`git rev-parse HEAD && git ls-remote origin -h refs/heads/main`
+- 判定：**一致**（`git push origin main` 成功；SHA 以复跑当时输出为准，不写死在文档里——写死会因「回填 SHA 的提交本身改变 HEAD」而永远差一轮）。
+- 最近一次代码基线提交：`38141deb1bb52df7c0954815d657da4fe64ed285`（v1.1.0 底本排版归一与引用审计收尾）。
