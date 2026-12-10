@@ -798,14 +798,20 @@ const REPO_BRANCH = 'main';
 const ghPath = (b) => 'refs-texts/' + String(b.file).split('/').map(encodeURIComponent).join('/');
 const ghBlobUrl = (b) => `https://github.com/${REPO}/blob/${REPO_BRANCH}/${ghPath(b)}`;
 const ghRawUrl = (b) => `https://raw.githubusercontent.com/${REPO}/${REPO_BRANCH}/${ghPath(b)}`;
+/* 备用镜像：`raw.githubusercontent.com` 在国内网络下经常整域不可达（实测超时），
+ * jsDelivr 的 gh 通道取同一份仓库内容，先试它再回落官方 raw。
+ * 只影响「查看全书」这一次按需请求，不影响随包的任何数据。 */
+const ghCdnUrl = (b) => `https://cdn.jsdelivr.net/gh/${REPO}@${REPO_BRANCH}/${ghPath(b)}`;
 const ghRepoText = `https://github.com/${REPO}/tree/${REPO_BRANCH}/refs-texts`;
 
 /* 一次取整本；只有点了才发请求，可中止。载入后只存内存，不写 IndexedDB、不进 SW 缓存。 */
 function fetchBook(b, signal) {
-  return fetch(ghRawUrl(b), { signal, cache: 'no-store' }).then((r) => {
+  const 取 = (url) => fetch(url, { signal, cache: 'no-store' }).then((r) => {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.text();
   });
+  /* 先镜像后官方：镜像可达时省掉一次必失败的请求。 */
+  return 取(ghCdnUrl(b)).catch(() => 取(ghRawUrl(b)));
 }
 
 /* 与 scripts/build-data.mjs 同一条口径：去掉部级著录块与派生命名的目录，
