@@ -138,8 +138,14 @@ catch (e) { item('⑪ 新算法一致性', false, e.message?.slice(0, 200) || St
     const sources = JSON.parse(readFileSync(src, 'utf8'));
     const refFiles = readdirSync(join(ROOT, 'refs-texts')).filter(f => f.endsWith('.md') && f !== 'README.md');
     const ready = Object.entries(sources).filter(([,v]) => v.状态 === 'ready');
-    const ok = ready.length > 0;
-    item('⑫ SOURCES.json 与 refs-texts 头部一致', ok, ready.length + ' 部 ready / ' + refFiles.length + ' 部文件');
+    // 结构判据（三方逐项比对，不再只判 ready.length > 0）：
+    // ①SOURCES ready 数 === refs-texts .md 文件数（头部来源表与著录表同口径）
+    // ②每部 ready 的书名在 refs-texts 文件名中出现（防著录有、正文无）
+    const missing = ready.filter(([name]) => !refFiles.some(f => f.includes(name))).map(([n]) => n);
+    const ok = ready.length > 0 && ready.length === refFiles.length && missing.length === 0;
+    item('⑫ SOURCES.json 与 refs-texts 头部一致', ok,
+      ok ? ready.length + ' 部 ready / ' + refFiles.length + ' 部文件，逐部文件名对齐'
+         : `ready=${ready.length}, refs-texts=${refFiles.length}` + (missing.length ? `；无对应正文文件：${missing.slice(0, 3).join('、')}` : ''));
   }
 }
 
@@ -151,8 +157,18 @@ catch (e) { item('⑪ 新算法一致性', false, e.message?.slice(0, 200) || St
     const sources = JSON.parse(readFileSync(src, 'utf8'));
     const readyCount = Object.entries(sources).filter(([,v]) => v.状态 === 'ready').length;
     const refFiles = readdirSync(join(ROOT, 'refs-texts')).filter(f => f.endsWith('.md') && f !== 'README.md').length;
-    const ok = readyCount > 0; // 至少有一部 ready
-    item('⑬ 来源页三处书目数一致', ok, 'SOURCES.json ready=' + readyCount + ', refs-texts=' + refFiles);
+    // 第三处：来源页（SOURCES.md 若存在）的 ready 部数声明，与前两处比对
+    let pageCount = null, pageBad = '';
+    const pagePath = join(ROOT, 'SOURCES.md');
+    if (existsSync(pagePath)) {
+      const m = readFileSync(pagePath, 'utf8').match(/ready\s*[:：]?\s*(\d+)\s*部/);
+      if (m) pageCount = Number(m[1]);
+      else pageBad = '（SOURCES.md 无「ready N 部」声明，本项只比两处）';
+    }
+    const ok = readyCount > 0 && readyCount === refFiles && (pageCount === null || pageCount === readyCount);
+    item('⑬ 来源页三处书目数一致', ok,
+      ok ? `三处一致：SOURCES.json ready=${readyCount}, refs-texts=${refFiles}` + (pageCount !== null ? `, 来源页=${pageCount}` : pageBad)
+         : `SOURCES.json ready=${readyCount}, refs-texts=${refFiles}` + (pageCount !== null ? `, 来源页=${pageCount}` : ''));
   }
 }
 
