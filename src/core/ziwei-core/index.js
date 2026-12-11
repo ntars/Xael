@@ -88,29 +88,32 @@ export function ziweiPosition(yearGan, day) {
 
 /**
  * 十四主星布宫（line 2379）。
- * 紫微系逆行：紫/机/日(太阳)/武/同/廉（紫→机逆1，机→日逆1，日→武逆1，武→同逆1，同→廉逆1）
- * 天府系顺行：由紫微宫位对照天府宫位（紫天府对照表），再 府/阴/贪/巨/相/梁/杀/破 顺行。
+ * 紫微系逆行（固定间隔）：紫微(0)、天机(逆1)、[空]、太阳(逆3)、武曲(逆4)、天同(逆5)、[空]、[空]、廉贞(逆8)
+ * 天府系顺行：由紫微宫位对照天府宫位（紫天府对照表），再 府(0)/阴(顺1)/贪(顺2)/巨(顺3)/相(顺4)/梁(顺5)/杀(顺6)/[空]、[空]、[空]、破(顺10)
  * @param {number} ziweiGong 紫微所在宫（0-11）
  * @returns {Object<string,number>} 星 → 宫
  */
 export function anFourteenStars(ziweiGong) {
   const stars = {};
-  // 紫微系（逆行，紫微、天机、太阳、武曲、天同、廉贞）
-  const ziweiSeries = ['紫微', '天机', '太阳', '武曲', '天同', '廉贞'];
-  let g = ziweiGong;
-  for (const s of ziweiSeries) {
-    stars[s] = g;
-    g = (g - 1 + 12) % 12; // 逆行（隔位规则简化为逐宫，详见 README 口径说明）
-  }
+  // 紫微系（逆行固定间隔，跨 8 宫：机逆1、太阳逆3、武曲逆4、天同逆5、廉贞逆8）
+  stars.紫微 = ziweiGong;
+  stars.天机 = (ziweiGong - 1 + 12) % 12;
+  stars.太阳 = (ziweiGong - 3 + 12) % 12;
+  stars.武曲 = (ziweiGong - 4 + 12) % 12;
+  stars.天同 = (ziweiGong - 5 + 12) % 12;
+  stars.廉贞 = (ziweiGong - 8 + 12) % 12;
   // 天府宫位（紫微-天府对照表，传统：紫微在子→天府在辰…）
   const FU_TABLE = { 0: 4, 1: 11, 2: 10, 3: 9, 4: 8, 5: 7, 6: 6, 7: 5, 8: 4, 9: 3, 10: 2, 11: 1 };
   const fuGong = FU_TABLE[ziweiGong % 12];
-  const fuSeries = ['天府', '太阴', '贪狼', '巨门', '天相', '天梁', '七杀', '破军'];
-  let g2 = fuGong;
-  for (const s of fuSeries) {
-    stars[s] = g2;
-    g2 = (g2 + 1) % 12; // 顺行
-  }
+  // 天府系（顺行固定间隔：阴顺1、贪顺2、巨顺3、相顺4、梁顺5、杀顺6、破顺10）
+  stars.天府 = fuGong;
+  stars.太阴 = (fuGong + 1) % 12;
+  stars.贪狼 = (fuGong + 2) % 12;
+  stars.巨门 = (fuGong + 3) % 12;
+  stars.天相 = (fuGong + 4) % 12;
+  stars.天梁 = (fuGong + 5) % 12;
+  stars.七杀 = (fuGong + 6) % 12;
+  stars.破军 = (fuGong + 10) % 12;
   return stars;
 }
 

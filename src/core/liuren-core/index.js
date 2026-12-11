@@ -40,8 +40,8 @@ export function fourLessons(dayGan, dayBranch, jiangBranch) {
   const g = STEMS.map((x) => x.z);
   if (!g.includes(dayGan) || !b.includes(dayBranch) || !b.includes(jiangBranch)) return null;
   const off = (b.indexOf(jiangBranch) - b.indexOf(dayBranch) + 12) % 12;
-  // 干上神：日干寄宫（甲乙巳、丙戊申、丁己酉、庚戌、辛亥 → 用干支对应）上临地盘
-  const ganHost = { 甲: '巳', 乙: '巳', 丙: '申', 丁: '酉', 戊: '巳', 己: '酉', 庚: '戌', 辛: '亥', 壬: '亥', 癸: '亥' }[dayGan];
+  // 干上神：日干寄宫（《六壬大全》卷一·入手法「甲课寅兮乙课辰，丙戊课巳不须论，丁己课未庚申上，辛戌壬亥是其真，癸课原来丑宫坐」）上临地盘
+  const ganHost = { 甲: '寅', 乙: '辰', 丙: '巳', 丁: '未', 戊: '巳', 己: '未', 庚: '申', 辛: '戌', 壬: '亥', 癸: '丑' }[dayGan];
   const upGan = b[(b.indexOf(ganHost) + off) % 12]; // 干上神（天盘）
   const upZhi = b[(b.indexOf(dayBranch) + off) % 12]; // 支上神（天盘）
   return {
