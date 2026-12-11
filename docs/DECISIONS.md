@@ -64,6 +64,12 @@
   属**已知红**，不得当作通过。
 - **落地顺序**：① 先拆 `divination-slips`（六壬 144 格取象表，数据自足、首帧不需要）；
   ② 再拆堪舆九星；③ 每次拆完复跑 `vite build` 记读数进本文件。
+- **实测落地（2026-12-11）**：真正的首屏大头不是 `divination-slips`（仅 2KB）而是 `render/index.js`
+  传递性静态 import 全部算法内核（77KB 金口章句 + 周易数据 + 十个独立术数模块的数据表，合计约 106KB 源）。
+  出料只在算法台「运行」时用、首帧从不触发，故把 `render/index.js` 整体改为 `ensureTextPack()` 懒载（缓存单例），
+  在 `renderAlgo` 进页时 `await` 一次——点击「运行」即刻命中缓存，无感知。
+  复跑 `vite build`：首屏 `index-*.js` gzip **266KB → 45.5KB**（Vite 实测），`accept` 口径 **260.0 → 45.5KB**，
+  脱离预算线；算法内核整体进独立懒载 chunk `render-*.js`（227KB）。首屏请求数 11、断网八幕、1450 测试全绿。
 - **剩余风险**：懒加载后「算法台」首点会有一次请求延迟——记在 `docs/PERF` 类说明里，
   不隐藏。另：本轮 `node tools/accept.mjs` 在 1280/1440/1920 三档视口之后遇到
   Puppeteer `Runtime.callFunctionOn` 超时（协议层，非页面报错），验收结论未取全，

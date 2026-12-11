@@ -3,7 +3,6 @@
  * 合规基线：这里只呈现「古籍文献的确定性规则复现」与「古典文本原样引述」，不为任何人占卜。
  * 措辞基线：界面自撰文案只用中文规范标点，不用箭头、间隔号、斜杠或 emoji 代替词语；
  *   底本原文、篇名与书名属原样引述，其中符号一字不改。 */
-import { TEXT_PACK } from '@core/features/render/index.js';
 import { solarToJdn, weekday, fromDayNo } from '@core/calendar/julian.js';
 import { sunLon, newMoonJDE, jdeToBeijing } from '@core/calendar/astronomy.js';
 import { solarTermsTable } from '@core/calendar/solar-terms.js';
@@ -177,6 +176,13 @@ function renderSources() {
 /* ---- 路由 ---- */
 const ROUTES = ['home', 'algo', 'books', 'read', 'sources'];
 let seq = 0, navPending = false, unmountDial = null, unmountPan = null, unmountRead = null, landOn = null, focusSearch = false;
+/* 文本出料表（render/index.js）会传递性拉进全部算法内核——含 77KB 金口章句、周易数据、
+ * 十个独立术数模块的数据表（D-04）：只在算法台进页时懒载一次，首屏只留计数/名录，不为此拉整包。 */
+let TEXT_PACK = null, _textPromise = null;
+function ensureTextPack() {
+  if (!_textPromise) _textPromise = import('@core/features/render/index.js').then((m) => { TEXT_PACK = m.TEXT_PACK; return m; });
+  return _textPromise;
+}
 /* 盘面（boards.js 169KB + pan-data 103KB + 一批内核算盘模块）只在算法台/盘面需要时加载，
  * 首屏只用到计数常量，不为此拉整包。加载一次后缓存。 */
 let BOARDS = [], PLATES = [], boardById = () => null, _boardsPromise = null;
@@ -555,7 +561,8 @@ function citeLegend() {
   return `<p class="mt-6 hint">出处状态共四类：原文命中 ${n['原文命中'] || 0} 条（可点开并高亮所在段）、整书 ${n['整书'] || 0} 条（可打开通读，不注段落）、库外 ${n['库外'] || 0} 条（不随包）、篇名未命中 ${n['篇名未命中'] || 0} 条（校验器未定位，不给跳转）。</p>`;
 }
 
-function runFeature(f, e, qv) {
+async function runFeature(f, e, qv) {
+  await ensureTextPack();
   const fn = TEXT_PACK[f.handler];
   if (!fn) return { err: '内核未注册该出料函数。' };
   try {
@@ -637,6 +644,7 @@ function evidenceStage() {
 
 async function renderAlgo(p) {
   await ensureBoards();
+  await ensureTextPack(); // 文本出料表传递性拉进算法内核（D-04）：进页即载，点击「运行」即刻命中缓存
   const v = p.get('v');
   const wanted = p.get('k');
   const askedP = p.get('p');
@@ -684,14 +692,15 @@ async function renderAlgo(p) {
     Object.assign(state.epoch, e);
     return { e, warn };
   };
-  const paint = () => {
+  const paint = async () => {
     const { e, warn } = showEpoch();
     if (VIEW === 'calendar') { out.innerHTML = calendarOut(e, warn); return; }
     const issue = epochIssue(e);
     if (issue) { state.last = null; out.innerHTML = `<p class="mt-5 note st-miss" role="status">${h(issue)}</p>`; return; }
     const qv = document.getElementById('iq') ? document.getElementById('iq').value.trim() : '';
     const sig = f.key + '|' + JSON.stringify(e) + '|' + qv;
-    state.last = { key: f.key, r: runFeature(f, e, qv), e, qv, warn, snap: sig === state.sig };
+    const r = await runFeature(f, e, qv); // 文本出料表进页即已懒载（ensureTextPack），此处即刻命中缓存
+    state.last = { key: f.key, r, e, qv, warn, snap: sig === state.sig };
     state.sig = sig;
     out.innerHTML = outHtml(f, state.last);
     const lad = out.querySelector('.ladder .rv');
