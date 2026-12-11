@@ -12,7 +12,7 @@
 import { storage, clearAll } from './storage.js';
 
 /** 版本真值（与 package.json 同步，preflight 会校验） */
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 /* ------------------------------------------------------------------ *
  * 一、开源项目清单（「开源声明」页正文用）
@@ -93,7 +93,7 @@ export function about() {
   return {
     name: '玄玖灵犀',
     en: 'Xael',
-    version: 'v' + VERSION,
+    version: VERSION,
     desc: '中国传统术数文献整理、校勘与数字化演算的学术研究辅助工具。',
     slogan: '演乾坤 · 知天命',
     icp: '蜀ICP备2026027050号',

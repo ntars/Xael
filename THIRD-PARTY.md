@@ -13,7 +13,7 @@ Copyright (c) 2024–2026 星玖工作室 Ntarstudio
 
   版权所有：Copyright (c) 2024–2026 星玖工作室 Ntarstudio
   项目地址：https://github.com/ntars/Xael
-  产品英文名：Xael（当前版本 1.0.0，真值见 package.json，preflight 校验 9 处一致性）
+  产品英文名：Xael（当前版本 1.1.0，真值见 package.json；preflight 第 ① 项校验 package.json / settings.js / THIRD-PARTY / README / CHANGELOG / HISTORY 六处同号，并要求 CHANGELOG 有 `## [1.1.0]` 版本标题）
 
   · refs-texts/（古籍原文）→ 原文公有领域，校勘成果保留所有权利
   · material/ → 不入库，已列入 .gitignore（原因为来源与许可不明）

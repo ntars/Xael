@@ -8,6 +8,7 @@
  */
 
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -27,7 +28,9 @@ function runBin(args) {
 
 // ---- ① CLI version / list / schema ----
 const v = runBin(['version']);
-ok('version 输出 1.0.0', v.code === 0 && v.out.trim() === '1.0.0', v.out + v.err);
+// 版本真源是 package.json，这里读它而不是抄一个数字——否则升版要改两处，迟早漏一处
+const PKG_VER = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
+ok(`version 输出 ${PKG_VER}`, v.code === 0 && v.out.trim() === PKG_VER, v.out + v.err);
 
 const l = runBin(['list']);
 let listOk = false, listCount = 0;

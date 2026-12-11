@@ -1,6 +1,6 @@
 {
   "name": "xael",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "玄玖灵犀 Xael —— 依库内公版古籍逐条复现二十二套历算与式盘构造规则的浏览器 PWA（数字人文研究界面，非占卜服务）",
   "type": "module",
   "private": true,

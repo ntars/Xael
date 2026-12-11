@@ -15,6 +15,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const PKG_VER = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
 
 let passed = 0;
 let failed = 0;
@@ -108,7 +109,7 @@ export function run() {
       ok(!/transition:\s*all/.test(css), '无 transition: all（§5.7 禁则）');
 
       // 九、版本号单一真源
-      eq(VERSION, '1.0.0', '版本号');
+      eq(VERSION, PKG_VER, '版本号 = package.json');
 
       return { passed, failed };
     });
