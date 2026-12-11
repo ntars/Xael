@@ -36,8 +36,19 @@ const pushVer = (file) => {
   if (!readFileSync(p, 'utf8').includes(ver)) verBad.push(file);
 };
 ['THIRD-PARTY.md', 'README.md', 'CHANGELOG.md', 'HISTORY.md'].forEach(pushVer);
-item('① 版本单一真源', ver === ver2 && verBad.length === 0,
-  `package.json ${ver} = settings.js ${ver2}；THIRD-PARTY/README/CHANGELOG/HISTORY ${verBad.length ? '不符：' + verBad.join(',') : '一致'}`);
+// ①-b 号得能被找到：只查「文件里出现过这个字符串」是不够的——旧版 CHANGELOG 顶部明明是
+// `## v1.1.0`（比真源还高一号），只要别处出现 1.0.0 就能过。这里改成查版本标题本身。
+const changelogSrc = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8');
+const verHeading = new RegExp(`^## \\[${ver.replace(/\./g, '\\.')}\\]`, 'm');
+const hasVerHeading = verHeading.test(changelogSrc);
+const vHeadings = changelogSrc
+  .split('\n')
+  .filter((l) => /^##\s+v\d/.test(l.trim()))
+  .map((l) => l.trim());
+item('① 版本单一真源', ver === ver2 && verBad.length === 0 && hasVerHeading && vHeadings.length === 0,
+  `package.json ${ver} = settings.js ${ver2}；THIRD-PARTY/README/CHANGELOG/HISTORY ${verBad.length ? '不符：' + verBad.join(',') : '一致'}；`
+  + `CHANGELOG ${hasVerHeading ? '有' : '**缺**'} \`## [${ver}]\` 版本标题`
+  + (vHeadings.length ? `；发现 v 前缀标题 ${vHeadings.join(' / ')}` : ''));
 
 // ---- ② 全量测试 ----
 let testOut = '';
