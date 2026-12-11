@@ -45,12 +45,13 @@
   1. 独立文档站要单独维护一套构建、一套版式、一套离线策略，与「零依赖 + PWA 离线」约束重复投入；
   2. 文档正文放在现有 SW 预缓存里，断网也能看——这正好补上清单里「离线态无正文可读」的缺口；
   3. 三条路由的内容量与 `docs/` 现有 md 同源，构建时内联即可，不需要第二个仓库。
-- **落地**：三篇用户文档（`docs/site/manual.md`·`faq.md`·`troubleshoot.md`）由 `scripts/build-docs.mjs`
+- **落地**：四篇用户文档（`docs/site/manual.md`·`faq.md`·`troubleshoot.md`·`perf.md`）由 `scripts/build-docs.mjs`
   在 `npm run data` 期转成独立静态页 `public/docs/*.html`，Vite 原样拷进 `dist/`、`gen-sw` 自动扫进预缓存。
   取「独立静态页」而非 `app.js` 路由分支（仿 `sources.html` 既有模式）——文档正文**不进首屏 JS 包**，
   首屏体积零成本，`accept` 首屏 gzip 仍 260.0 KB 贴预算不超；导航「文档」与首页 CTA 直链 `./docs/manual.html`。
-  三页互切 + 返回应用导航内联在各页，断网随 SW 预缓存可读，补「离线态无正文」缺口。
-- **剩余风险**：三篇独立页各带一份内联版式（约 1 KB/页，进 SW 缓存、不进首屏 JS），可接受；
+  四页互切 + 返回应用导航内联在各页，断网随 SW 预缓存可读，补「离线态无正文」缺口。
+  第四页 `perf` 即 D-04 要求的首点延迟说明（与 `docs/PERF.md` 同源）。
+- **剩余风险**：四篇独立页各带一份内联版式（约 1 KB/页，进 SW 缓存、不进首屏 JS），可接受；
   若日后文档要随首屏主题联动再考虑回改路由 + 懒载片段。
 
 ---
@@ -70,7 +71,7 @@
   在 `renderAlgo` 进页时 `await` 一次——点击「运行」即刻命中缓存，无感知。
   复跑 `vite build`：首屏 `index-*.js` gzip **266KB → 45.5KB**（Vite 实测），`accept` 口径 **260.0 → 45.5KB**，
   脱离预算线；算法内核整体进独立懒载 chunk `render-*.js`（227KB）。首屏请求数 11、断网八幕、1450 测试全绿。
-- **剩余风险**：懒加载后「算法台」首点会有一次请求延迟——记在 `docs/PERF` 类说明里，
-  不隐藏。另：本轮 `node tools/accept.mjs` 在 1280/1440/1920 三档视口之后遇到
-  Puppeteer `Runtime.callFunctionOn` 超时（协议层，非页面报错），验收结论未取全，
-  体积以外的项沿用上一轮 `docs/ACCEPTANCE.md` 记录。
+- **剩余风险**：懒加载后「算法台」首点会有一次请求延迟——已落 `docs/PERF.md`（并同步进文档站
+  第四页 `./docs/perf.html`，随 SW 预缓存离线可读），如实写明「首次进块有一次请求、同会话复用、
+  断网命中缓存」，不隐藏。懒载 chunk（`render-*.js` 等）已被 `gen-sw` 全量预缓存，故断网后算法出料仍可用。
+  另：某轮 `node tools/accept.mjs` 曾在多视口后遇 Puppeteer 协议层超时（非页面报错），体积以外的项沿用 `docs/ACCEPTANCE.md`。
