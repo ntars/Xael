@@ -371,7 +371,7 @@ function renderHome() {
         <div>
           <h1 class="hero"><span class="ln" data-t="历算千载"><span class="ink">历算千载</span></span><span class="ln" data-t="字字有据"><span class="ink">字字有据</span></span></h1>
           <p class="lead">${D.graph.length} 套依古籍自研的历算与式盘构造算法，${D.books.length} 部公版底本存于 GitHub 仓库、按需载入；每条规则都写清出处，可点开原文复核。校勘、换算、复原：三类查核在浏览器里当场做完。</p>
-          <p class="cta"><a class="btn primary" href="#/algo?run=1">运行一套算法</a><a class="btn" href="#/books">通读古籍底本</a></p>
+          <p class="cta"><a class="btn primary" href="#/algo?run=1">运行一套算法</a><a class="btn" href="#/books">通读古籍底本</a><a class="btn" href="./docs/manual.html">文档</a></p>
           <p class="fine">算法内核为本人先于本界面发布于 GitHub 的开源项目 <a href="https://github.com/ntars/Xael" target="_blank" rel="noreferrer">ntars/Xael</a>（MIT 许可）；底本原文属公版、存于 GitHub 仓库，其校勘、标点与数字化成果归星玖工作室。本界面与数据管线以 Qoder 全新重建。</p>
         </div>
         <div class="dialbox" id="dial"></div>

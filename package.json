@@ -24,7 +24,7 @@
     "vite": "^5.4.0"
   },
   "scripts": {
-    "data": "node scripts/build-data.mjs",
+    "data": "node scripts/build-data.mjs && node scripts/build-docs.mjs",
     "data:graph": "node scripts/extract-graph.mjs",
     "predev": "node scripts/build-data.mjs",
     "dev": "vite",
@@ -36,6 +36,7 @@
     "icons": "node scripts/gen-icons.mjs",
     "accept": "node tools/accept.mjs",
     "retype-all": "node tools/retype-all.mjs --all",
-    "check-algo": "node tools/check-algo.mjs --all"
+    "check-algo": "node tools/check-algo.mjs --all",
+    "data:docs": "node scripts/build-docs.mjs"
   }
 }

@@ -1,7 +1,9 @@
-# 依赖与构建产物（dist 由 npm run build 生成；public/data 由 build-data.mjs 生成，均不入库）
+# 依赖与构建产物（dist 由 npm run build 生成；public/data 由 build-data.mjs、
+# public/docs 由 build-docs.mjs 生成，均不入库——源文档在 docs/site/）
 node_modules/
 dist/
 public/data/
+public/docs/
 .work/
 .icons-tmp/
 
